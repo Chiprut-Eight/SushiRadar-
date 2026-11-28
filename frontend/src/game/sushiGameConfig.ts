@@ -119,9 +119,9 @@ export function getVictoryRank(accuracy: number, gender: PlayerGender): VictoryR
         : 'סושי מאסטר על בלתי מעורער! 🍣',
       titleEn: 'Undisputed Grand Sushi Master! 🍣',
       subtitleHe: isFemale
-        ? 'חיתוך כירורגי עם יאנגיבה! כל 8 החתיכות בפוטומאקי שוות כמו בסרגל יפני.'
-        : 'חיתוך כירורגי עם יאנגיבה! כל 8 החתיכות בפוטומאקי שוות כמו בסרגל יפני.',
-      subtitleEn: 'Surgical Yanagiba precision! All 8 Futomaki slices balanced like a ruler.',
+        ? 'חיתוך כירורגי עם הסכין! כל 8 החתיכות בפוטומאקי שוות כמו בסרגל יפני.'
+        : 'חיתוך כירורגי עם הסכין! כל 8 החתיכות בפוטומאקי שוות כמו בסרגל יפני.',
+      subtitleEn: 'Surgical knife precision! All 8 Futomaki slices balanced like a ruler.',
       badgeColor: '#4ade80',
     };
   }

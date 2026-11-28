@@ -576,8 +576,8 @@ export const SushiRollCanvas: React.FC<SushiRollCanvasProps> = ({
         ctx.textAlign = 'center';
         ctx.fillText(
           isHeRef.current
-            ? 'כוונו את סכין היאנגיבה וחלקו ל-8 חתיכות שוות (ללא סימונים)'
-            : 'Aim the Yanagiba blade & cut 8 blind symmetric pieces',
+            ? 'כוונו את הסכין וחלקו ל-8 חתיכות שוות (ללא סימונים)'
+            : 'Aim the knife & cut 8 blind symmetric pieces',
           w / 2,
           24
         );

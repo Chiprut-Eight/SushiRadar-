@@ -104,8 +104,8 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
   const achievedVerb = gender === 'female' ? 'השיגה' : 'השיג';
 
   const shareCaption = isHe
-    ? `${rankTitle}\n${roleHe} ${playerName} ${achievedVerb} ${evaluation.overallAccuracy}% דיוק סימטריה בחיתוך רול פוטומאקי ל-8 חתיכות ב-SushiRadar! (סטייה ממוצעת: ${evaluation.avgDeviationMm} מ"מ)\nחושבים שיש לכם יד מדויקת יותר? בואו לשחק: ${homeUrl}/play`
-    : `${rankTitle}\n${playerName} scored ${evaluation.overallAccuracy}% symmetry accuracy slicing an 8-piece Futomaki roll on SushiRadar! (Avg variance: ${evaluation.avgDeviationMm}mm)\nThink you can slice closer? Play now: ${homeUrl}/play`;
+    ? `${rankTitle}\n${roleHe} ${playerName} ${achievedVerb} ${evaluation.overallAccuracy}% דיוק סימטריה בחיתוך רול פוטומאקי ל-8 חתיכות ב-SushiRadar! (סטייה ממוצעת: ${evaluation.avgDeviationMm} מ"מ)\nחושבים שיש לכם יד מדויקת יותר? בואו לשחק: ${homeUrl}`
+    : `${rankTitle}\n${playerName} scored ${evaluation.overallAccuracy}% symmetry accuracy slicing an 8-piece Futomaki roll on SushiRadar! (Avg variance: ${evaluation.avgDeviationMm}mm)\nThink you can slice closer? Play now: ${homeUrl}`;
 
   const getPngFile = (): File | null => {
     if (!cardBlob) return null;
@@ -203,7 +203,7 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
     void trackUserAction('game_share');
     triggerDownload();
     await copyCaption();
-    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${homeUrl}/play`)}&quote=${encodeURIComponent(shareCaption)}`;
+    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(homeUrl)}&quote=${encodeURIComponent(shareCaption)}`;
     window.open(fbUrl, '_blank', 'noopener,noreferrer');
     setStatusMessage(t('share_drawer_facebook_fallback'));
     scheduleReturnHome(400);
@@ -225,7 +225,7 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
         if (file && canUseNativeFileShare(file)) {
           await navigator.share({ files: [file], title: 'SushiRadar', text: shareCaption });
         } else {
-          await navigator.share({ title: 'SushiRadar', text: shareCaption, url: `${homeUrl}/play` });
+          await navigator.share({ title: 'SushiRadar', text: shareCaption, url: homeUrl });
         }
         clearScheduledReturn();
         onShareCompleteRef.current();
