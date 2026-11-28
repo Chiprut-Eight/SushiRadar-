@@ -11,6 +11,7 @@ import {
   MessageCircle,
   Navigation,
   Trophy,
+  Utensils,
   X,
   ChevronDown,
 } from 'lucide-react';
@@ -31,9 +32,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const isGameRoute = location.pathname.startsWith('/play');
 
   const [activeInfo, setActiveInfo] = useState<string | null>(null);
   const modalHistoryPushedRef = useRef<boolean>(false);
+  const welcomeOverlayRef = useRef<HTMLDivElement | null>(null);
 
   const openInfoModal = (modalKey: string) => {
     setActiveInfo(modalKey);
@@ -71,7 +74,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   });
 
   useEffect(() => {
-    if (showWelcomePopup && !isAdminRoute) {
+    if (showWelcomePopup && !isAdminRoute && !isGameRoute) {
       document.body.classList.add('welcome-popup-active');
     } else {
       document.body.classList.remove('welcome-popup-active');
@@ -79,7 +82,40 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     return () => {
       document.body.classList.remove('welcome-popup-active');
     };
-  }, [showWelcomePopup, isAdminRoute]);
+  }, [showWelcomePopup, isAdminRoute, isGameRoute]);
+
+  useEffect(() => {
+    if (!showWelcomePopup || isAdminRoute || isGameRoute) return;
+
+    const updatePopupOffset = () => {
+      const overlayEl = welcomeOverlayRef.current;
+      if (!overlayEl) return;
+      const anchor =
+        document.querySelector('.king-radar-time') ||
+        document.querySelector('.king-radar-title');
+      if (anchor) {
+        const rect = anchor.getBoundingClientRect();
+        if (rect.bottom > 0) {
+          const maxTop = Math.floor(window.innerHeight * 0.52);
+          const desiredTop = Math.min(Math.max(140, Math.ceil(rect.bottom + 18)), maxTop);
+          overlayEl.style.setProperty('--welcome-popup-top', `${desiredTop}px`);
+          return;
+        }
+      }
+      const fallbackTop = window.innerWidth <= 768 ? 245 : 265;
+      overlayEl.style.setProperty('--welcome-popup-top', `${fallbackTop}px`);
+    };
+
+    const rafId = window.requestAnimationFrame(updatePopupOffset);
+    const timerId = window.setTimeout(updatePopupOffset, 180);
+    window.addEventListener('resize', updatePopupOffset);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+      window.removeEventListener('resize', updatePopupOffset);
+    };
+  }, [showWelcomePopup, isAdminRoute, isGameRoute, location.pathname]);
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [menuOpenForPath, setMenuOpenForPath] = useState<string | null>(null);
@@ -287,6 +323,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </div>
             )}
           </div>
+          <Link to="/play" className={`nav-btn nav-btn-game ${isGameRoute ? 'active' : ''}`}>
+            <Utensils size={16} />
+            <span className="hide-mobile">{t('nav_play_game')}</span>
+            <span className="show-mobile-inline">{t('nav_play_game_short')}</span>
+          </Link>
         </nav>
 
         <div className="header-utilities">
@@ -303,25 +344,6 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </button>
         </div>
       </header>
-
-      {/* Slim Radar Network Switcher Bar (Option A) */}
-      {!isAdminRoute && (
-        <div className="radar-network-bar" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-          <span className="radar-network-label">{t('radar_network_label')}:</span>
-          <a
-            href="https://shawarmaradar-app.web.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="radar-net-pill sibling-shawarma"
-            onClick={() => void trackUserAction('radar_network_click', 'shawarmaradar')}
-          >
-            🥙 {t('radar_network_shawarma')}
-          </a>
-          <Link to="/" className="radar-net-pill active-sushi">
-            🍣 {t('radar_network_sushi')}
-          </Link>
-        </div>
-      )}
 
       <main className="main-content">
         {children}
@@ -477,6 +499,23 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <Download size={18} /> {t('footer_save')}
           </button>
         </div>
+        {!isAdminRoute && (
+          <div className="radar-network-bar" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+            <span className="radar-network-label">{t('radar_network_label')}:</span>
+            <a
+              href="https://shawarmaradar-app.web.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="radar-net-pill sibling-shawarma"
+              onClick={() => void trackUserAction('radar_network_click', 'shawarmaradar')}
+            >
+              🥙 {t('radar_network_shawarma')}
+            </a>
+            <Link to="/" className="radar-net-pill active-sushi">
+              🍣 {t('radar_network_sushi')}
+            </Link>
+          </div>
+        )}
         <p style={{ fontSize: '0.85rem', color: '#9ca3af', textAlign: 'center', maxWidth: '650px', lineHeight: '1.4', margin: '0 10px' }}>
           {t('footer_disclaimer')}
         </p>
@@ -580,8 +619,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         </div>
       )}
 
-      {showWelcomePopup && !isAdminRoute && (
-        <div className="modal-overlay welcome-popup-overlay" onClick={() => setShowWelcomePopup(false)}>
+      {showWelcomePopup && !isAdminRoute && !isGameRoute && (
+        <div
+          ref={welcomeOverlayRef}
+          className="modal-overlay welcome-popup-overlay"
+          onClick={() => setShowWelcomePopup(false)}
+        >
           <div
             className="modal-content welcome-popup-content"
             onClick={(e) => e.stopPropagation()}

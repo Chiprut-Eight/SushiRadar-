@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import RegionalDashboard from './pages/RegionalDashboard';
 import NearMe from './pages/NearMe';
+import SushiGame from './pages/SushiGame';
 import AdminDashboard from './pages/AdminDashboard';
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
@@ -40,6 +41,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/near-me" element={<NearMe />} />
           <Route path="/region/:id" element={<RegionalDashboard />} />
+          <Route path="/play" element={<SushiGame />} />
           <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </Layout>

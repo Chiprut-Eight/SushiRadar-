@@ -16,6 +16,7 @@ import {
   MousePointerClick,
   Search,
   Trophy,
+  Utensils,
   Compass,
 } from 'lucide-react';
 import { getAllRankedRestaurants, type Restaurant } from '../services/firebase';
@@ -403,6 +404,18 @@ const AdminDashboard: React.FC = () => {
           </div>
           <div className="admin-kpi-sub">
             היום: {(todayRow?.banner_clicks || 0).toLocaleString()} קליקים לעמודי מפרסמים
+          </div>
+        </div>
+
+        <div className="admin-kpi-card">
+          <div className="admin-kpi-label">
+            <Utensils size={15} color="#fb7185" /> אתגר חיתוך הרול (/play)
+          </div>
+          <div className="admin-kpi-value" style={{ color: '#fda4af' }}>
+            {(globalStats.game_starts || 0).toLocaleString()}
+          </div>
+          <div className="admin-kpi-sub">
+            התחלות • {globalStats.game_completions || 0} השלמות • {globalStats.game_shares || 0} שיתופים
           </div>
         </div>
 

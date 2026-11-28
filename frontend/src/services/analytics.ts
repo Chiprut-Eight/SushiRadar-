@@ -45,6 +45,9 @@ export interface GlobalStatsDoc {
   nav_waze_clicks?: number;
   nav_gmaps_clicks?: number;
   searches?: number;
+  game_starts?: number;
+  game_completions?: number;
+  game_shares?: number;
   radar_network_clicks?: number;
   radar_targets?: Record<string, number>;
   pages?: Record<string, number>;
@@ -61,6 +64,9 @@ export interface DailyStatsDoc {
   banner_clicks?: number;
   nav_clicks?: number;
   searches?: number;
+  game_starts?: number;
+  game_completions?: number;
+  game_shares?: number;
   radar_network_clicks?: number;
 }
 
@@ -98,12 +104,14 @@ export function normalizePageKey(pathname: string): string {
   if (pathname.startsWith('/region/south')) return 'region_south';
   if (pathname.startsWith('/region/sharon')) return 'region_sharon';
   if (pathname.startsWith('/region/shfela')) return 'region_shfela';
+  if (pathname.startsWith('/play')) return 'play';
   return 'other';
 }
 
 export const PAGE_LABELS_HE: Record<string, string> = {
   home: 'הסושי מאסטר (דף הבית)',
   near_me: '📍 קרוב אלי',
+  play: '🔪 אתגר חיתוך הרול',
   region_north: 'אזור צפון',
   region_center: 'אזור מרכז',
   region_sharon: 'אזור השרון',
@@ -281,7 +289,15 @@ export function initAnalyticsLifecycle(): void {
 }
 
 export async function trackUserAction(
-  action: 'banner_click' | 'nav_waze' | 'nav_gmaps' | 'search' | 'radar_network_click',
+  action:
+    | 'banner_click'
+    | 'nav_waze'
+    | 'nav_gmaps'
+    | 'search'
+    | 'game_start'
+    | 'game_complete'
+    | 'game_share'
+    | 'radar_network_click',
   detailKey?: string
 ): Promise<void> {
   if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) return;
@@ -332,6 +348,15 @@ export async function trackUserAction(
     } else if (action === 'search') {
       await setDoc(globalRef, { searches: increment(1) }, { merge: true });
       await setDoc(dailyRef, { date: today, searches: increment(1) }, { merge: true });
+    } else if (action === 'game_start' || action === 'game_complete' || action === 'game_share') {
+      const fieldName =
+        action === 'game_start'
+          ? 'game_starts'
+          : action === 'game_complete'
+          ? 'game_completions'
+          : 'game_shares';
+      await setDoc(globalRef, { [fieldName]: increment(1) }, { merge: true });
+      await setDoc(dailyRef, { date: today, [fieldName]: increment(1) }, { merge: true });
     }
   } catch {
     // ignore
