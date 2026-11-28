@@ -1,0 +1,17 @@
+.regional-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.region-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff7ed;
+  font-family: inherit;
+  border-bottom: 2px solid #f43f5e;
+  padding-bottom: 0.5rem;
+  width: fit-content;
+  margin-inline: auto;
+}

@@ -1,0 +1,69 @@
+name: Daily Sushi Radar Scan
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # רץ בכל לילה ב-2:30 (מוזז ב-30 דק' מ-ShawarmaRadar)
+  workflow_dispatch: # מאפשר הרצה ידנית בלחיצת כפתור
+
+jobs:
+  scan-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: write
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Backend Dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run Daily Scan (Update SQLite)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: |
+          cd backend
+          python -c "import asyncio; from worker import run_daily_scan; asyncio.run(run_daily_scan())"
+
+      - name: Export JSON Data
+        run: |
+          cd backend
+          python export_json.py
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          npm install
+          npm run build
+
+      - name: Commit and Push Updated DB and JSON
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add backend/sushi_radar.db backend/auto_seeds.json backend/google_quota_ledger.json frontend/src/data/restaurants_data.json frontend/src/data/master_history.json
+          git commit -m "Auto-update database and JSON [skip ci]" || echo "No changes to commit"
+          git push
+
+      - name: Setup Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Deploy to Firebase
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/firebase-key.json
+        run: |
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT_SUSHIRADAR_APP }}' > firebase-key.json
+          firebase deploy --only hosting --project sushiradar-app --non-interactive
+          rm firebase-key.json

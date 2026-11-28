@@ -1,0 +1,17 @@
+{
+  "last_updated": "2026-11-28T07:03:54.151645+00:00",
+  "reigns": [
+    {
+      "platform_id": "סושי_שואו_רמלה",
+      "name": "סושי שואו",
+      "city": "רמלה",
+      "address": "שדרות הרצל 91, רמלה",
+      "started_at": "2026-11-28T07:03:54.151645+00:00",
+      "ended_at": null,
+      "score_at_start": 91.5,
+      "current_score": 91.5,
+      "peak_score": 91.5,
+      "duration_seconds": 0
+    }
+  ]
+}

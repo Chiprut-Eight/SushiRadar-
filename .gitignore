@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite
+*.sqlite3
+venv/
+.pytest_cache/
+.vscode/
+.firebase/
+~$*.docx

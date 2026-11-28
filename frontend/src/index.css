@@ -1,0 +1,126 @@
+:root {
+  --color-bg: #07090e;
+  --color-radar-circle: #131826;
+  --color-radar-glow: rgba(244, 63, 94, 0.22);
+  --color-primary-green: #f43f5e;
+  --color-secondary-green: #e11d48;
+  --color-accent-red: #fb7185;
+  --color-text-main: #fff7ed;
+  --color-text-muted: #fda4af;
+  --color-card-bg: rgba(15, 19, 30, 0.88);
+  --color-border: #e11d48;
+  --font-family: "Inter", "Heebo", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-family);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at center, transparent 0%, var(--color-bg) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      var(--color-radar-circle) 40px,
+      var(--color-radar-circle) 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      var(--color-radar-circle) 40px,
+      var(--color-radar-circle) 41px
+    );
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: #fb7185;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: 1px solid #f43f5e;
+  color: #fb7185;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--color-radar-glow);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+}
+
+.modal-content {
+  background: #0f131e;
+  border: 1px solid #272f45;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: right;
+}
+
+.card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #fb7185;
+}
+
+.radar-scan {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 200vw;
+  height: 200vw;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 270deg,
+    rgba(244, 63, 94, 0.14) 360deg
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  animation: scan 8s linear infinite;
+  z-index: -1;
+}
+
+@keyframes scan {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
