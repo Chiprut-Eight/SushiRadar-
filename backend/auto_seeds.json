@@ -836,8 +836,8 @@
     "lat": 31.963482,
     "lng": 34.801435,
     "google_place_id": "ChIJ9ywLND-0AhURAfup21heU7U",
-    "wolt_slug": null,
-    "tenbis_id": null
+    "wolt_slug": "wakame",
+    "tenbis_id": 46558
   },
   {
     "id": 72,
@@ -1604,8 +1604,8 @@
     "lat": 32.0125136,
     "lng": 34.737648,
     "google_place_id": "ChIJ5XopvxmzAhUR6LqJKZeQHVg",
-    "wolt_slug": null,
-    "tenbis_id": null
+    "wolt_slug": "japanika-bat-yam",
+    "tenbis_id": 43982
   },
   {
     "id": 138,
@@ -2253,7 +2253,7 @@
     "lng": 35.0170017,
     "google_place_id": "ChIJ_____7TNAhURga5s4ZXm0lA",
     "wolt_slug": null,
-    "tenbis_id": null
+    "tenbis_id": 13628
   },
   {
     "id": 193,
@@ -2396,8 +2396,8 @@
     "lat": 31.8591003,
     "lng": 34.814872699999995,
     "google_place_id": "ChIJ9cu5nKK3AhURZbfGfRLIxdI",
-    "wolt_slug": null,
-    "tenbis_id": null
+    "wolt_slug": "red-sun-sushi-mb",
+    "tenbis_id": 42054
   },
   {
     "id": 206,
@@ -2660,8 +2660,8 @@
     "lat": 32.496587999999996,
     "lng": 34.8923939,
     "google_place_id": "ChIJDS5p6XgNHRURbaA6O76yJQs",
-    "wolt_slug": null,
-    "tenbis_id": null
+    "wolt_slug": "shiso-caesarea",
+    "tenbis_id": 45125
   },
   {
     "id": 230,
