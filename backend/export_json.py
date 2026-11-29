@@ -133,6 +133,7 @@ def export_all() -> None:
             "google_ratings_total": d["google_ratings_total"],
             "wolt_rating": d.get("wolt_rating"),
             "tenbis_rating": d.get("tenbis_rating"),
+            "is_vegan_only": bool(d.get("is_vegan_only")),
         }
         result.append(out)
 

@@ -3,7 +3,12 @@ import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Navigation, Trophy } from 'lucide-react';
 import './RegionalDashboard.css';
-import { getRegionalRankings, getBundledRegionalRankings, type Restaurant } from '../services/firebase';
+import {
+  getRegionalRankings,
+  getBundledRegionalRankings,
+  type DietaryFilter,
+  type Restaurant,
+} from '../services/firebase';
 import NavigationModal from '../components/NavigationModal';
 import AdBanner, { type BannerItem } from '../components/AdBanner';
 
@@ -13,10 +18,15 @@ const RegionalDashboard: React.FC = () => {
 
   const activeRegionId = id || 'center';
   const [liveData, setLiveData] = useState<{ regionId: string; list: Restaurant[] } | null>(null);
-  const restaurants =
+  const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('all');
+  const baseRestaurants =
     liveData && liveData.regionId === activeRegionId
       ? liveData.list
       : getBundledRegionalRankings(activeRegionId);
+  const restaurants =
+    dietaryFilter === 'all'
+      ? baseRestaurants
+      : getBundledRegionalRankings(activeRegionId, dietaryFilter);
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
 
   const regionalAdvertiserBanners: Record<string, BannerItem[]> = {
@@ -98,6 +108,11 @@ const RegionalDashboard: React.FC = () => {
               </div>
             )}
             <div className="king-radar-name">{regionalMaster.name}</div>
+            {regionalMaster.is_vegan_only && (
+              <span className="vegan-tag" style={{ zIndex: 2, marginBottom: '6px' }}>
+                {t('vegan_badge')}
+              </span>
+            )}
             {regionalMaster.address && regionalMaster.address !== regionalMaster.city ? (
               <div className="king-radar-address">
                 {regionalMaster.city} • {regionalMaster.address}
@@ -123,6 +138,19 @@ const RegionalDashboard: React.FC = () => {
       <AdBanner banners={activeRegionalBanners} rotationInterval={5000} />
 
       <div className="signals-panel" style={{ marginTop: '30px' }}>
+        <div className="dietary-filter-bar" role="group" aria-label="Dietary filter">
+          {(['all', 'classic', 'vegan'] as DietaryFilter[]).map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              className={`dietary-filter-pill ${dietaryFilter === opt ? 'active' : ''}`}
+              onClick={() => setDietaryFilter(opt)}
+            >
+              {t(`filter_${opt}`)}
+            </button>
+          ))}
+        </div>
+
         <h2 className="signals-section-title">
           {t('region_leaders')} {currentRegionName}
         </h2>
@@ -138,6 +166,7 @@ const RegionalDashboard: React.FC = () => {
             <div className="signal-content">
               <div className="signal-title-row">
                 <h3>{place.name}</h3>
+                {place.is_vegan_only && <span className="vegan-tag">{t('vegan_badge')}</span>}
               </div>
               <p className="signal-sub">
                 {place.city} {place.address && place.address !== place.city ? `• ${place.address}` : ''}

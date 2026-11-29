@@ -42,7 +42,10 @@ export interface Restaurant {
   wolt_rating?: number | null;
   tenbis_rating?: number | null;
   google_place_id?: string | null;
+  is_vegan_only?: boolean;
 }
+
+export type DietaryFilter = 'all' | 'classic' | 'vegan';
 
 export const ISRAEL_CITY_COORDINATES: Record<string, [number, number]> = {
   "תל אביב": [32.0853, 34.7818],
@@ -175,26 +178,40 @@ export function calculateDistanceKm(lat1: number, lon1: number, lat2: number, lo
   return R * c;
 }
 
-export function getBundledNationalRankings(): { king: Restaurant | null; runnersUp: Restaurant[] } {
-  const ranked = getRankedLocalRestaurants();
+export function matchesDietaryFilter(r: Restaurant, filter: DietaryFilter = 'all'): boolean {
+  if (filter === 'vegan') return Boolean(r.is_vegan_only);
+  if (filter === 'classic') return !r.is_vegan_only;
+  return true;
+}
+
+export function getBundledNationalRankings(
+  dietaryFilter: DietaryFilter = 'all'
+): { king: Restaurant | null; runnersUp: Restaurant[] } {
+  const ranked = getRankedLocalRestaurants().filter((r) => matchesDietaryFilter(r, dietaryFilter));
   return {
     king: ranked[0] || null,
     runnersUp: ranked.slice(1, 10),
   };
 }
 
-export function getBundledRegionalRankings(regionId: string): Restaurant[] {
-  const ranked = getRankedLocalRestaurants();
-  return ranked.filter((r) => r.region === regionId).slice(0, 10);
+export function getBundledRegionalRankings(
+  regionId: string,
+  dietaryFilter: DietaryFilter = 'all'
+): Restaurant[] {
+  const ranked = getRankedLocalRestaurants().filter(
+    (r) => r.region === regionId && matchesDietaryFilter(r, dietaryFilter)
+  );
+  return ranked.slice(0, 10);
 }
 
 export function getNearMeRankings(
   userLat: number,
   userLng: number,
   sortBy: 'distance' | 'national_rank' = 'national_rank',
-  filterCity: string = ''
+  filterCity: string = '',
+  dietaryFilter: DietaryFilter = 'all'
 ): { results: Restaurant[] } {
-  const ranked = getRankedLocalRestaurants();
+  const ranked = getRankedLocalRestaurants().filter((r) => matchesDietaryFilter(r, dietaryFilter));
   const withDist = ranked.map((r) => {
     const fallbackCoords = ISRAEL_CITY_COORDINATES[r.city] || [32.0853, 34.7818];
     const rLat = r.lat ?? fallbackCoords[0];

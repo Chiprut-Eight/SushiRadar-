@@ -97,12 +97,13 @@ def upsert_reviews_for_restaurant(
 
         pub_dt = rev_data.get("published_at")
         if not isinstance(pub_dt, datetime):
-            pub_dt = datetime.now(timezone.utc)
-        weight = ai.calculate_recency_weight(pub_dt)
+            pub_dt = None
+        weight = ai.calculate_recency_weight(pub_dt) if pub_dt else 1.0
 
         if existing:
             existing.sentiment_score = sentiment
             existing.weight = weight
+            existing.published_at = pub_dt
         else:
             db.add(
                 models.Review(
@@ -262,7 +263,9 @@ def run_daily_scan_sync() -> None:
 
             w_data: Optional[dict[str, Any]] = None
             if rest.wolt_slug:
-                w_data = wolt.get_venue_by_slug(rest.wolt_slug, rest.city)
+                w_data = wolt.get_venue_by_slug(
+                    rest.wolt_slug, rest.city, target_lat=rest.lat, target_lng=rest.lng
+                )
             else:
                 w_data = wolt.search_venue(
                     rest.name,
@@ -279,7 +282,9 @@ def run_daily_scan_sync() -> None:
 
             tb_data: Optional[dict[str, Any]] = None
             if rest.tenbis_id:
-                tb_data = tenbis.get_restaurant_by_id(rest.tenbis_id, rest.city)
+                tb_data = tenbis.get_restaurant_by_id(
+                    rest.tenbis_id, rest.city, target_lat=rest.lat, target_lng=rest.lng
+                )
             else:
                 tb_data = tenbis.search_restaurant(
                     rest.name,

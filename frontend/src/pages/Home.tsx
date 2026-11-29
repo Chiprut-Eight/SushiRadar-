@@ -3,14 +3,20 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import './Home.css';
 import { Award, Navigation, Utensils } from 'lucide-react';
-import { getNationalRankings, getBundledNationalRankings, type Restaurant } from '../services/firebase';
+import {
+  getNationalRankings,
+  getBundledNationalRankings,
+  type DietaryFilter,
+  type Restaurant,
+} from '../services/firebase';
 import NavigationModal from '../components/NavigationModal';
 
 const Home: React.FC = () => {
   const { t, i18n } = useTranslation();
   const initial = getBundledNationalRankings();
-  const [nationalMaster, setNationalMaster] = useState<Restaurant | null>(initial.king);
-  const [runnersUp, setRunnersUp] = useState<Restaurant[]>(initial.runnersUp);
+  const [liveMaster, setLiveMaster] = useState<Restaurant | null>(initial.king);
+  const [liveRunnersUp, setLiveRunnersUp] = useState<Restaurant[]>(initial.runnersUp);
+  const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('all');
 
   const [time, setTime] = useState(new Date());
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
@@ -21,8 +27,8 @@ const Home: React.FC = () => {
       try {
         const rankData = await getNationalRankings();
         if (!cancelled && rankData.king) {
-          setNationalMaster(rankData.king);
-          setRunnersUp(rankData.runnersUp || []);
+          setLiveMaster(rankData.king);
+          setLiveRunnersUp(rankData.runnersUp || []);
         }
       } catch (error) {
         console.error('Failed to fetch rankings:', error);
@@ -38,6 +44,10 @@ const Home: React.FC = () => {
       clearInterval(clockInterval);
     };
   }, []);
+
+  const filteredBundled = getBundledNationalRankings(dietaryFilter);
+  const nationalMaster = dietaryFilter === 'all' ? liveMaster : filteredBundled.king;
+  const runnersUp = dietaryFilter === 'all' ? liveRunnersUp : filteredBundled.runnersUp;
 
   const formatDate = (date: Date) => {
     return `${date.getDate().toString().padStart(2, '0')}.${(date.getMonth() + 1).toString().padStart(2, '0')}.${date.getFullYear()}`;
@@ -67,6 +77,11 @@ const Home: React.FC = () => {
               <Award size={48} color="#fb7185" />
             </div>
             <div className="king-radar-name">{nationalMaster.name}</div>
+            {nationalMaster.is_vegan_only && (
+              <span className="vegan-tag" style={{ zIndex: 2, marginBottom: '6px' }}>
+                {t('vegan_badge')}
+              </span>
+            )}
             {nationalMaster.address && nationalMaster.address !== nationalMaster.city ? (
               <div className="king-radar-address">
                 {nationalMaster.city} • {nationalMaster.address}
@@ -101,6 +116,19 @@ const Home: React.FC = () => {
       </Link>
 
       <div className="signals-panel">
+        <div className="dietary-filter-bar" role="group" aria-label="Dietary filter">
+          {(['all', 'classic', 'vegan'] as DietaryFilter[]).map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              className={`dietary-filter-pill ${dietaryFilter === opt ? 'active' : ''}`}
+              onClick={() => setDietaryFilter(opt)}
+            >
+              {t(`filter_${opt}`)}
+            </button>
+          ))}
+        </div>
+
         <h2 className="signals-section-title">{t('home_runners_title')}</h2>
 
         {runnersUp.map((place, idx) => (
@@ -114,6 +142,7 @@ const Home: React.FC = () => {
             <div className="signal-content">
               <div className="signal-title-row">
                 <h3>{place.name}</h3>
+                {place.is_vegan_only && <span className="vegan-tag">{t('vegan_badge')}</span>}
                 <span className="live-tag hide-mobile">LIVE</span>
               </div>
               <p className="signal-sub">

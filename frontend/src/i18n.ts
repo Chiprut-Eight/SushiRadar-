@@ -123,6 +123,10 @@ const resources = {
       "home_king_title": "הסושי מאסטר עכשיו",
       "home_scanning": "סורק סושיות...",
       "home_runners_title": "עוד סושיות שאתם אוהבים",
+      "vegan_badge": "🌿 טבעוני / צמחוני",
+      "filter_all": "הכל",
+      "filter_classic": "🍣 סושי דגים",
+      "filter_vegan": "🌿 טבעוני / צמחוני",
 
       "region_king_title": "הסושי מאסטר באזור עכשיו",
       "region_no_data": "אין מספיק נתונים לאזור זה",
@@ -291,6 +295,10 @@ const resources = {
       "home_king_title": "The Sushi Master Right Now",
       "home_scanning": "Scanning sushi bars...",
       "home_runners_title": "More sushi places you love",
+      "vegan_badge": "🌿 Vegan / Vegetarian",
+      "filter_all": "All",
+      "filter_classic": "🍣 Classic Sushi",
+      "filter_vegan": "🌿 Vegan / Veg",
 
       "region_king_title": "Regional Sushi Master Right Now",
       "region_no_data": "Not enough data for this area",

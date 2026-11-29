@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-28T07:03:54.151645+00:00",
+  "last_updated": "2026-11-29T16:17:34.518401+00:00",
   "reigns": [
     {
       "platform_id": "סושי_שואו_רמלה",
@@ -7,11 +7,23 @@
       "city": "רמלה",
       "address": "שדרות הרצל 91, רמלה",
       "started_at": "2026-11-28T07:03:54.151645+00:00",
-      "ended_at": null,
+      "ended_at": "2026-11-29T15:15:15.355113+00:00",
       "score_at_start": 91.5,
       "current_score": 91.5,
       "peak_score": 91.5,
-      "duration_seconds": 0
+      "duration_seconds": 115881
+    },
+    {
+      "platform_id": "סושי_האוס_כשר_פתח_תקווה_פתח_תקווה",
+      "name": "סושי האוס כשר פתח תקווה",
+      "city": "פתח תקווה",
+      "address": "צמוד להיכל התרבות, המכבים 3",
+      "started_at": "2026-11-29T15:15:15.355113+00:00",
+      "ended_at": null,
+      "score_at_start": 90.4,
+      "current_score": 90.4,
+      "peak_score": 90.4,
+      "duration_seconds": 3739
     }
   ]
 }

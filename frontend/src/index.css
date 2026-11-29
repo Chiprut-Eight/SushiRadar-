@@ -124,3 +124,51 @@ button:hover {
     transform: translate(-50%, -50%) rotate(360deg);
   }
 }
+
+.vegan-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(74, 222, 128, 0.14);
+  color: #4ade80;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  white-space: nowrap;
+}
+
+.dietary-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.dietary-filter-pill {
+  background: rgba(15, 19, 30, 0.85);
+  color: #cbd5e1;
+  border: 1px solid #272f45;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dietary-filter-pill:hover {
+  border-color: #fb7185;
+  color: #fff7ed;
+  box-shadow: none;
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.dietary-filter-pill.active {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: #f43f5e;
+  color: #fff7ed;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.28);
+}

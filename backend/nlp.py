@@ -37,13 +37,29 @@ NEGATIVE_KEYWORDS: dict[str, float] = {
     "בזיון": -1.0, "ביזיון": -1.0, "גועל נפש": -1.0, "לא טרי": -0.95, "לא טריה": -0.95,
 }
 
-NEGATION_PREFIXES = ["לא", "בכלל לא", "ממש לא", "אין", "בלי", "אף פעם לא"]
+NEGATION_WORDS = {"לא", "אין", "בלי", "אל", "אינו", "אינה", "אינם", "אינן", "שום"}
+CLAUSE_BREAK_WORDS = {"אבל", "אך", "למרות", "חוץ", "אלא"}
+
+
+def _is_negated(words: list[str], idx: int, window: int = 3) -> bool:
+    """Checks up to `window` words backward within the same clause for an unconsumed negation word."""
+    start = max(0, idx - window)
+    for j in range(idx - 1, start - 1, -1):
+        w = words[j]
+        if w in CLAUSE_BREAK_WORDS:
+            return False
+        if w in NEGATION_WORDS:
+            return True
+        # Stop if an earlier word already carried a sentiment polarity (prevents "לא יקר והדג טרי" from negating "טרי")
+        if w in POSITIVE_KEYWORDS or w in NEGATIVE_KEYWORDS:
+            return False
+    return False
 
 
 class RankingEngine:
     def analyze_sentiment(self, text: str, star_rating: Optional[float] = None) -> float:
         """
-        Analyzes real review text with Israeli sushi lexicon & negation handling,
+        Analyzes real review text with Israeli sushi lexicon & clause-aware negation handling,
         and blends with the reviewer's explicit star rating (1..5) when provided on that review.
         Returns a score between -1.0 (very negative) and 1.0 (very positive).
         """
@@ -52,34 +68,43 @@ class RankingEngine:
             normalized = text.lower()
             score = 0.0
             matches = 0
-            words = re.findall(r"[\w'-]+", normalized)
+            clauses = re.split(r"[.,!?;:\n]+", normalized)
 
-            for i, word in enumerate(words):
-                if i < len(words) - 1:
-                    bigram = f"{word} {words[i+1]}"
-                    if bigram in POSITIVE_KEYWORDS:
-                        is_negated = i > 0 and words[i - 1] in NEGATION_PREFIXES
-                        val = -POSITIVE_KEYWORDS[bigram] if is_negated else POSITIVE_KEYWORDS[bigram]
-                        score += val
-                        matches += 1
-                        continue
-                    elif bigram in NEGATIVE_KEYWORDS:
-                        is_negated = i > 0 and words[i - 1] in NEGATION_PREFIXES
-                        val = 0.5 if is_negated else NEGATIVE_KEYWORDS[bigram]
-                        score += val
-                        matches += 1
+            for clause in clauses:
+                words = re.findall(r"[\w'-]+", clause)
+                skip_next = False
+                for i, word in enumerate(words):
+                    if skip_next:
+                        skip_next = False
                         continue
 
-                if word in POSITIVE_KEYWORDS:
-                    is_negated = i > 0 and words[i - 1] in NEGATION_PREFIXES
-                    val = -0.7 if is_negated else POSITIVE_KEYWORDS[word]
-                    score += val
-                    matches += 1
-                elif word in NEGATIVE_KEYWORDS:
-                    is_negated = i > 0 and words[i - 1] in NEGATION_PREFIXES
-                    val = 0.5 if is_negated else NEGATIVE_KEYWORDS[word]
-                    score += val
-                    matches += 1
+                    if i < len(words) - 1:
+                        bigram = f"{word} {words[i + 1]}"
+                        if bigram in POSITIVE_KEYWORDS:
+                            negated = word not in NEGATION_WORDS and _is_negated(words, i)
+                            val = -POSITIVE_KEYWORDS[bigram] if negated else POSITIVE_KEYWORDS[bigram]
+                            score += val
+                            matches += 1
+                            skip_next = True
+                            continue
+                        if bigram in NEGATIVE_KEYWORDS:
+                            negated = word not in NEGATION_WORDS and _is_negated(words, i)
+                            val = 0.5 if negated else NEGATIVE_KEYWORDS[bigram]
+                            score += val
+                            matches += 1
+                            skip_next = True
+                            continue
+
+                    if word in POSITIVE_KEYWORDS:
+                        negated = _is_negated(words, i)
+                        val = -0.7 if negated else POSITIVE_KEYWORDS[word]
+                        score += val
+                        matches += 1
+                    elif word in NEGATIVE_KEYWORDS:
+                        negated = _is_negated(words, i)
+                        val = 0.5 if negated else NEGATIVE_KEYWORDS[word]
+                        score += val
+                        matches += 1
 
             if matches > 0:
                 text_sentiment = max(-1.0, min(1.0, score / matches))
@@ -126,8 +151,8 @@ class RankingEngine:
         """
         Calculates the Final Radar Score (0-100%):
         - 40% Official Google rating (Bayesian anchored by total review count)
-        - 30% Wolt delivery rating (equal-scale normalized to Google Bayesian if absent)
-        - 15% 10Bis customer review rating (equal-scale normalized if absent)
+        - 30% Wolt delivery rating (regression-calibrated fallback if absent)
+        - 15% 10Bis customer review rating (regression-calibrated fallback if absent)
         - 15% Bayesian-smoothed review sentiment (real Google + 10Bis reviews)
         """
         if not google_rating:
@@ -144,16 +169,17 @@ class RankingEngine:
             (confidence_threshold / (google_ratings_total + confidence_threshold)) * global_avg_rating
         )
         google_score = (bayesian_rating / 5.0) * 40.0
+        calibrated_fallback_5 = 0.55 * bayesian_rating + 0.45 * 4.15
 
         if wolt_rating and wolt_rating > 0:
             wolt_score = (wolt_rating / 10.0) * 30.0
         else:
-            wolt_score = (bayesian_rating / 5.0) * 30.0
+            wolt_score = (calibrated_fallback_5 / 5.0) * 30.0
 
         if tenbis_rating and tenbis_rating > 0:
             tenbis_score = (tenbis_rating / 5.0) * 15.0
         else:
-            tenbis_score = (bayesian_rating / 5.0) * 15.0
+            tenbis_score = (calibrated_fallback_5 / 5.0) * 15.0
 
         sentiment_points = 7.5
         if recent_reviews:

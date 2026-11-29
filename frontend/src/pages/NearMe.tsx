@@ -5,6 +5,7 @@ import {
   getNearMeRankings,
   getAvailableCities,
   ISRAEL_CITY_COORDINATES,
+  type DietaryFilter,
   type Restaurant,
 } from '../services/firebase';
 import NavigationModal from '../components/NavigationModal';
@@ -21,6 +22,7 @@ const NearMe: React.FC = () => {
     typeof navigator !== 'undefined' && navigator.geolocation ? 'loading' : 'manual'
   );
   const [sortBy, setSortBy] = useState<'national_rank' | 'distance'>('national_rank');
+  const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('all');
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
 
   const availableCities = useMemo(() => getAvailableCities(), []);
@@ -82,7 +84,8 @@ const NearMe: React.FC = () => {
     referenceCoords[0],
     referenceCoords[1],
     sortBy,
-    selectedCity
+    selectedCity,
+    dietaryFilter
   );
 
   const localMaster = nearbyRestaurants.length > 0 ? nearbyRestaurants[0] : null;
@@ -152,6 +155,19 @@ const NearMe: React.FC = () => {
               </button>
             </div>
           </div>
+
+          <div className="dietary-filter-bar" style={{ marginTop: '10px', marginBottom: 0 }} role="group" aria-label="Dietary filter">
+            {(['all', 'classic', 'vegan'] as DietaryFilter[]).map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                className={`dietary-filter-pill ${dietaryFilter === opt ? 'active' : ''}`}
+                onClick={() => setDietaryFilter(opt)}
+              >
+                {t(`filter_${opt}`)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -184,6 +200,11 @@ const NearMe: React.FC = () => {
             </div>
 
             <div className="king-radar-name">{localMaster.name}</div>
+            {localMaster.is_vegan_only && (
+              <span className="vegan-tag" style={{ zIndex: 2, marginBottom: '6px' }}>
+                {t('vegan_badge')}
+              </span>
+            )}
             <div className="king-radar-address">
               {localMaster.city}
               {localMaster.address && localMaster.address !== localMaster.city
@@ -220,6 +241,7 @@ const NearMe: React.FC = () => {
             <div className="signal-content">
               <div className="signal-title-row">
                 <h3>{place.name}</h3>
+                {place.is_vegan_only && <span className="vegan-tag">{t('vegan_badge')}</span>}
               </div>
               <p className="signal-sub">
                 {place.city}{' '}

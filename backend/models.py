@@ -32,6 +32,7 @@ class Restaurant(Base):
     google_ratings_total: Mapped[int] = mapped_column(Integer, default=0)
     wolt_rating: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     tenbis_rating: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    is_vegan_only: Mapped[int] = mapped_column(Integer, default=0)
     google_synced_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     created_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -67,6 +68,7 @@ def ensure_schema_columns(engine: Engine) -> None:
         "tenbis_id": "INTEGER",
         "wolt_rating": "REAL",
         "tenbis_rating": "REAL",
+        "is_vegan_only": "INTEGER DEFAULT 0",
         "google_synced_at": "DATETIME",
     }
     with engine.begin() as conn:

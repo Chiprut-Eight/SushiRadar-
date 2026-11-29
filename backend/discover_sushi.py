@@ -15,7 +15,12 @@ getattr(sys.stdout, "reconfigure", lambda **_: None)(encoding="utf-8")
 from database import Base, engine, SessionLocal
 import models
 from regions import get_region_by_city
-from scrapers.google import GoogleBusinessScraper, is_authentic_sushi_place
+from scrapers.google import (
+    GoogleBusinessScraper,
+    clean_sushi_display_name,
+    is_authentic_sushi_place,
+    is_vegan_only_sushi,
+)
 from scrapers.wolt import WoltTracker, TenBisTracker, CITY_COORDINATES
 from nlp import RankingEngine
 from worker import sync_auto_seeds_file, upsert_reviews_for_restaurant
@@ -44,6 +49,12 @@ EXTRA_DISCOVERY_QUERIES: list[tuple[str, str]] = [
     ("סושי בקיסריה ובבנימינה", "קיסריה"),
     ("סושי ברמת ישי ובטבעון", "רמת ישי"),
     ("סושי במרכז ירושלים", "ירושלים"),
+    ("מסעדה יפנית בתל אביב", "תל אביב"),
+    ("סושי בר תל אביב", "תל אביב"),
+    ("אומקאסה תל אביב", "תל אביב"),
+    ("מסעדה יפנית בהרצליה", "הרצליה"),
+    ("מסעדה יפנית בירושלים", "ירושלים"),
+    ("מסעדה יפנית בחיפה", "חיפה"),
 ]
 
 CANONICAL_CITY_ALIASES: dict[str, str] = {
@@ -165,12 +176,14 @@ def discover_and_build_sushi_db(min_google_reviews: int = 15) -> None:
         region = get_region_by_city(city) or "center"
         street_addr = str(g_data.get("address") or "")
         official_name = str(g_data.get("official_name") or "").strip()
+        vegan_flag = 1 if is_vegan_only_sushi(official_name) else 0
+        cleaned_name = clean_sushi_display_name(official_name, city)
 
         existing: Optional[models.Restaurant] = (
             db.query(models.Restaurant).filter(models.Restaurant.google_place_id == pid).first()
         )
         if not existing:
-            display_name = build_unique_display_name(official_name, street_addr, used_name_city_keys, city)
+            display_name = build_unique_display_name(cleaned_name, street_addr, used_name_city_keys, city)
             platform_key = f"{display_name}_{city}".replace(" ", "_")
             if db.query(models.Restaurant).filter(models.Restaurant.platform_id == platform_key).first():
                 platform_key = f"{display_name}_{city}_{pid[-6:]}".replace(" ", "_")
@@ -191,6 +204,7 @@ def discover_and_build_sushi_db(min_google_reviews: int = 15) -> None:
                 google_place_id=pid,
                 google_rating=float(g_data["rating"]) if g_data.get("rating") is not None else 4.2,
                 google_ratings_total=int(g_data.get("user_ratings_total") or 0),
+                is_vegan_only=vegan_flag,
                 google_synced_at=now_utc,
                 updated_at=now_utc,
             )

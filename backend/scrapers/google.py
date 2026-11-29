@@ -75,6 +75,8 @@ SUSHI_STRONG_KEYWORDS = (
     "הירו", "hiro", "אוקינאווה", "okinawa", "גוסטו סושי", "טיים אוף סושי",
     "צ'ופ סושי", "טנא", "tana", "מיאגי", "miyagi", "אקיקו", "akiko", "אומאמי", "umami",
     "זן סושי", "איזקאיה", "izakaya", "שין סושי", "קונג", "kong",
+    "tyo", "טיו", "dinings", "דיינינגס", "taizu", "טאיזו",
+    "kisu", "קיסו", "aoi", "אאוי", "omakase", "אומקאסה", "אומאקאסה",
 )
 
 SHORT_BRAND_WHOLE_WORDS = {"קאי", "kai", "מון", "moon", "הירו", "hiro", "טנא", "קונג", "kong", "ריבר", "מנטה", "אושי"}
@@ -148,6 +150,77 @@ def is_authentic_sushi_place(place_dict: dict[str, Any]) -> bool:
         return True
 
     return False
+
+
+VEGAN_SUSHI_MARKERS = (
+    "טבעוני", "טבעונית", "צמחוני", "צמחונית", "הריוניות", "vegan", "vegetarian", "plant based", "green roll"
+)
+
+
+def is_vegan_only_sushi(name: str) -> bool:
+    """Detects vegan/vegetarian-only sushi spots from their official name."""
+    norm = re.sub(r"[׳'\"״]", "", (name or "")).lower()
+    if not norm:
+        return False
+    return any(m in norm for m in VEGAN_SUSHI_MARKERS)
+
+
+def clean_sushi_display_name(raw_name: str, city: str = "") -> str:
+    """
+    Cleans SEO keyword stuffing from Google Places business names while preserving
+    recognizability and leaving normal names untouched.
+    """
+    name = re.sub(r"\s+", " ", (raw_name or "")).strip()
+    if not name:
+        return name
+
+    low = name.lower()
+    if "green roll" in low and any(k in low for k in ("טבעונ", "צמחו", "הריונ", "vegan")):
+        return "GREEN ROLL (טבעוני)"
+
+    if len(name) <= 34:
+        return name
+
+    # 1. Pipe-separated multilingual/SEO suffixes (e.g. "ג'פניקה ... | JAPANIKA ..." or "סושי מושי אילת | משלוחי סושי...")
+    if "|" in name:
+        parts = [p.strip() for p in name.split("|") if p.strip()]
+        if parts:
+            first = parts[0]
+            # Keep kosher marker if first part is very short and second part is just city/kosher
+            if any("\u0590" <= ch <= "\u05ff" for ch in first):
+                # Strip trailing bilingual duplicate after " - " in first segment if still long
+                if " - " in first and len(first) > 34:
+                    sub = [s.strip() for s in first.split(" - ") if s.strip()]
+                    if sub and any("\u0590" <= ch <= "\u05ff" for ch in sub[0]):
+                        first = sub[0]
+                return first
+
+    # 2. Many hyphen-separated SEO chunks (4+ chunks)
+    hyphen_parts = [p.strip() for p in re.split(r"\s+[-–]\s+", name) if p.strip()]
+    if len(hyphen_parts) >= 4:
+        return hyphen_parts[0]
+
+    # 3. Hebrew brand + trailing duplicate English/SEO chunk after "-" or "/"
+    if len(hyphen_parts) >= 2:
+        first_has_he = any("\u0590" <= ch <= "\u05ff" for ch in hyphen_parts[0])
+        last_ascii_only = not any("\u0590" <= ch <= "\u05ff" for ch in hyphen_parts[-1])
+        if first_has_he and last_ascii_only and len(name) > 36:
+            trimmed = " - ".join(hyphen_parts[:-1]).strip()
+            if len(trimmed) >= 6:
+                return trimmed
+
+    # 4. Bilingual Hebrew + trailing English SEO without separator (e.g. "ריבר סושי בר הרצליה הכשר River Sushi bar Herzliya kosher")
+    m_trail_en = re.match(r"^([^\x00-\x7F]+(?:\s+[^\x00-\x7F&]+)*)\s+[A-Za-z][A-Za-z0-9\s&'\-\.]{10,}$", name)
+    if m_trail_en:
+        he_part = m_trail_en.group(1).strip(" -–&")
+        if len(he_part) >= 6:
+            return he_part
+
+    # 5. Trailing Hebrew SEO after English brand (e.g. "Okayama sushi KOSHER אוקיאמה רעננה סושי כשר בית יוסף")
+    if "okayama sushi" in low:
+        return "Okayama Sushi (אוקיאמה)"
+
+    return name
 
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

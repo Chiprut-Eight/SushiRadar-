@@ -14,7 +14,12 @@ getattr(sys.stdout, "reconfigure", lambda **_: None)(encoding="utf-8")
 from database import engine, SessionLocal
 import models
 from regions import get_region_by_city
-from scrapers.google import GoogleBusinessScraper, is_authentic_sushi_place
+from scrapers.google import (
+    GoogleBusinessScraper,
+    clean_sushi_display_name,
+    is_authentic_sushi_place,
+    is_vegan_only_sushi,
+)
 from scrapers.wolt import WoltTracker, TenBisTracker, CITY_COORDINATES
 from nlp import RankingEngine
 from worker import sync_auto_seeds_file, upsert_reviews_for_restaurant
@@ -76,6 +81,8 @@ def add_verified_sushi(
         return
 
     official_name = str(g_data.get("official_name") or "")
+    vegan_flag = 1 if (is_vegan_only_sushi(name) or is_vegan_only_sushi(official_name)) else 0
+    display_name = clean_sushi_display_name(name, city)
     place_id: Optional[str] = str(g_data.get("place_id") or "") or None
     if place_id:
         conflict = (
@@ -138,7 +145,7 @@ def add_verified_sushi(
 
     if not rest:
         rest = models.Restaurant(
-            name=name,
+            name=display_name,
             city=city,
             region=region,
             platform_id=platform_key,
@@ -152,6 +159,7 @@ def add_verified_sushi(
             google_ratings_total=eff_g_total,
             wolt_rating=wolt_rating if wolt_rating > 0 else None,
             tenbis_rating=tenbis_rating if tenbis_rating > 0 else None,
+            is_vegan_only=vegan_flag,
             google_synced_at=datetime.now(timezone.utc) if place_id else None,
             updated_at=datetime.now(timezone.utc),
         )
@@ -159,10 +167,11 @@ def add_verified_sushi(
         db.commit()
         db.refresh(rest)
     else:
-        rest.name = name
+        rest.name = display_name
         rest.city = city
         rest.region = region
         rest.platform_id = platform_key
+        rest.is_vegan_only = vegan_flag
         if address:
             rest.address = address
         rest.lat = final_lat
