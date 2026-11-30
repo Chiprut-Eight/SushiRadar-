@@ -97,18 +97,6 @@ const Home: React.FC = () => {
         )}
       </div>
 
-      {/* Near Me Quick Action Card */}
-      <Link to="/near-me" className="nearme-promo-card">
-        <div className="nearme-promo-content">
-          <h3 className="nearme-promo-title">
-            <LocateFixed size={19} className="nearme-promo-title-icon" />
-            <span>{t('home_nearme_title')}</span>
-          </h3>
-          <p className="nearme-promo-desc">{t('home_nearme_desc')}</p>
-        </div>
-        <span className="nearme-promo-cta">{t('home_nearme_cta')}</span>
-      </Link>
-
       {/* Gamification Promo Card */}
       <Link to="/play" className="game-promo-card">
         <div className="game-promo-content">
@@ -119,6 +107,12 @@ const Home: React.FC = () => {
           <p className="game-promo-desc">{t('game_promo_desc')}</p>
         </div>
         <span className="game-promo-cta">{t('game_promo_cta')}</span>
+      </Link>
+
+      {/* Near Me Quick Button */}
+      <Link to="/near-me" className="nearme-home-btn">
+        <LocateFixed size={17} className="nearme-home-btn-icon" />
+        <span>{t('home_nearme_btn')}</span>
       </Link>
 
       <div className="signals-panel">
