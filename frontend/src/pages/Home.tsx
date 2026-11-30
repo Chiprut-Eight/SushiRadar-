@@ -2,11 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import './Home.css';
-import { Award, Navigation, Utensils } from 'lucide-react';
+import { Award, LocateFixed, Navigation, Utensils } from 'lucide-react';
 import {
   getNationalRankings,
   getBundledNationalRankings,
-  type DietaryFilter,
   type Restaurant,
 } from '../services/firebase';
 import NavigationModal from '../components/NavigationModal';
@@ -14,9 +13,8 @@ import NavigationModal from '../components/NavigationModal';
 const Home: React.FC = () => {
   const { t, i18n } = useTranslation();
   const initial = getBundledNationalRankings();
-  const [liveMaster, setLiveMaster] = useState<Restaurant | null>(initial.king);
-  const [liveRunnersUp, setLiveRunnersUp] = useState<Restaurant[]>(initial.runnersUp);
-  const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('all');
+  const [nationalMaster, setNationalMaster] = useState<Restaurant | null>(initial.king);
+  const [runnersUp, setRunnersUp] = useState<Restaurant[]>(initial.runnersUp);
 
   const [time, setTime] = useState(new Date());
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
@@ -27,8 +25,8 @@ const Home: React.FC = () => {
       try {
         const rankData = await getNationalRankings();
         if (!cancelled && rankData.king) {
-          setLiveMaster(rankData.king);
-          setLiveRunnersUp(rankData.runnersUp || []);
+          setNationalMaster(rankData.king);
+          setRunnersUp(rankData.runnersUp || []);
         }
       } catch (error) {
         console.error('Failed to fetch rankings:', error);
@@ -44,10 +42,6 @@ const Home: React.FC = () => {
       clearInterval(clockInterval);
     };
   }, []);
-
-  const filteredBundled = getBundledNationalRankings(dietaryFilter);
-  const nationalMaster = dietaryFilter === 'all' ? liveMaster : filteredBundled.king;
-  const runnersUp = dietaryFilter === 'all' ? liveRunnersUp : filteredBundled.runnersUp;
 
   const formatDate = (date: Date) => {
     return `${date.getDate().toString().padStart(2, '0')}.${(date.getMonth() + 1).toString().padStart(2, '0')}.${date.getFullYear()}`;
@@ -103,6 +97,18 @@ const Home: React.FC = () => {
         )}
       </div>
 
+      {/* Near Me Quick Action Card */}
+      <Link to="/near-me" className="nearme-promo-card">
+        <div className="nearme-promo-content">
+          <h3 className="nearme-promo-title">
+            <LocateFixed size={19} className="nearme-promo-title-icon" />
+            <span>{t('home_nearme_title')}</span>
+          </h3>
+          <p className="nearme-promo-desc">{t('home_nearme_desc')}</p>
+        </div>
+        <span className="nearme-promo-cta">{t('home_nearme_cta')}</span>
+      </Link>
+
       {/* Gamification Promo Card */}
       <Link to="/play" className="game-promo-card">
         <div className="game-promo-content">
@@ -116,19 +122,6 @@ const Home: React.FC = () => {
       </Link>
 
       <div className="signals-panel">
-        <div className="dietary-filter-bar" role="group" aria-label="Dietary filter">
-          {(['all', 'classic', 'vegan'] as DietaryFilter[]).map((opt) => (
-            <button
-              key={opt}
-              type="button"
-              className={`dietary-filter-pill ${dietaryFilter === opt ? 'active' : ''}`}
-              onClick={() => setDietaryFilter(opt)}
-            >
-              {t(`filter_${opt}`)}
-            </button>
-          ))}
-        </div>
-
         <h2 className="signals-section-title">{t('home_runners_title')}</h2>
 
         {runnersUp.map((place, idx) => (

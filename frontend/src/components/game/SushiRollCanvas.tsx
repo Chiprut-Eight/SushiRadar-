@@ -88,13 +88,13 @@ export const SushiRollCanvas: React.FC<SushiRollCanvasProps> = ({
   const getRollMetrics = (w: number, h: number) => {
     const boardPadX = Math.max(16, w * 0.04);
     const boardW = w - boardPadX * 2;
-    const boardH = Math.min(205, Math.max(150, h * 0.6));
+    const boardH = Math.min(195, Math.max(115, h * 0.58));
     const boardX = boardPadX;
     const boardY = h * 0.34;
     const rollPadX = Math.max(24, boardW * 0.065);
     const rollLeft = boardX + rollPadX;
     const rollWidth = boardW - rollPadX * 2;
-    const rollHeight = Math.min(82, Math.max(60, boardH * 0.44));
+    const rollHeight = Math.min(78, Math.max(48, boardH * 0.44));
     const rollTop = boardY + (boardH - rollHeight) * 0.56;
     return {
       boardX,
@@ -181,8 +181,8 @@ export const SushiRollCanvas: React.FC<SushiRollCanvasProps> = ({
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      const w = Math.max(280, Math.round(rect.width));
-      const h = Math.max(240, Math.round(rect.height));
+      const w = Math.max(260, Math.round(rect.width));
+      const h = Math.max(175, Math.round(rect.height));
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       sizeRef.current = { width: w, height: h, dpr };

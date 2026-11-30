@@ -6,7 +6,6 @@ import './RegionalDashboard.css';
 import {
   getRegionalRankings,
   getBundledRegionalRankings,
-  type DietaryFilter,
   type Restaurant,
 } from '../services/firebase';
 import NavigationModal from '../components/NavigationModal';
@@ -18,15 +17,10 @@ const RegionalDashboard: React.FC = () => {
 
   const activeRegionId = id || 'center';
   const [liveData, setLiveData] = useState<{ regionId: string; list: Restaurant[] } | null>(null);
-  const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('all');
-  const baseRestaurants =
+  const restaurants =
     liveData && liveData.regionId === activeRegionId
       ? liveData.list
       : getBundledRegionalRankings(activeRegionId);
-  const restaurants =
-    dietaryFilter === 'all'
-      ? baseRestaurants
-      : getBundledRegionalRankings(activeRegionId, dietaryFilter);
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
 
   const regionalAdvertiserBanners: Record<string, BannerItem[]> = {
@@ -138,19 +132,6 @@ const RegionalDashboard: React.FC = () => {
       <AdBanner banners={activeRegionalBanners} rotationInterval={5000} />
 
       <div className="signals-panel" style={{ marginTop: '30px' }}>
-        <div className="dietary-filter-bar" role="group" aria-label="Dietary filter">
-          {(['all', 'classic', 'vegan'] as DietaryFilter[]).map((opt) => (
-            <button
-              key={opt}
-              type="button"
-              className={`dietary-filter-pill ${dietaryFilter === opt ? 'active' : ''}`}
-              onClick={() => setDietaryFilter(opt)}
-            >
-              {t(`filter_${opt}`)}
-            </button>
-          ))}
-        </div>
-
         <h2 className="signals-section-title">
           {t('region_leaders')} {currentRegionName}
         </h2>

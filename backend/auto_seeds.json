@@ -36,18 +36,6 @@
     "tenbis_id": 4896
   },
   {
-    "id": 4,
-    "name": "GREEN ROLL (טבעוני)",
-    "query": "GREEN ROLL (טבעוני) תל אביב",
-    "city": "תל אביב",
-    "address": "אחד העם 15, תל אביב-יפו",
-    "lat": 32.0638289,
-    "lng": 34.771152799999996,
-    "google_place_id": "ChIJI05k64JMHRURZyM5KsdQ_1U",
-    "wolt_slug": "greenroll",
-    "tenbis_id": null
-  },
-  {
     "id": 5,
     "name": "סושי בר בזל",
     "query": "סושי בר בזל תל אביב",
