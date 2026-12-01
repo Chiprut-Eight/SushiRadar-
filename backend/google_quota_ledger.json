@@ -2,5 +2,9 @@
   "2026-11": {
     "get_place": 24,
     "search_text": 62
+  },
+  "2026-12": {
+    "get_place": 12,
+    "search_text": 0
   }
 }
