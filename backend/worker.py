@@ -117,6 +117,42 @@ def upsert_reviews_for_restaurant(
             )
 
 
+def _describe_score_change_reasons(old_m: Optional[dict[str, Any]], r: models.Restaurant) -> str:
+    """Returns a concise Hebrew explanation of what actually drove a sushi bar's score change."""
+    if not old_m:
+        return "כניסה חדשה"
+
+    reasons: list[str] = []
+    old_g = old_m.get("google_rating")
+    new_g = r.google_rating
+    old_g_cnt = int(old_m.get("google_ratings_total") or 0)
+    new_g_cnt = int(r.google_ratings_total or 0)
+    if old_g != new_g and new_g is not None:
+        reasons.append(f"גוגל {old_g}⬅️{new_g}" if old_g is not None else f"גוגל {new_g}")
+    elif old_g_cnt != new_g_cnt:
+        delta = new_g_cnt - old_g_cnt
+        reasons.append(f"גוגל ({'+' if delta > 0 else ''}{delta} ביקורות)")
+
+    old_w = old_m.get("wolt_rating")
+    new_w = r.wolt_rating
+    if old_w != new_w and new_w is not None:
+        reasons.append(f"Wolt {old_w}⬅️{new_w}" if old_w is not None else f"Wolt חדש {new_w}")
+
+    old_tb = old_m.get("tenbis_rating")
+    new_tb = r.tenbis_rating
+    if old_tb != new_tb and new_tb is not None:
+        reasons.append(f"תן ביס {old_tb}⬅️{new_tb}" if old_tb is not None else f"תן ביס חדש {new_tb}")
+
+    old_revs = int(old_m.get("total_reviews") or 0)
+    new_revs = int(r.total_reviews or 0)
+    if new_revs > old_revs:
+        reasons.append(f"+{new_revs - old_revs} ביקורות טקסט")
+
+    if not reasons:
+        return "דעיכת טריות ביקורות"
+    return ", ".join(reasons)
+
+
 def run_daily_scan_sync() -> None:
     """
     Deterministic Daily Scan for SushiRadar:
@@ -155,6 +191,16 @@ def run_daily_scan_sync() -> None:
     )
     prev_ranks: dict[int, int] = {r.id: idx for idx, r in enumerate(prev_ordered, 1)}
     prev_scores: dict[int, float] = {r.id: float(r.bayesian_average or 0.0) for r in prev_ordered}
+    prev_metrics: dict[int, dict[str, Any]] = {
+        r.id: {
+            "google_rating": r.google_rating,
+            "google_ratings_total": int(r.google_ratings_total or 0),
+            "wolt_rating": r.wolt_rating,
+            "tenbis_rating": r.tenbis_rating,
+            "total_reviews": int(r.total_reviews or 0),
+        }
+        for r in prev_ordered
+    }
 
     # 1. Ensure any newly added seed in auto_seeds.json exists in DB
     for target in seed_targets:
@@ -409,27 +455,71 @@ def run_daily_scan_sync() -> None:
         .order_by(models.Restaurant.bayesian_average.desc(), models.Restaurant.id.asc())
         .all()
     )
-    movements: list[tuple[int, str]] = []
+    real_movements: list[tuple[float, int, str]] = []
+    domino_count = 0
     for new_rank, r in enumerate(new_ordered, 1):
         old_rank = prev_ranks.get(r.id)
-        old_score = prev_scores.get(r.id, float(r.bayesian_average or 0.0))
-        new_score = float(r.bayesian_average or 0.0)
-        if old_rank is None:
-            movements.append((999, f"🆕 *{r.name}* ({r.city}): נכנסה למקום #{new_rank} (`{new_score}%`)"))
-        elif old_rank != new_rank:
-            diff = old_rank - new_rank
-            if diff > 0:
-                movements.append((abs(diff), f"🟢 *{r.name}* ({r.city}): עלתה ממקום #{old_rank} למקום #{new_rank} (+{diff} | `{old_score}%` ⬅️ `{new_score}%`)"))
-            else:
-                movements.append((abs(diff), f"🔴 *{r.name}* ({r.city}): ירדה ממקום #{old_rank} למקום #{new_rank} ({diff} | `{old_score}%` ⬅️ `{new_score}%`)"))
+        old_score = round(prev_scores.get(r.id, float(r.bayesian_average or 0.0)), 1)
+        new_score = round(float(r.bayesian_average or 0.0), 1)
+        score_diff = round(new_score - old_score, 1)
+        score_changed = abs(score_diff) >= 0.05
 
-    movements.sort(key=lambda x: x[0], reverse=True)
-    if movements:
-        shown_moves = [m[1] for m in movements[:15]]
-        extra_moves = f"\n...ועוד {len(movements) - 15} תנועות נוספות בטבלה." if len(movements) > 15 else ""
-        movements_text = f"📈 *תנועות בדירוג הבוקר ({len(movements)} שינויי מיקום):*\n" + "\n".join(shown_moves) + f"{extra_moves}\n"
+        if old_rank is None:
+            real_movements.append(
+                (999.0, 999, f"🆕 *{r.name}* ({r.city}): נכנסה למקום #{new_rank} (`{new_score}%`)")
+            )
+        elif score_changed:
+            reason_str = _describe_score_change_reasons(prev_metrics.get(r.id), r)
+            if old_rank != new_rank:
+                rank_diff = old_rank - new_rank
+                if rank_diff > 0:
+                    line = (
+                        f"🟢 *{r.name}* ({r.city}): #{old_rank} ⬅️ #{new_rank} "
+                        f"(+{rank_diff} | `{old_score}%` ⬅️ `{new_score}%` | {reason_str})"
+                    )
+                else:
+                    line = (
+                        f"🔴 *{r.name}* ({r.city}): #{old_rank} ⬅️ #{new_rank} "
+                        f"({rank_diff} | `{old_score}%` ⬅️ `{new_score}%` | {reason_str})"
+                    )
+                real_movements.append((abs(score_diff), abs(rank_diff), line))
+            else:
+                dot = "🟢" if score_diff > 0 else "🔴"
+                line = (
+                    f"{dot} *{r.name}* ({r.city}): נשארה במקום #{new_rank} "
+                    f"(`{old_score}%` ⬅️ `{new_score}%` | {reason_str})"
+                )
+                real_movements.append((abs(score_diff), 0, line))
+        elif old_rank != new_rank:
+            domino_count += 1
+
+    real_movements.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    if real_movements:
+        shown_moves = [m[2] for m in real_movements[:15]]
+        extra_moves = (
+            f"\n...ועוד {len(real_movements) - 15} שינויי ציון נוספים."
+            if len(real_movements) > 15
+            else ""
+        )
+        domino_line = (
+            f"\n🁢 *אפקט הדומינו:* עוד `{domino_count}` סושיות זזו במיקום בטבלה (ללא שינוי בציון שלהן)."
+        )
+        movements_text = (
+            f"📈 *שינויים אמיתיים הבוקר ({len(real_movements)} סושיות שהציון שלהן השתנה):*\n"
+            + "\n".join(shown_moves)
+            + f"{extra_moves}{domino_line}\n"
+        )
+    elif domino_count > 0:
+        movements_text = (
+            f"📈 *שינויים אמיתיים הבוקר:*\n"
+            f"➖ לא היו שינויי ציון הבוקר.\n"
+            f"🁢 *אפקט הדומינו:* `{domino_count}` סושיות זזו במיקום בטבלה.\n"
+        )
     else:
-        movements_text = "📈 *תנועות בדירוג הבוקר:*\n➖ לא הייתה שום תנועה בדירוגים הבוקר (הטבלה יציבה ללא שינויי מיקום).\n"
+        movements_text = (
+            "📈 *שינויים אמיתיים הבוקר:*\n"
+            "➖ לא הייתה שום תנועה בדירוגים הבוקר (הטבלה יציבה ללא שינויי ציון או מיקום).\n"
+        )
 
     usage = google_client.get_monthly_usage()
     quota_line = f"• מכסת גוגל של סושי רדאר החודש: `{usage.get('get_place', 0)}/450` רענונים (`₪0`)\n"
