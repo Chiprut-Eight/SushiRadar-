@@ -126,7 +126,7 @@ def _describe_score_change_reasons(old_m: Optional[dict[str, Any]], r: models.Re
     old_g = old_m.get("google_rating")
     new_g = r.google_rating
     old_g_cnt = int(old_m.get("google_ratings_total") or 0)
-    new_g_cnt = int(r.google_ratings_total or 0)
+    new_g_cnt = r.google_ratings_total or 0
     if old_g != new_g and new_g is not None:
         reasons.append(f"גוגל {old_g}⬅️{new_g}" if old_g is not None else f"גוגל {new_g}")
     elif old_g_cnt != new_g_cnt:
@@ -144,7 +144,7 @@ def _describe_score_change_reasons(old_m: Optional[dict[str, Any]], r: models.Re
         reasons.append(f"תן ביס {old_tb}⬅️{new_tb}" if old_tb is not None else f"תן ביס חדש {new_tb}")
 
     old_revs = int(old_m.get("total_reviews") or 0)
-    new_revs = int(r.total_reviews or 0)
+    new_revs = r.total_reviews or 0
     if new_revs > old_revs:
         reasons.append(f"+{new_revs - old_revs} ביקורות טקסט")
 
@@ -194,10 +194,10 @@ def run_daily_scan_sync() -> None:
     prev_metrics: dict[int, dict[str, Any]] = {
         r.id: {
             "google_rating": r.google_rating,
-            "google_ratings_total": int(r.google_ratings_total or 0),
+            "google_ratings_total": r.google_ratings_total or 0,
             "wolt_rating": r.wolt_rating,
             "tenbis_rating": r.tenbis_rating,
-            "total_reviews": int(r.total_reviews or 0),
+            "total_reviews": r.total_reviews or 0,
         }
         for r in prev_ordered
     }
