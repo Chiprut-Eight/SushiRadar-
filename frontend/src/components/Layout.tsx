@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import AdBanner from './AdBanner';
 import NavigationModal from './NavigationModal';
+import { TOP_ADVERTISER_BANNERS } from '../data/banners';
 import './Layout.css';
 
 import { searchRestaurantLocal, type Restaurant } from '../services/firebase';
@@ -134,12 +135,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   const whatsappAdUrl = `https://wa.me/972523445081?text=${encodeURIComponent(t('whatsapp_ad_prefill'))}`;
 
-  const topAdvertiserBanners = [
-    {
-      altText: t('banner_demo_text'),
-      linkUrl: whatsappAdUrl,
-    },
-  ];
+  const topAdvertiserBanners = TOP_ADVERTISER_BANNERS;
 
   const bottomAdvertiserBanners = [
     {
@@ -350,8 +346,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
         {!isAdminRoute && (
           <>
-            {/* Banner 1 - Above Business Section */}
-            <AdBanner banners={topAdvertiserBanners} rotationInterval={5000} />
+            {/* Banner 1 - Above Business Section (shown outside /play since /play renders its own game banner) */}
+            {!isGameRoute && <AdBanner banners={topAdvertiserBanners} rotationInterval={5000} />}
 
             {/* Global Business Section */}
             <div

@@ -108,9 +108,22 @@
   transform: scale(1.2);
 }
 
+.ad-banner-wrapper.ad-banner-compact {
+  margin: 0.45rem auto 0.15rem;
+}
+
+.ad-banner-wrapper.ad-banner-compact .ad-banner-cta {
+  font-size: 0.7rem;
+  margin-top: 3px;
+}
+
 @media (max-width: 768px) {
   .ad-banner-wrapper {
     margin: 0.75rem auto;
+  }
+
+  .ad-banner-wrapper.ad-banner-compact {
+    margin: 0.35rem auto 0.1rem;
   }
 
   .ad-banner-placeholder {

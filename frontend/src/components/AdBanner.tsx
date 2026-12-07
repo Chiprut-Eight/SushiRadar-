@@ -17,9 +17,11 @@ interface AdBannerProps {
   banners: BannerItem[];
   /** Rotation interval in milliseconds (default: 5000ms) */
   rotationInterval?: number;
+  /** Compact vertical spacing for embedding inside tighter views such as the game page */
+  compact?: boolean;
 }
 
-const AdBanner: React.FC<AdBannerProps> = ({ banners, rotationInterval = 5000 }) => {
+const AdBanner: React.FC<AdBannerProps> = ({ banners, rotationInterval = 5000, compact = false }) => {
   const { t, i18n } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -43,7 +45,10 @@ const AdBanner: React.FC<AdBannerProps> = ({ banners, rotationInterval = 5000 })
   const currentBanner = banners[currentIndex];
 
   return (
-    <div className="ad-banner-wrapper" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+    <div
+      className={`ad-banner-wrapper ${compact ? 'ad-banner-compact' : ''}`}
+      dir={i18n.language === 'he' ? 'rtl' : 'ltr'}
+    >
       <a
         href={currentBanner.linkUrl}
         target="_blank"
@@ -70,7 +75,7 @@ const AdBanner: React.FC<AdBannerProps> = ({ banners, rotationInterval = 5000 })
           </div>
         )}
       </a>
-      <p className="ad-banner-cta">{t('banner_cta')}</p>
+      {currentBanner.imageUrl && <p className="ad-banner-cta">{t('banner_cta')}</p>}
       {banners.length > 1 && (
         <div className="ad-banner-dots">
           {banners.map((_, idx) => (

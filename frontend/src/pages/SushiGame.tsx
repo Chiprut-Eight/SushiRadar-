@@ -37,6 +37,8 @@ import {
 import { SushiSoundEngine } from '../game/sushiSoundEffects';
 import SushiRollCanvas from '../components/game/SushiRollCanvas';
 import ShareDrawer from '../components/game/ShareDrawer';
+import AdBanner from '../components/AdBanner';
+import { GAME_ADVERTISER_BANNERS } from '../data/banners';
 import { generateSushiShareCard } from '../utils/sushiShareCardGenerator';
 import { trackUserAction } from '../services/analytics';
 import './SushiGame.css';
@@ -777,6 +779,8 @@ const SushiGame: React.FC = () => {
           )}
         </section>
       )}
+
+      <AdBanner banners={GAME_ADVERTISER_BANNERS} rotationInterval={5000} compact />
     </div>
   );
 };

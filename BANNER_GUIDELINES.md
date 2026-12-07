@@ -52,8 +52,10 @@
   * לחיצה על הבאנר פותחת בלשונית חדשה (`target="_blank"`) את **עמוד העסק בגוגל (Google Maps / Google Business Profile)** של המפרסם, כדי שהמשתמש יוכל לדרג את העסק, להוסיף ביקורת או לנווט אליו.
   * מתחת לבאנר מוצג הכיתוב הקבוע: *"דרגו אותנו והוסיפו ביקורת"*.
 * **מיקומי הבאנרים ב-[`frontend/src/components/Layout.tsx`](file:///c:/Dev/SushiRadar/frontend/src/components/Layout.tsx)**:
-  1. **מיקום עליון (Banner 1)**: מעל חיפוש העסקים (`"האם העסק שלך ברדאר?"`).
+  1. **מיקום עליון (Banner 1)**: מעל חיפוש העסקים (`"האם העסק שלך ברדאר?"`) וכפתור הווצאפ.
   2. **מיקום תחתון (Banner 2)**: מתחת לכפתור `"שלח הודעת ווצאפ עכשיו"`.
+* **באנר עמוד המשחק** ב-[`frontend/src/pages/SushiGame.tsx`](file:///c:/Dev/SushiRadar/frontend/src/pages/SushiGame.tsx):
+  * מוצג ישירות מתחת למשחק (`"אתגר חיתוך הרול"`, `/play`) בכל שלבי הסיבוב (מסך פתיחה, משחק ותוצאות).
 * **מיקומי באנרים אזוריים** ב-[`frontend/src/pages/RegionalDashboard.tsx`](file:///c:/Dev/SushiRadar/frontend/src/pages/RegionalDashboard.tsx):
   * באנר ייעודי לכל אזור (`north`, `center`, `south`, `sharon`, `shfela`) מתחת לכרטיס "הסושי מאסטר באזור עכשיו".
 * **משבצת קופון ניווט** ב-[`frontend/src/components/NavigationModal.tsx`](file:///c:/Dev/SushiRadar/frontend/src/components/NavigationModal.tsx):
