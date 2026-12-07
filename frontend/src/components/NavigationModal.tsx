@@ -1,8 +1,26 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigation, MapPin, Trophy, X, ExternalLink, Ticket } from 'lucide-react';
-import type { Restaurant } from '../services/firebase';
+import {
+  Check,
+  Download,
+  ExternalLink,
+  Image as ImageIcon,
+  Link2,
+  MapPin,
+  Navigation,
+  Share2,
+  Ticket,
+  Trophy,
+  X,
+} from 'lucide-react';
+import { getAllRankedRestaurants, type Restaurant } from '../services/firebase';
 import { trackUserAction } from '../services/analytics';
+import { copySpotLink, getRestaurantStanding, getSpotShareUrl } from '../utils/spotSharing';
+import {
+  generateSpotShareCard,
+  shareOrDownloadSpotCard,
+  type GeneratedSpotCard,
+} from '../utils/spotShareCardGenerator';
 import './NavigationModal.css';
 
 interface NavigationModalProps {
@@ -10,7 +28,7 @@ interface NavigationModalProps {
   onClose: () => void;
 }
 
-interface CouponCampaign {
+export interface CouponCampaign {
   matchName: string;
   couponTextHe: string;
   couponTextEn: string;
@@ -25,14 +43,30 @@ const ACTIVE_NAVIGATION_COUPONS: CouponCampaign[] = [
   // }
 ];
 
+export function getActiveNavigationCoupon(restaurantName: string): CouponCampaign | undefined {
+  return ACTIVE_NAVIGATION_COUPONS.find((c) => restaurantName.includes(c.matchName));
+}
+
 const NavigationModal: React.FC<NavigationModalProps> = ({ restaurant, onClose }) => {
   const { t, i18n } = useTranslation();
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [showStoryPreview, setShowStoryPreview] = useState(false);
+  const [storyCard, setStoryCard] = useState<GeneratedSpotCard | null>(null);
+  const [isGeneratingStory, setIsGeneratingStory] = useState(false);
+  const [isSharingStory, setIsSharingStory] = useState(false);
+
+  useEffect(() => {
+    setCopiedLink(false);
+    setShowStoryPreview(false);
+    setStoryCard(null);
+    setIsGeneratingStory(false);
+  }, [restaurant?.id]);
 
   if (!restaurant) return null;
 
-  const matchedCoupon = ACTIVE_NAVIGATION_COUPONS.find((c) =>
-    restaurant.name.includes(c.matchName)
-  );
+  const lang: 'he' | 'en' = i18n.language === 'he' ? 'he' : 'en';
+  const matchedCoupon = getActiveNavigationCoupon(restaurant.name);
+  const spotUrl = getSpotShareUrl(restaurant);
 
   const fullLocationText =
     restaurant.address && restaurant.address !== restaurant.city
@@ -48,12 +82,67 @@ const NavigationModal: React.FC<NavigationModalProps> = ({ restaurant, onClose }
   const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(wazeAddressQuery)}&navigate=yes`;
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchAddressQuery)}`;
 
+  const handleOpenStoryCard = async () => {
+    setShowStoryPreview(true);
+    if (storyCard) return;
+    setIsGeneratingStory(true);
+    try {
+      const allRanked = getAllRankedRestaurants();
+      const standing = getRestaurantStanding(restaurant, allRanked, lang);
+      const host =
+        typeof window !== 'undefined' && window.location?.host
+          ? window.location.host
+          : 'sushiradar-app.web.app';
+      const generated = await generateSpotShareCard({
+        restaurant,
+        standing,
+        lang,
+        siteHost: host,
+      });
+      setStoryCard(generated);
+    } catch (err) {
+      console.error('Failed to generate Story card:', err);
+    } finally {
+      setIsGeneratingStory(false);
+    }
+  };
+
+  const handleShareStory = async () => {
+    if (!storyCard) return;
+    setIsSharingStory(true);
+    try {
+      await shareOrDownloadSpotCard(storyCard.blob, restaurant, spotUrl, lang);
+    } finally {
+      setIsSharingStory(false);
+    }
+  };
+
+  const handleDownloadStory = () => {
+    if (!storyCard) return;
+    const objectUrl = URL.createObjectURL(storyCard.blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = `sushiradar-${restaurant.id}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  };
+
+  const handleCopySpotLink = async () => {
+    const ok = await copySpotLink(spotUrl);
+    if (ok) {
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2200);
+    }
+  };
+
   return (
     <div className="nav-modal-overlay" onClick={onClose}>
       <div
         className="nav-modal-card"
         onClick={(e) => e.stopPropagation()}
-        dir={i18n.language === 'he' ? 'rtl' : 'ltr'}
+        dir={lang === 'he' ? 'rtl' : 'ltr'}
       >
         <button className="nav-modal-close" onClick={onClose} aria-label={t('btn_close')}>
           <X size={20} />
@@ -82,45 +171,115 @@ const NavigationModal: React.FC<NavigationModalProps> = ({ restaurant, onClose }
           </p>
         </div>
 
-        <p className="nav-modal-prompt">{t('nav_choose_app')}</p>
-
-        <div className="nav-modal-actions">
-          <a
-            href={wazeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-app-btn waze-btn"
-            onClick={() => {
-              void trackUserAction('nav_waze');
-              onClose();
-            }}
-          >
-            <div className="nav-app-icon">🚗</div>
-            <div className="nav-app-info">
-              <span className="nav-app-name">Waze</span>
-              <span className="nav-app-desc">{t('nav_waze_sub')}</span>
+        {showStoryPreview ? (
+          <div className="nav-story-pane">
+            <div className="nav-story-preview-box">
+              {isGeneratingStory ? (
+                <div className="nav-story-loading">{t('spot_story_generating')}</div>
+              ) : storyCard ? (
+                <img
+                  src={storyCard.dataUrl}
+                  alt={restaurant.name}
+                  className="nav-story-preview-img"
+                />
+              ) : (
+                <div className="nav-story-loading">{t('spot_story_generating')}</div>
+              )}
             </div>
-            <ExternalLink size={18} className="nav-app-arrow" />
-          </a>
 
-          <a
-            href={googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-app-btn gmaps-btn"
-            onClick={() => {
-              void trackUserAction('nav_gmaps');
-              onClose();
-            }}
-          >
-            <div className="nav-app-icon">🗺️</div>
-            <div className="nav-app-info">
-              <span className="nav-app-name">Google Maps</span>
-              <span className="nav-app-desc">{t('nav_gmaps_sub')}</span>
+            <div className="nav-story-actions">
+              <button
+                type="button"
+                className="nav-story-primary-btn"
+                disabled={!storyCard || isSharingStory}
+                onClick={() => void handleShareStory()}
+              >
+                <Share2 size={17} />
+                <span>{t('spot_story_share_btn')}</span>
+              </button>
+              <div className="nav-share-row">
+                <button
+                  type="button"
+                  className="nav-share-btn"
+                  disabled={!storyCard}
+                  onClick={handleDownloadStory}
+                >
+                  <Download size={15} />
+                  <span>{t('spot_story_download_btn')}</span>
+                </button>
+                <button
+                  type="button"
+                  className="nav-share-btn"
+                  onClick={() => setShowStoryPreview(false)}
+                >
+                  <span>{t('spot_story_back_btn')}</span>
+                </button>
+              </div>
             </div>
-            <ExternalLink size={18} className="nav-app-arrow" />
-          </a>
-        </div>
+          </div>
+        ) : (
+          <>
+            <p className="nav-modal-prompt">{t('nav_choose_app')}</p>
+
+            <div className="nav-modal-actions">
+              <a
+                href={wazeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-app-btn waze-btn"
+                onClick={() => {
+                  void trackUserAction('nav_waze');
+                  onClose();
+                }}
+              >
+                <div className="nav-app-icon">🚗</div>
+                <div className="nav-app-info">
+                  <span className="nav-app-name">Waze</span>
+                  <span className="nav-app-desc">{t('nav_waze_sub')}</span>
+                </div>
+                <ExternalLink size={18} className="nav-app-arrow" />
+              </a>
+
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-app-btn gmaps-btn"
+                onClick={() => {
+                  void trackUserAction('nav_gmaps');
+                  onClose();
+                }}
+              >
+                <div className="nav-app-icon">🗺️</div>
+                <div className="nav-app-info">
+                  <span className="nav-app-name">Google Maps</span>
+                  <span className="nav-app-desc">{t('nav_gmaps_sub')}</span>
+                </div>
+                <ExternalLink size={18} className="nav-app-arrow" />
+              </a>
+            </div>
+
+            <div className="nav-share-row">
+              <button
+                type="button"
+                className="nav-share-btn"
+                onClick={() => void handleOpenStoryCard()}
+              >
+                <ImageIcon size={15} />
+                <span>{t('spot_share_story_btn')}</span>
+              </button>
+
+              <button
+                type="button"
+                className={`nav-share-btn ${copiedLink ? 'copied' : ''}`}
+                onClick={() => void handleCopySpotLink()}
+              >
+                {copiedLink ? <Check size={15} /> : <Link2 size={15} />}
+                <span>{copiedLink ? t('spot_link_copied') : t('spot_copy_link_btn')}</span>
+              </button>
+            </div>
+          </>
+        )}
 
         {matchedCoupon ? (
           <div className="nav-coupon-box nav-coupon-active">

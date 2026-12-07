@@ -174,6 +174,16 @@ const resources = {
       "nav_universal_note": "מותאם אוטומטית לאפליקציות בנייד ולדפדפן במחשב",
       "nav_coupon_badge": "הטבת מפרסם בלעדית למגיעים מהרדאר:",
       "nav_coupon_demo_text": "בעלי הסושייה? הוסיפו כאן קופון הטבה למנווטים אליכם — דברו איתנו",
+      "spot_share_story_btn": "תמונה לסטורי",
+      "spot_copy_link_btn": "קישור ישיר לעסק",
+      "spot_link_copied": "הקישור הועתק!",
+      "spot_story_generating": "מכין תמונה לסטורי...",
+      "spot_story_share_btn": "שתפו לסטורי / ווצאפ",
+      "spot_story_download_btn": "שמור תמונה",
+      "spot_story_back_btn": "חזרה",
+      "spot_view_full_radar": "למכ\"ם המלא של ישראל",
+      "spot_play_challenge": "שחקו באתגר",
+      "spot_radar_score_label": "ציון המכ\"ם",
       "no_data": "לא נמצאו נתונים."
     }
   },
@@ -349,6 +359,16 @@ const resources = {
       "nav_universal_note": "Automatically adapts to mobile apps and desktop browsers",
       "nav_coupon_badge": "Exclusive Radar Coupon:",
       "nav_coupon_demo_text": "Sushi bar owner? Add a special coupon here for diners navigating to you — talk to us",
+      "spot_share_story_btn": "Story Card",
+      "spot_copy_link_btn": "Copy Direct Link",
+      "spot_link_copied": "Link Copied!",
+      "spot_story_generating": "Generating Story card...",
+      "spot_story_share_btn": "Share to Story / WhatsApp",
+      "spot_story_download_btn": "Save PNG",
+      "spot_story_back_btn": "Back",
+      "spot_view_full_radar": "View Full Radar",
+      "spot_play_challenge": "Play Challenge",
+      "spot_radar_score_label": "Radar Score",
       "no_data": "No data found."
     }
   }

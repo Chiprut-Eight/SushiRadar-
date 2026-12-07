@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -17,10 +17,12 @@ import {
 } from 'lucide-react';
 import AdBanner from './AdBanner';
 import NavigationModal from './NavigationModal';
+import SpotSpotlightModal from './SpotSpotlightModal';
 import { TOP_ADVERTISER_BANNERS } from '../data/banners';
 import './Layout.css';
 
-import { searchRestaurantLocal, type Restaurant } from '../services/firebase';
+import { getAllRankedRestaurants, searchRestaurantLocal, type Restaurant } from '../services/firebase';
+import { findRestaurantBySpotParam } from '../utils/spotSharing';
 import { trackUserAction } from '../services/analytics';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -34,6 +36,14 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isGameRoute = location.pathname.startsWith('/play');
+
+  const allRanked = useMemo(() => getAllRankedRestaurants(), []);
+  const spotParam = new URLSearchParams(location.search).get('spot');
+  const spotlightRestaurant = useMemo(
+    () => findRestaurantBySpotParam(spotParam, allRanked),
+    [spotParam, allRanked]
+  );
+  const isSpotlightMode = Boolean(spotlightRestaurant);
 
   const [activeInfo, setActiveInfo] = useState<string | null>(null);
   const modalHistoryPushedRef = useRef<boolean>(false);
@@ -75,7 +85,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   });
 
   useEffect(() => {
-    if (showWelcomePopup && !isAdminRoute && !isGameRoute) {
+    if (showWelcomePopup && !isAdminRoute && !isGameRoute && !isSpotlightMode) {
       document.body.classList.add('welcome-popup-active');
     } else {
       document.body.classList.remove('welcome-popup-active');
@@ -83,10 +93,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     return () => {
       document.body.classList.remove('welcome-popup-active');
     };
-  }, [showWelcomePopup, isAdminRoute, isGameRoute]);
+  }, [showWelcomePopup, isAdminRoute, isGameRoute, isSpotlightMode]);
 
   useEffect(() => {
-    if (!showWelcomePopup || isAdminRoute || isGameRoute) return;
+    if (!showWelcomePopup || isAdminRoute || isGameRoute || isSpotlightMode) return;
 
     const updatePopupOffset = () => {
       const overlayEl = welcomeOverlayRef.current;
@@ -116,7 +126,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       window.clearTimeout(timerId);
       window.removeEventListener('resize', updatePopupOffset);
     };
-  }, [showWelcomePopup, isAdminRoute, isGameRoute, location.pathname]);
+  }, [showWelcomePopup, isAdminRoute, isGameRoute, isSpotlightMode, location.pathname]);
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [menuOpenForPath, setMenuOpenForPath] = useState<string | null>(null);
@@ -615,7 +625,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         </div>
       )}
 
-      {showWelcomePopup && !isAdminRoute && !isGameRoute && (
+      {showWelcomePopup && !isAdminRoute && !isGameRoute && !isSpotlightMode && (
         <div
           ref={welcomeOverlayRef}
           className="modal-overlay welcome-popup-overlay"
@@ -708,6 +718,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         restaurant={navRestaurant}
         onClose={() => setNavRestaurant(null)}
       />
+
+      {spotlightRestaurant && (
+        <SpotSpotlightModal
+          restaurant={spotlightRestaurant}
+          allRanked={allRanked}
+          onCloseToRadar={() => navigate(location.pathname, { replace: true })}
+          onGoToGame={() => navigate('/play')}
+        />
+      )}
     </div>
   );
 };
