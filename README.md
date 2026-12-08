@@ -182,3 +182,9 @@ SushiRadar/
    * `index.html` בעברית (`lang="he" dir="rtl"`), viewport נגיש (ללא `user-scalable=no`), תמונת OG (`1200×630` `og-cover.jpg`), `robots.txt` (חסימת `/admin`) ו־`Cache-Control` מעודכן ב-`firebase.json`.
    * הוק `usePageSeo` + הזרקת `JSON-LD` (`WebSite`, `ItemList`, `Restaurant`, `FAQPage`, `WebApplication`) ודפי ערים מאונדקסים (`/city/:slug`) לכל עיר עם `3+` עסקים (מלווים באקורדיון שאלות נפוצות סגור כברירת מחדל ב-`SeoFooterSection`).
    * פיצול Bundle (`React.lazy` + `manualChunks`) + סקריפט `scripts/postbuild-seo.mjs` היוצר Pre-rendered HTML לכל העמודים והערים ו־`sitemap.xml` מעודכן אוטומטית בכל Build, וחיבור הנכס ל-**Google Search Console**.
+8. **מדיניות אי-חשיפת מספרים פנימיים למשתמשים (Public Copy & OG Privacy Rule)**:
+   * **אסור לחשוף לגולשים בשום טקסט ציבורי** (FAQ, מודאל הסבר, דפי ערים, כרטיסי שיתוף או תגיות Meta/OG):
+     * **חלוקת אחוזים ומשקולות של האלגוריתם** (להסביר איכותנית בלבד ללא חשיפת `40% / 30% / 15% / 15%` ב-FAQ או בממשק).
+     * **מספר המסעדות/העסקים ברדאר** (לא כמות ארצית כמו `300+` או `${restaurants.length}`, ולא כמות עסקים לעיר בכותרות או בכפתורי הערים).
+     * **זהות המקום הראשון הנוכחי בתגיות OG / Meta / תצוגת קישור בוואטסאפ** (`index.html`, `Home.tsx`, `CityDashboard.tsx`, `postbuild-seo.mjs`) — כדי שגם שיתוף האתר וגם שיתוף קישור ישיר של עסק (`/?spot=<id>`) יציגו תמיד טקסט שיווקי מזמין ונייטרלי שלא חושף מתחרה או נתון פנימי.
+   * לשמור את חלונית הניווט (`NavigationModal.tsx`) נקייה וללא הערות טכניות מיותרות למשתמש (כגון `"מותאם אוטומטית לאפליקציות בנייד ולדפדפן במחשב"`).

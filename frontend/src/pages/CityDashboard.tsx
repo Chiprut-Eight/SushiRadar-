@@ -46,8 +46,8 @@ const CityDashboard: React.FC = () => {
       : 'SushiRadar — הסושי מאסטר של ישראל',
     description: cityData
       ? isHe
-        ? `דירוג חי ויומי של ${restaurants.length} הסושיות המובילות ב${cityName}. מקום #1 עכשיו: ${cityLeader?.name || ''} (${cityLeader ? cityLeader.bayesian_average.toFixed(1) : ''}%). ניווט מהיר ב-Waze וב-Google Maps.`
-        : `Live daily ranking of top ${restaurants.length} sushi spots in ${cityName}. #1 right now: ${cityLeader?.name || ''}.`
+        ? `איפה אוכלים סושי מצוין ב${cityName}? גלו את דירוג הסושיות המובילות ב${cityName} — עדכון יומי חי לפי ביקורות אמת וניווט מהיר ב-Waze.`
+        : `Looking for great sushi in ${cityName}? Discover the live daily ranking of top sushi bars in ${cityName} with instant Waze & Google Maps navigation.`
       : 'מכ"ם הסושי החי של ישראל.',
     path: cityData ? `/city/${citySlug}` : '/near-me',
     jsonLd: cityData
@@ -84,8 +84,8 @@ const CityDashboard: React.FC = () => {
         </h1>
         <p className="city-page-subtitle">
           {isHe
-            ? `${restaurants.length} סושיות מדורגות בעיר ${cityName} (${regionLabel}) לפי שקלול ביקורות אמת ודירוג המכ"ם היומי`
-            : `${restaurants.length} ranked sushi venues in ${cityName} updated daily on SushiRadar`}
+            ? `דירוג הסושיות המובילות בעיר ${cityName} (${regionLabel}) לפי שקלול ביקורות אמת ודירוג המכ"ם היומי`
+            : `Top ranked sushi venues in ${cityName} updated daily on SushiRadar`}
         </p>
       </header>
 
@@ -190,7 +190,7 @@ const CityDashboard: React.FC = () => {
           <div className="city-nearby-links">
             {regionCities.map((c) => (
               <Link key={c.slug} to={`/city/${c.slug}`} className="city-nearby-chip">
-                {c.city} ({c.count})
+                {c.city}
               </Link>
             ))}
           </div>

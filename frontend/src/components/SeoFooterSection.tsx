@@ -10,7 +10,7 @@ export const SUSHI_FAQ_HE = [
   {
     question: 'איך SushiRadar מחשב ומדרג את הסושיות הטובות בישראל?',
     answer:
-      'המכ"ם משקלל מדי יום מוניטין ארוך שנים בגוגל (40%), מדדי שביעות רצון ממשלוחים ב-Wolt (30%) וב-10Bis (15%), וניתוח סנטימנט בעברית (NLP) של ביקורות אמת אחרונות על טריות הדג, איכות האורז והשירות (15%), תוך כיול הוגן לסושיות שף שאינן עובדות במשלוחים.',
+      'המכ"ם משקלל מדי יום מוניטין ארוך שנים בגוגל, מדדי שביעות רצון ממשלוחים ב-Wolt וב-10Bis, וניתוח סנטימנט בעברית (NLP) של ביקורות אמת אחרונות על טריות הדג, איכות האורז והשירות — תוך כיול הוגן לסושיות שף שאינן עובדות במשלוחים.',
   },
   {
     question: 'כל כמה זמן מתעדכן דירוג הסושיות באתר?',
@@ -33,12 +33,12 @@ export const SUSHI_FAQ_EN = [
   {
     question: 'How does SushiRadar rank the best sushi spots in Israel?',
     answer:
-      'SushiRadar daily combines Bayesian Google reputation (40%), Wolt (30%) and 10Bis (15%) delivery ratings with fair fallback calibration for dine-in chef sushi bars, plus live Hebrew NLP sentiment on recent diner reviews (15%).',
+      'SushiRadar daily combines long-term Google reputation, Wolt and 10Bis delivery ratings with fair calibration for dine-in chef sushi bars, and live Hebrew NLP sentiment on recent diner reviews.',
   },
   {
     question: 'How often are sushi rankings updated?',
     answer:
-      'Our autonomous pipeline scans and recalculates rankings every night across over 300 authentic sushi bars and Japanese restaurants in Israel.',
+      'Our autonomous pipeline scans and recalculates rankings every night across authentic sushi bars and Japanese restaurants in Israel.',
   },
   {
     question: 'How can I find recommended sushi near me?',

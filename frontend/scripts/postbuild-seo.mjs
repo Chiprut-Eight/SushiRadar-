@@ -181,15 +181,15 @@ function main() {
   indexedCities.sort((a, b) => b.count - a.count || b.restaurants[0].bayesian_average - a.restaurants[0].bayesian_average);
 
   const routes = [];
-  const top1 = restaurants[0];
 
   // 1. Home (/)
   routes.push({
     path: '/',
     priority: '1.0',
     changefreq: 'daily',
-    title: 'SushiRadar - הסושי מאסטר עכשיו | דירוג הסושיות בישראל',
-    description: `מכ"ם הסושי החי של ישראל — דירוג יומי ושקוף של ${restaurants.length} סושיות בישראל. מקום #1 עכשיו: ${top1?.name || ''} (${top1 ? Number(top1.bayesian_average).toFixed(1) : ''}%).`,
+    title: 'SushiRadar — מכ"ם הסושי של ישראל | הדירוג החי',
+    description:
+      'איפה אוכלים היום סושי באמת טוב? היכנסו למכ"ם החי של ישראל — דירוג יומי ואובייקטיבי של הסושיות המובילות לפי ביקורות אמת, אזור וקרבה אליכם.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -203,7 +203,7 @@ function main() {
     ],
     bodyHtml: renderSemanticBody(
       'SushiRadar — הסושי מאסטר של ישראל',
-      `דירוג יומי ואובייקטיבי של ${restaurants.length} סושיות ומסעדות יפניות בישראל. מקום #1 היום: ${top1?.name || ''}.`,
+      'דירוג יומי ואובייקטיבי של הסושיות המובילות בישראל לפי ביקורות אמת, אזור ומיקום GPS.',
       restaurants,
       indexedCities
     ),
@@ -277,13 +277,12 @@ function main() {
   // 5. All Indexed Cities (3+ venues)
   for (const c of indexedCities) {
     const p = `/city/${c.slug}`;
-    const leader = c.restaurants[0];
     routes.push({
       path: p,
       priority: '0.8',
       changefreq: 'daily',
       title: `הסושיות המומלצות ב${c.city} | דירוג חי — SushiRadar`,
-      description: `דירוג חי ויומי של ${c.count} הסושיות המובילות ב${c.city}. מקום #1 עכשיו: ${leader.name} (${Number(leader.bayesian_average).toFixed(1)}%).`,
+      description: `איפה אוכלים סושי מצוין ב${c.city}? גלו את דירוג הסושיות המובילות ב${c.city} — עדכון יומי חי לפי ביקורות אמת וניווט מהיר ב-Waze.`,
       jsonLd: buildItemListJsonLd(
         `הסושיות המומלצות ב${c.city}`,
         `טבלת הדירוג היומית של סושיות ב${c.city} לפי SushiRadar`,
@@ -292,7 +291,7 @@ function main() {
       ),
       bodyHtml: renderSemanticBody(
         `הסושיות המומלצות ב${c.city}`,
-        `${c.count} סושיות מדורגות בעיר ${c.city} לפי ציון המכ"ם היומי של SushiRadar.`,
+        `דירוג הסושיות המובילות בעיר ${c.city} לפי ציון המכ"ם היומי של SushiRadar.`,
         c.restaurants,
         indexedCities
       ),

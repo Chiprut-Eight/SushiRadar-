@@ -34,12 +34,12 @@ const Home: React.FC = () => {
   usePageSeo({
     title:
       i18n.language === 'he'
-        ? 'SushiRadar - הסושי מאסטר עכשיו | דירוג הסושיות בישראל'
+        ? 'SushiRadar — מכ"ם הסושי של ישראל | הדירוג החי'
         : 'SushiRadar - Top Ranked Sushi Spots in Israel',
     description:
       i18n.language === 'he'
-        ? `מכ"ם הסושי החי של ישראל — דירוג יומי ושקוף של הסושיות המובילות. מקום #1 עכשיו: ${nationalMaster?.name || ''} (${nationalMaster ? nationalMaster.bayesian_average.toFixed(1) : ''}%).`
-        : 'Live daily ranking of top sushi bars and Japanese restaurants across Israel.',
+        ? 'איפה אוכלים היום סושי באמת טוב? היכנסו למכ"ם החי של ישראל — דירוג יומי ואובייקטיבי של הסושיות המובילות לפי ביקורות אמת, אזור וקרבה אליכם.'
+        : 'Craving top-notch sushi in Israel? Explore the live daily ranking of the best sushi bars by real reviews, city, region, and GPS near you.',
     path: '/',
     jsonLd: [
       buildWebsiteJsonLd(),
