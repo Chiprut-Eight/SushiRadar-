@@ -18,6 +18,7 @@ import {
 import AdBanner from './AdBanner';
 import NavigationModal from './NavigationModal';
 import SpotSpotlightModal from './SpotSpotlightModal';
+import SeoFooterSection from './SeoFooterSection';
 import { TOP_ADVERTISER_BANNERS } from '../data/banners';
 import './Layout.css';
 
@@ -476,6 +477,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
             {/* Banner 2 - Below Business Section */}
             <AdBanner banners={bottomAdvertiserBanners} rotationInterval={7000} />
+
+            {/* Collapsed Cities & FAQ SEO Accordion (Hidden on /play and /admin) */}
+            {!isGameRoute && <SeoFooterSection />}
           </>
         )}
       </main>

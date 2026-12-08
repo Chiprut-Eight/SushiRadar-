@@ -1,0 +1,115 @@
+.city-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.city-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.city-page-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  font-weight: 900;
+  color: #fff7ed;
+  border-bottom: 2px solid #f43f5e;
+  padding-bottom: 0.4rem;
+}
+
+.city-title-icon {
+  color: #fb7185;
+  flex-shrink: 0;
+}
+
+.city-page-subtitle {
+  margin: 0;
+  max-width: 650px;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.city-actions-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.city-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.62rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.42);
+  color: #fecdd3;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.city-action-pill:hover {
+  background: rgba(244, 63, 94, 0.24);
+  border-color: #fb7185;
+  color: #fff;
+}
+
+.city-nearby-strip {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.city-nearby-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fda4af;
+}
+
+.city-nearby-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.city-nearby-chip {
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.city-nearby-chip:hover {
+  border-color: #fb7185;
+  color: #fff;
+}
+
+.city-empty-box {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}

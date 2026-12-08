@@ -8,6 +8,7 @@ import {
   getBundledRegionalRankings,
   type Restaurant,
 } from '../services/firebase';
+import { buildRestaurantListJsonLd, usePageSeo } from '../utils/seo';
 import NavigationModal from '../components/NavigationModal';
 import AdBanner, { type BannerItem } from '../components/AdBanner';
 
@@ -52,6 +53,24 @@ const RegionalDashboard: React.FC = () => {
   };
 
   const currentRegionName = id ? regionNameMap[id] : '';
+
+  usePageSeo({
+    title:
+      i18n.language === 'he'
+        ? `הסושיות המומלצות באזור ${currentRegionName} | SushiRadar`
+        : `Best Sushi in ${currentRegionName} | SushiRadar`,
+    description:
+      i18n.language === 'he'
+        ? `טבלת דירוג הסושיות המובילות באזור ${currentRegionName} — עדכון יומי חי לפי גוגל, וולט, תן ביס וניתוח ביקורות.`
+        : `Daily live ranking of top sushi restaurants in ${currentRegionName}.`,
+    path: `/region/${activeRegionId}`,
+    jsonLd: buildRestaurantListJsonLd({
+      name: `הסושיות המומלצות באזור ${currentRegionName}`,
+      description: `דירוג הסושיות באזור ${currentRegionName} לפי SushiRadar`,
+      path: `/region/${activeRegionId}`,
+      restaurants,
+    }),
+  });
 
   useEffect(() => {
     let cancelled = false;

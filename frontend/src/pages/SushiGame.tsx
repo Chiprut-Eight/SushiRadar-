@@ -40,6 +40,7 @@ import ShareDrawer from '../components/game/ShareDrawer';
 import AdBanner from '../components/AdBanner';
 import { GAME_ADVERTISER_BANNERS } from '../data/banners';
 import { generateSushiShareCard } from '../utils/sushiShareCardGenerator';
+import { buildGameJsonLd, usePageSeo } from '../utils/seo';
 import { trackUserAction } from '../services/analytics';
 import './SushiGame.css';
 
@@ -66,6 +67,15 @@ const SushiGame: React.FC = () => {
   const navigate = useNavigate();
   const isHe = i18n.language === 'he';
   const langKey: 'he' | 'en' = isHe ? 'he' : 'en';
+
+  usePageSeo({
+    title: isHe ? 'אתגר חיתוך הרול — משחק סושי מאסטר | SushiRadar' : 'Futomaki Roll Slicing Challenge | SushiRadar',
+    description: isHe
+      ? 'קחו את הסכין וחתכו רול פוטומאקי ל-8 חתיכות שוות בסימטריה לפי העין בלבד — שחקו ושתפו תוצאה!'
+      : 'Grab the knife and slice a Futomaki roll into 8 symmetric pieces blindly by eye!',
+    path: '/play',
+    jsonLd: buildGameJsonLd(),
+  });
 
   const [phase, setPhase] = useState<GamePhase>('intro');
   const [playerName, setPlayerName] = useState<string>(() => getSavedPlayerName());

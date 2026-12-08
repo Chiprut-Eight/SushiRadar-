@@ -76,10 +76,15 @@
   * 7 חיתוכים עיוורים ליצירת 8 חתיכות שוות, מדידת סטייה ממוצעת במ"מ, דרגות סושי מאסטר / סושי מאסטרית בהתאמת מגדר, מחולל כרטיסי סטורי `1080×1920` (`sushiShareCardGenerator.ts`) ומדידת התחלות/השלמות/שיתופים ב-`/admin`.
   * **חוק התאמת כל שלבי המשחק למסך הטלפון**: מסך הפתיחה (`intro` — כולל `font-size: 1rem` בשדה השם למניעת זום אוטומטי ב-iOS), מסך המשחק (`playing` — `clamp(..., dvh, ...)`), מסך התוצאות (`results` — כותרת + טבעת אופקית במובייל ורשת `4×2` ל-8 החתיכות) ומגירת השיתוף (`ShareDrawer.css`) מותאמים לגובה מסכי טלפון ללא צורך בגלילה מיותרת.
 * **איתור קרוב אלי (`/near-me`) וניווט מהיר**: כפתור גישה עדין בעמוד הבית מתחת לכרטיס המשחק (`nearme-home-btn`), פתיחה ישירה ל-Waze / Google Maps (`NavigationModal.tsx`) ומשבצת קופוני ניווט למפרסמים.
-* **מערכת שיתוף ממוקדת לעסקים (`/?spot=<id>`)**:
-  * פתוחה בחינם לכל העסקים מתוך חלונית הניווט (`NavigationModal.tsx`) ומסך הזרקור (`SpotSpotlightModal.tsx`).
+* **שיתוף ממוקד לעסקים בחינם (`/?spot=<id>`) ומחולל תמונת כבוד לסטורי**:
+  * פתוח בחינם לכל העסקים מתוך חלונית הניווט (`NavigationModal.tsx`) ומסך הזרקור (`SpotSpotlightModal.tsx`).
   * כניסה עם פרמטר `/?spot=<id>` פותחת תצוגת זרקור ממוקדת ומטושטשת (המסתירה מתחרים ומשתיקה אוטומטית את פופאפ הפתיחה `WelcomePopup`), עם כפתורי ניווט, שיתוף תמונת כבוד `1080×1920` (`spotShareCardGenerator.ts`), העתקת קישור ישיר, וקישורים עדינים בתחתית למכ"ם ולמשחק.
   * **כללי תוכן קשיחים בכרטיסי השיתוף והסטורי**: שימוש ב-"תצוגת חוזקות דינמית" (`spotSharing.ts` — מקום `#1` ארצי -> `טופ 10` ארצי -> `טופ 5` אזורי -> `מומלץ במכ"ם הסושי`), **ללא** הכיתוב `"מאומת ע\"י"`, **ללא** תאריך עדכון ו**ללא** פירוט מקורות (Google / Wolt / 10Bis).
+* **מערכת SEO, דפי ערים (`/city/:slug`) ואינדוקס מלא לגוגל (`scripts/postbuild-seo.mjs`)**:
+  * **מטא-תגיות ושיתוף (`index.html`, `og-cover.jpg`)**: דף HTML ראשי מוגדר בעברית `lang="he" dir="rtl"`, viewport נגיש, תגיות Open Graph + Twitter Card עם תמונת שיתוף `1200×630` (`og-cover.jpg`), `robots.txt` (חסימת `/admin`), ו-`Cache-Control` מותאם ב-`firebase.json`.
+  * **הוק SEO דינמי ו-JSON-LD (`utils/seo.ts`)**: עדכון אוטומטי של `title`, `description`, `canonical` וסכמות `Schema.org` (`WebSite`, `ItemList`, `Restaurant`, `FAQPage`, `WebApplication`) לכל עמוד.
+  * **דפי ערים ייעודיים (`/city/:slug`) ואקורדיון מקופל (`CityDashboard.tsx`, `SeoFooterSection.tsx`)**: דפי נחיתה עצמאיים לכל עיר עם `3+` סושיות (`33` ערים מאונדקסות ממופות ב-`city_slugs.json`), בליווי פס ערים קומפקטי ואקורדיון שאלות נפוצות סגור כברירת מחדל מתחת לבאנר התחתון.
+  * **Code-Splitting + Static Pre-Rendering ב-₪0**: פיצול Bundle ב-`vite.config.ts` וטעינה עצלה ב-`App.tsx` (טעינה מהירה במובייל), בתוספת סקריפט `scripts/postbuild-seo.mjs` המייצר בזמן הבנייה HTML סטטי מלא לכל `41` הראוטים ומפת אתר יומית (`sitemap.xml`).
 * **מערכת באנרים ותוכנית פרסום (`BANNER_GUIDELINES.md`, `banners.ts`, `AdBanner.tsx`)**:
   * הגדרת באנרים מרוכזת ב־[`frontend/src/data/banners.ts`](frontend/src/data/banners.ts) (כרגע באוויר: `סושי האוס כשר פתח תקווה` — [`sushi-house-pt.jpg`](frontend/public/banners/sushi-house-pt.jpg)).
   * **מיקומים פעילים**: באנר עליון 1 (מעל חיפוש העסקים וכפתור הווצאפ בכל דפי הדירוג), באנר תחתון 2 (מתחת לכפתור הווצאפ), **באנר עמוד המשחק (`/play`)** בגרסה קומפקטית (`compact` prop ב-`AdBanner.tsx`, ללא כפילות מול `Layout.tsx`), ו-5 באנרים אזוריים ייעודיים ב-[`RegionalDashboard.tsx`](frontend/src/pages/RegionalDashboard.tsx). כיתוב ה־CTA מוצג רק עבור באנרים עם תמונה פעילה (`imageUrl`).
@@ -115,25 +120,33 @@ SushiRadar/
 │   ├── sushi_radar.db                              # מסד הנתונים SQLite
 │   └── scrapers/ (base.py, google.py, wolt.py)     # סורקי Google Places (New), Wolt ו-10Bis
 └── frontend/
-    ├── index.html                                  # כניסת האפליקציה ו-GA4
+    ├── index.html                                  # כניסת האפליקציה (he/RTL, OG, Meta) ו-GA4
+    ├── vite.config.ts                              # פיצול chunks (react / firebase / ui) להאצת טעינה
+    ├── scripts/
+    │   └── postbuild-seo.mjs                       # Pre-renderer סטטי לכל הדפים/ערים + sitemap.xml
     ├── public/
     │   ├── logo.png / logo-icon.png / manifest.json
+    │   ├── og-cover.jpg / robots.txt               # תמונת שיתוף 1200×630 והגדרות סריקה לגוגל
     │   └── banners/sushi-house-pt.jpg              # באנר סושי האוס כשר פ"ת (1024×123)
     └── src/
-        ├── App.tsx / i18n.ts                       # ניתוב ראשי ותרגום עברית/אנגלית
+        ├── App.tsx / i18n.ts                       # ניתוב עם React.lazy (כולל /city/:slug) ותרגום עברית/אנגלית
         ├── data/
         │   ├── banners.ts                          # קונפיגורציית באנרים מרוכזת (עמוד ראשי + עמוד משחק)
+        │   ├── city_slugs.json                     # מיפוי שמות ערים בעברית ל-URL slugs באנגלית
         │   ├── restaurants_data.json               # נתוני כל הסושיות המיוצאים לטעינה ב-0ms
         │   └── master_history.json                 # היסטוריית כהונות מקום #1
         ├── services/ (firebase.ts, analytics.ts)   # שליפה, חישובי מרחק, חיפוש ואנאליטיקס
         ├── game/ (sushiGameConfig.ts, sushiSoundEffects.ts)
         ├── utils/
+        │   ├── cities.ts                           # שליפת ערים מאונדקסות וסינון עסקים לפי עיר/slug
+        │   ├── seo.ts                              # הוק usePageSeo ומחולל סכמות JSON-LD
         │   ├── sushiShareCardGenerator.ts          # כרטיס סטורי תוצאת משחק (1080×1920)
         │   ├── spotSharing.ts                      # קישור ?spot=, תצוגת חוזקות דינמית והעתקה
         │   └── spotShareCardGenerator.ts           # כרטיס כבוד לעסק לסטורי (1080×1920)
         ├── pages/
         │   ├── Home.tsx / .css                     # סושי מאסטר, כרטיס משחק, כפתור קרוב אלי ומובילות
         │   ├── RegionalDashboard.tsx / .css        # מכ"ם אזורי + באנר אזורי
+        │   ├── CityDashboard.tsx / .css            # דף נחיתה מאונדקס לפי עיר (/city/:slug)
         │   ├── NearMe.tsx / .css                   # טופ 10 לפי GPS / עיר
         │   ├── SushiGame.tsx / .css                # משחק חיתוך הפוטומאקי + באנר משחק קומפקטי
         │   └── AdminDashboard.tsx / .css           # חדר בקרה נסתר למנהל (/admin)
@@ -142,6 +155,7 @@ SushiRadar/
             ├── AdBanner.tsx / .css                 # באנרים רוטציוניים (כולל compact למשחק)
             ├── NavigationModal.tsx / .css          # ניווט Waze/Maps + קופון + כפתורי שיתוף עסק
             ├── SpotSpotlightModal.tsx / .css       # מסך זרקור ממוקד לעסק (?spot=<id>)
+            ├── SeoFooterSection.tsx / .css         # פס ערים ואקורדיון שאלות נפוצות סגור כברירת מחדל
             └── game/ (SushiRollCanvas.tsx, ShareDrawer.tsx/.css)
 ```
 
@@ -164,3 +178,7 @@ SushiRadar/
 6. **מוניטיזציה ובאנרים (`BANNER_GUIDELINES.md` + תוכנית פרסום)**:
    * מידות `1024×123` ללא סלוגנים מומצאים וללא לוגו הרדאר, קישור ישיר ל-Google Business עם `query_place_id`, כיתוב CTA רק בבאנר עם תמונה, ואירוח קונפיג מרוכז ב-`src/data/banners.ts` עבור עמוד ראשי, עמודים אזוריים ועמוד המשחק (`/play`).
    * שלושת מסמכי תוכנית הפרסום (הצעת מחיר, מודל עסקי, תחזית הכנסות) **ללא** לוגיסטיקה פיזית של מדבקות QR ועם מסלול **באנר עמוד המשחק**.
+7. **תשתית SEO ואינדוקס בגוגל מובנית מיום ראשון (Zero-Cost)**:
+   * `index.html` בעברית (`lang="he" dir="rtl"`), viewport נגיש (ללא `user-scalable=no`), תמונת OG (`1200×630` `og-cover.jpg`), `robots.txt` (חסימת `/admin`) ו־`Cache-Control` מעודכן ב-`firebase.json`.
+   * הוק `usePageSeo` + הזרקת `JSON-LD` (`WebSite`, `ItemList`, `Restaurant`, `FAQPage`, `WebApplication`) ודפי ערים מאונדקסים (`/city/:slug`) לכל עיר עם `3+` עסקים (מלווים באקורדיון שאלות נפוצות סגור כברירת מחדל ב-`SeoFooterSection`).
+   * פיצול Bundle (`React.lazy` + `manualChunks`) + סקריפט `scripts/postbuild-seo.mjs` היוצר Pre-rendered HTML לכל העמודים והערים ו־`sitemap.xml` מעודכן אוטומטית בכל Build, וחיבור הנכס ל-**Google Search Console**.

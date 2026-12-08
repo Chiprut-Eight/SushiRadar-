@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import './Home.css';
@@ -8,6 +8,13 @@ import {
   getBundledNationalRankings,
   type Restaurant,
 } from '../services/firebase';
+import {
+  buildFaqJsonLd,
+  buildRestaurantListJsonLd,
+  buildWebsiteJsonLd,
+  usePageSeo,
+} from '../utils/seo';
+import { SUSHI_FAQ_EN, SUSHI_FAQ_HE } from '../components/SeoFooterSection';
 import NavigationModal from '../components/NavigationModal';
 
 const Home: React.FC = () => {
@@ -18,6 +25,33 @@ const Home: React.FC = () => {
 
   const [time, setTime] = useState(new Date());
   const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
+
+  const topList = useMemo(
+    () => (nationalMaster ? [nationalMaster, ...runnersUp] : runnersUp),
+    [nationalMaster, runnersUp]
+  );
+
+  usePageSeo({
+    title:
+      i18n.language === 'he'
+        ? 'SushiRadar - הסושי מאסטר עכשיו | דירוג הסושיות בישראל'
+        : 'SushiRadar - Top Ranked Sushi Spots in Israel',
+    description:
+      i18n.language === 'he'
+        ? `מכ"ם הסושי החי של ישראל — דירוג יומי ושקוף של הסושיות המובילות. מקום #1 עכשיו: ${nationalMaster?.name || ''} (${nationalMaster ? nationalMaster.bayesian_average.toFixed(1) : ''}%).`
+        : 'Live daily ranking of top sushi bars and Japanese restaurants across Israel.',
+    path: '/',
+    jsonLd: [
+      buildWebsiteJsonLd(),
+      buildRestaurantListJsonLd({
+        name: '10 הסושיות המובילות בישראל',
+        description: 'טבלת הדירוג הארצית של סושיות ומסעדות יפניות בישראל לפי SushiRadar',
+        path: '/',
+        restaurants: topList,
+      }),
+      buildFaqJsonLd(i18n.language === 'he' ? SUSHI_FAQ_HE : SUSHI_FAQ_EN),
+    ],
+  });
 
   useEffect(() => {
     let cancelled = false;
