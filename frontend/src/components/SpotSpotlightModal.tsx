@@ -22,6 +22,7 @@ import {
   type GeneratedSpotCard,
 } from '../utils/spotShareCardGenerator';
 import { getActiveNavigationCoupon } from './NavigationModal';
+import PlaceGoogleDetails from './PlaceGoogleDetails';
 import './SpotSpotlightModal.css';
 
 interface SpotSpotlightModalProps {
@@ -202,6 +203,8 @@ const SpotSpotlightModal: React.FC<SpotSpotlightModalProps> = ({
               <MapPin size={16} />
               <span>{fullLocationText}</span>
             </p>
+
+            <PlaceGoogleDetails restaurant={restaurant} />
 
             {matchedCoupon && (
               <div className="spot-coupon-box">

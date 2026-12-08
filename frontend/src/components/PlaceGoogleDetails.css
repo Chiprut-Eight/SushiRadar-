@@ -1,0 +1,129 @@
+.place-google-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: start;
+}
+
+.pgd-hours-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.pgd-hours-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.pgd-hours-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.pgd-status-wrap,
+.pgd-status-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.pgd-status-wrap.state-open,
+.pgd-status-static.state-open {
+  color: #bbf7d0;
+}
+
+.pgd-status-wrap.state-closing_soon,
+.pgd-status-static.state-closing_soon {
+  color: #fef08a;
+}
+
+.pgd-status-wrap.state-closed,
+.pgd-status-static.state-closed {
+  color: #fca5a5;
+}
+
+.pgd-chevron {
+  opacity: 0.65;
+  transition: transform 0.2s ease;
+}
+
+.pgd-hours-details[open] .pgd-chevron {
+  transform: rotate(180deg);
+}
+
+.pgd-week-list {
+  list-style: none;
+  margin: 8px 0 2px;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: rgba(255, 247, 237, 0.72);
+}
+
+.pgd-day-today {
+  color: #fff7ed;
+  font-weight: 700;
+}
+
+.pgd-summary {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: rgba(255, 247, 237, 0.78);
+}
+
+.pgd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pgd-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  color: #ffe4e6;
+}
+
+.pgd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pgd-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff7ed;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.pgd-action-btn:hover {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(244, 63, 94, 0.35);
+}

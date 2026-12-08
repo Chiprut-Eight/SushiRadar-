@@ -85,6 +85,37 @@ function injectRouteHtml(templateHtml, routeMeta) {
   return out;
 }
 
+const SCHEMA_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function buildOpeningHoursSpec(hours) {
+  const periods = hours?.periods;
+  if (!Array.isArray(periods) || periods.length === 0) return undefined;
+  if (
+    periods.length === 1 &&
+    periods[0].open?.day === 0 &&
+    periods[0].open?.hour === 0 &&
+    periods[0].open?.minute === 0 &&
+    !periods[0].close
+  ) {
+    return SCHEMA_DAYS.map((dayOfWeek) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek,
+      opens: '00:00',
+      closes: '23:59',
+    }));
+  }
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const specs = periods
+    .filter((p) => p.open && p.close)
+    .map((p) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: SCHEMA_DAYS[p.open.day] || 'Sunday',
+      opens: `${pad2(p.open.hour % 24)}:${pad2(p.open.minute || 0)}`,
+      closes: `${pad2(p.close.hour % 24)}:${pad2(p.close.minute || 0)}`,
+    }));
+  return specs.length > 0 ? specs : undefined;
+}
+
 function buildItemListJsonLd(name, description, pathStr, restaurants) {
   return {
     '@context': 'https://schema.org',
@@ -94,25 +125,34 @@ function buildItemListJsonLd(name, description, pathStr, restaurants) {
     url: `${SITE_ORIGIN}${pathStr}`,
     numberOfItems: restaurants.length,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: restaurants.slice(0, 10).map((r, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      item: {
-        '@type': 'Restaurant',
-        name: r.name,
-        servesCuisine: ['Sushi', 'Japanese'],
-        url: `${SITE_ORIGIN}/?spot=${encodeURIComponent(String(r.id))}`,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: r.address && r.address !== r.city ? r.address : r.city,
-          addressLocality: r.city,
-          addressCountry: 'IL',
+    itemListElement: restaurants.slice(0, 10).map((r, idx) => {
+      const hoursSpec = buildOpeningHoursSpec(r.opening_hours);
+      const meta = r.google_meta;
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Restaurant',
+          name: r.name,
+          servesCuisine: ['Sushi', 'Japanese'],
+          url: `${SITE_ORIGIN}/?spot=${encodeURIComponent(String(r.id))}`,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: r.address && r.address !== r.city ? r.address : r.city,
+            addressLocality: r.city,
+            addressCountry: 'IL',
+          },
+          ...(typeof r.lat === 'number' && typeof r.lng === 'number'
+            ? { geo: { '@type': 'GeoCoordinates', latitude: r.lat, longitude: r.lng } }
+            : {}),
+          ...(meta?.phone ? { telephone: meta.phone } : {}),
+          ...(meta?.price_level ? { priceRange: meta.price_level } : {}),
+          ...(meta?.website ? { sameAs: meta.website } : {}),
+          ...(meta?.summary ? { description: meta.summary } : {}),
+          ...(hoursSpec ? { openingHoursSpecification: hoursSpec } : {}),
         },
-        ...(typeof r.lat === 'number' && typeof r.lng === 'number'
-          ? { geo: { '@type': 'GeoCoordinates', latitude: r.lat, longitude: r.lng } }
-          : {}),
-      },
-    })),
+      };
+    }),
   };
 }
 

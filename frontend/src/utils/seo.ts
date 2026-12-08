@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { Restaurant } from '../services/firebase';
+import { buildOpeningHoursSchema } from './openingHours';
 
 export const SITE_ORIGIN = 'https://sushiradar-app.web.app';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-cover.jpg`;
@@ -97,31 +98,40 @@ export function buildRestaurantListJsonLd(params: {
     url: `${SITE_ORIGIN}${normalizedPath}`,
     numberOfItems: restaurants.length,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: restaurants.slice(0, 10).map((r, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      item: {
-        '@type': 'Restaurant',
-        name: r.name,
-        servesCuisine: ['Sushi', 'Japanese'],
-        url: `${SITE_ORIGIN}/?spot=${encodeURIComponent(String(r.id))}`,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: r.address && r.address !== r.city ? r.address : r.city,
-          addressLocality: r.city,
-          addressCountry: 'IL',
+    itemListElement: restaurants.slice(0, 10).map((r, idx) => {
+      const hoursSpec = buildOpeningHoursSchema(r.opening_hours);
+      const meta = r.google_meta;
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Restaurant',
+          name: r.name,
+          servesCuisine: ['Sushi', 'Japanese'],
+          url: `${SITE_ORIGIN}/?spot=${encodeURIComponent(String(r.id))}`,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: r.address && r.address !== r.city ? r.address : r.city,
+            addressLocality: r.city,
+            addressCountry: 'IL',
+          },
+          ...(typeof r.lat === 'number' && typeof r.lng === 'number'
+            ? {
+                geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: r.lat,
+                  longitude: r.lng,
+                },
+              }
+            : {}),
+          ...(meta?.phone ? { telephone: meta.phone } : {}),
+          ...(meta?.price_level ? { priceRange: meta.price_level } : {}),
+          ...(meta?.website ? { sameAs: meta.website } : {}),
+          ...(meta?.summary ? { description: meta.summary } : {}),
+          ...(hoursSpec ? { openingHoursSpecification: hoursSpec } : {}),
         },
-        ...(typeof r.lat === 'number' && typeof r.lng === 'number'
-          ? {
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: r.lat,
-                longitude: r.lng,
-              },
-            }
-          : {}),
-      },
-    })),
+      };
+    }),
   };
 }
 

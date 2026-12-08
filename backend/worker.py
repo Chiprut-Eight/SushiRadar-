@@ -257,6 +257,8 @@ def run_daily_scan_sync() -> None:
         all_restaurants,
         key=lambda r: (
             0 if not r.google_place_id else 1,
+            0 if r.opening_hours_json is None else 1,
+            -(float(r.bayesian_average or 0.0)) if r.opening_hours_json is None else 0.0,
             0 if r.google_synced_at is None else 1,
             r.google_synced_at.timestamp() if r.google_synced_at else 0.0,
             r.id,
@@ -304,6 +306,12 @@ def run_daily_scan_sync() -> None:
                         if not rest.address and g_data.get("address"):
                             rest.address = str(g_data["address"])
                         upsert_reviews_for_restaurant(db, ai, rest.id, g_data.get("reviews") or [])
+                        rest.opening_hours_json = json.dumps(
+                            g_data.get("opening_hours") or {}, ensure_ascii=False
+                        )
+                        rest.google_meta_json = json.dumps(
+                            g_data.get("google_meta") or {}, ensure_ascii=False
+                        )
                         rest.google_synced_at = datetime.now(timezone.utc)
                         google_refreshed_count += 1
 

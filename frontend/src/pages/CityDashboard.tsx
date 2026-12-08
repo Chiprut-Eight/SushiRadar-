@@ -6,6 +6,7 @@ import { getAllRankedRestaurants, type Restaurant } from '../services/firebase';
 import { getCityBySlug, getIndexedCities } from '../utils/cities';
 import { buildRestaurantListJsonLd, usePageSeo } from '../utils/seo';
 import NavigationModal from '../components/NavigationModal';
+import OpeningHoursLine from '../components/OpeningHoursLine';
 import './CityDashboard.css';
 
 const REGION_HE: Record<string, string> = {
@@ -120,6 +121,7 @@ const CityDashboard: React.FC = () => {
             ) : (
               <div className="king-radar-address">{cityLeader.city}</div>
             )}
+            <OpeningHoursLine openingHours={cityLeader.opening_hours} variant="radar" />
             <div className="king-radar-score">{cityLeader.bayesian_average.toFixed(1)}%</div>
             <div className="radar-nav-cta" style={{ zIndex: 2 }}>
               <Navigation size={14} />
@@ -155,6 +157,7 @@ const CityDashboard: React.FC = () => {
                 <p className="signal-sub">
                   {place.address && place.address !== place.city ? place.address : place.city}
                 </p>
+                <OpeningHoursLine openingHours={place.opening_hours} variant="card" />
               </div>
 
               <div className="signal-end-col">

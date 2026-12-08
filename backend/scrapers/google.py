@@ -258,10 +258,16 @@ class GoogleBusinessScraper:
     """
 
     PLACES_BASE = "https://places.googleapis.com/v1"
-    DETAIL_MASK = "id,displayName,formattedAddress,location,rating,userRatingCount,businessStatus,primaryType,types,reviews"
+    DETAIL_MASK = (
+        "id,displayName,formattedAddress,location,rating,userRatingCount,businessStatus,"
+        "primaryType,types,reviews,regularOpeningHours,nationalPhoneNumber,websiteUri,"
+        "priceLevel,dineIn,takeout,delivery,outdoorSeating,accessibilityOptions,editorialSummary"
+    )
     SEARCH_MASK = (
         "places.id,places.displayName,places.formattedAddress,places.location,"
-        "places.rating,places.userRatingCount,places.businessStatus,places.primaryType,places.types,places.reviews"
+        "places.rating,places.userRatingCount,places.businessStatus,places.primaryType,places.types,places.reviews,"
+        "places.regularOpeningHours,places.nationalPhoneNumber,places.websiteUri,places.priceLevel,"
+        "places.dineIn,places.takeout,places.delivery,places.outdoorSeating,places.accessibilityOptions,places.editorialSummary"
     )
 
     def __init__(self, api_key: Optional[str] = None):
@@ -336,6 +342,72 @@ class GoogleBusinessScraper:
                     "source": "google",
                 })
 
+        opening_hours: Optional[dict[str, Any]] = None
+        roh = place.get("regularOpeningHours") or {}
+        if isinstance(roh, dict):
+            parsed_periods: list[dict[str, Any]] = []
+            for p in roh.get("periods") or []:
+                op = p.get("open")
+                if not isinstance(op, dict) or op.get("day") is None or op.get("hour") is None:
+                    continue
+                entry: dict[str, Any] = {
+                    "open": {
+                        "day": int(op["day"]),
+                        "hour": int(op["hour"]),
+                        "minute": int(op.get("minute") or 0),
+                    }
+                }
+                cl = p.get("close")
+                if isinstance(cl, dict) and cl.get("day") is not None and cl.get("hour") is not None:
+                    entry["close"] = {
+                        "day": int(cl["day"]),
+                        "hour": int(cl["hour"]),
+                        "minute": int(cl.get("minute") or 0),
+                    }
+                parsed_periods.append(entry)
+            weekday_desc = [
+                str(line).strip()
+                for line in (roh.get("weekdayDescriptions") or [])
+                if str(line).strip()
+            ]
+            if parsed_periods or weekday_desc:
+                opening_hours = {}
+                if parsed_periods:
+                    opening_hours["periods"] = parsed_periods
+                if weekday_desc:
+                    opening_hours["weekday_text"] = weekday_desc
+
+        price_map = {
+            "PRICE_LEVEL_INEXPENSIVE": "₪",
+            "PRICE_LEVEL_MODERATE": "₪₪",
+            "PRICE_LEVEL_EXPENSIVE": "₪₪₪",
+            "PRICE_LEVEL_VERY_EXPENSIVE": "₪₪₪₪",
+        }
+        google_meta: dict[str, Any] = {}
+        phone = str(place.get("nationalPhoneNumber") or "").strip()
+        if phone:
+            google_meta["phone"] = phone
+        website = str(place.get("websiteUri") or "").strip()
+        if website.startswith("http://") or website.startswith("https://"):
+            google_meta["website"] = website
+        price_val = price_map.get(str(place.get("priceLevel") or ""))
+        if price_val:
+            google_meta["price_level"] = price_val
+        for src_key, dst_key in (
+            ("dineIn", "dine_in"),
+            ("takeout", "takeout"),
+            ("delivery", "delivery"),
+            ("outdoorSeating", "outdoor_seating"),
+        ):
+            if place.get(src_key) is True:
+                google_meta[dst_key] = True
+        acc = place.get("accessibilityOptions") or {}
+        if isinstance(acc, dict) and acc.get("wheelchairAccessibleEntrance") is True:
+            google_meta["wheelchair"] = True
+        ed_summary = str((place.get("editorialSummary") or {}).get("text") or "").strip()
+        if ed_summary:
+            google_meta["summary"] = ed_summary
+
         return {
             "place_id": place_id,
             "official_name": disp,
@@ -349,6 +421,8 @@ class GoogleBusinessScraper:
             "primary_type": primary_type,
             "types": types,
             "reviews": parsed_reviews,
+            "opening_hours": opening_hours,
+            "google_meta": google_meta or None,
         }
 
     def get_place_by_id(self, place_id: str, city: str = "") -> Optional[dict[str, Any]]:

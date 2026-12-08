@@ -135,6 +135,22 @@ def export_all() -> None:
             "tenbis_rating": d.get("tenbis_rating"),
             "is_vegan_only": bool(d.get("is_vegan_only")),
         }
+        oh_raw = d.get("opening_hours_json")
+        if oh_raw:
+            try:
+                oh_parsed = json.loads(oh_raw)
+                if isinstance(oh_parsed, dict) and (oh_parsed.get("periods") or oh_parsed.get("weekday_text")):
+                    out["opening_hours"] = oh_parsed
+            except (TypeError, json.JSONDecodeError):
+                pass
+        meta_raw = d.get("google_meta_json")
+        if meta_raw:
+            try:
+                meta_parsed = json.loads(meta_raw)
+                if isinstance(meta_parsed, dict) and meta_parsed:
+                    out["google_meta"] = meta_parsed
+            except (TypeError, json.JSONDecodeError):
+                pass
         result.append(out)
 
     with open(json_out_path, "w", encoding="utf-8") as f:

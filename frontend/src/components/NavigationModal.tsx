@@ -21,6 +21,7 @@ import {
   type GeneratedSpotCard,
 } from '../utils/spotShareCardGenerator';
 import './NavigationModal.css';
+import PlaceGoogleDetails from './PlaceGoogleDetails';
 
 interface NavigationModalProps {
   restaurant: Restaurant | null;
@@ -218,6 +219,7 @@ const NavigationModal: React.FC<NavigationModalProps> = ({ restaurant, onClose }
           </div>
         ) : (
           <>
+            <PlaceGoogleDetails restaurant={restaurant} />
             <p className="nav-modal-prompt">{t('nav_choose_app')}</p>
 
             <div className="nav-modal-actions">

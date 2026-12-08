@@ -9,6 +9,7 @@ import {
 } from '../services/firebase';
 import { usePageSeo } from '../utils/seo';
 import NavigationModal from '../components/NavigationModal';
+import OpeningHoursLine from '../components/OpeningHoursLine';
 import './NearMe.css';
 
 const NearMe: React.FC = () => {
@@ -208,6 +209,7 @@ const NearMe: React.FC = () => {
                 ? ` • ${localMaster.address}`
                 : ''}
             </div>
+            <OpeningHoursLine openingHours={localMaster.opening_hours} variant="radar" />
             <div className="king-radar-score">{localMaster.bayesian_average.toFixed(1)}%</div>
 
             <div className="radar-nav-cta" style={{ zIndex: 2 }}>
@@ -244,6 +246,7 @@ const NearMe: React.FC = () => {
                 {place.city}{' '}
                 {place.address && place.address !== place.city ? `• ${place.address}` : ''}
               </p>
+              <OpeningHoursLine openingHours={place.opening_hours} variant="card" />
               <div className="signal-meta-badges">
                 {place.national_rank && (
                   <span className="national-rank-tag">

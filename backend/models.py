@@ -33,6 +33,8 @@ class Restaurant(Base):
     wolt_rating: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     tenbis_rating: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     is_vegan_only: Mapped[int] = mapped_column(Integer, default=0)
+    opening_hours_json: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    google_meta_json: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     google_synced_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     created_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -69,6 +71,8 @@ def ensure_schema_columns(engine: Engine) -> None:
         "wolt_rating": "REAL",
         "tenbis_rating": "REAL",
         "is_vegan_only": "INTEGER DEFAULT 0",
+        "opening_hours_json": "TEXT",
+        "google_meta_json": "TEXT",
         "google_synced_at": "DATETIME",
     }
     with engine.begin() as conn:

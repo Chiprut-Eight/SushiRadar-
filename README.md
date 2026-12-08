@@ -18,6 +18,10 @@
 7. **רשת הראדרים** — פס ניווט דו-כיווני מובנה בפוטר (מעל דיסקליימר הבינה המלאכותית) המחבר בין **🍣 סושי רדאר** ל-**🥙 שווארמה רדאר**.
 
 ### עקרונות הברזל של הפרויקט
+* **כלל ברזל עליון — אפס המצאת מידע (Zero Fabrication Rule) בכל הפרויקט וכל רדאר עתידי**:
+  * מוצגים, מיוצאים ומוזרקים אך ורק נתוני אמת שחזרו מפורשות ממקורות רשמיים (`Google Places API New`, `Wolt`, `10Bis`).
+  * אם שדה חסר, ריק או `null` (כגון שעות פעילות, רמת מחיר, טלפון, אתר או תיאור) — **הוא פשוט לא מוצג כלל**, ללא ניחושים וללא ערכי ברירת מחדל.
+  * תגית `"פתוח בשבת"` מופיעה רק כאשר ב-`regularOpeningHours.periods` של גוגל קיימת משמרת יום מפורשת בשבת.
 * **100% חינמי לתמיד (Zero-Cost Architecture / ₪0 עלות משותפת)**:
   * ללא שרתים בתשלום. אירוח חינמי ב-**Firebase Hosting** (`sushiradar-app`, תוכנית Spark חינמית), סטטיסטיקות ונוכחות חיה ב-**Cloud Firestore**, וריצה יומית ב-**GitHub Actions** (מאגר ציבורי).
   * איסוף נתוני גוגל דרך **Google Places API (New)** הרשמי במשותף עם ShawarmaRadar מתוך אותה מכסה חינמית חודשית (`1,000` בקשות חינם לחודש לכל SKU):
@@ -139,7 +143,8 @@ SushiRadar/
         ├── game/ (sushiGameConfig.ts, sushiSoundEffects.ts)
         ├── utils/
         │   ├── cities.ts                           # שליפת ערים מאונדקסות וסינון עסקים לפי עיר/slug
-        │   ├── seo.ts                              # הוק usePageSeo ומחולל סכמות JSON-LD
+        │   ├── openingHours.ts                     # חישוב חי "פתוח/סגור" בשעון ישראל + Schema שעות ונגישות שבת
+        │   ├── seo.ts                              # הוק usePageSeo ומחולל סכמות JSON-LD (כולל שעות/טלפון/מחיר)
         │   ├── sushiShareCardGenerator.ts          # כרטיס סטורי תוצאת משחק (1080×1920)
         │   ├── spotSharing.ts                      # קישור ?spot=, תצוגת חוזקות דינמית והעתקה
         │   └── spotShareCardGenerator.ts           # כרטיס כבוד לעסק לסטורי (1080×1920)
@@ -153,7 +158,9 @@ SushiRadar/
         └── components/
             ├── Layout.tsx / .css                   # כותרת, תפריט, חיפוש, פופאפ (כבוי ב-?spot=), באנרים
             ├── AdBanner.tsx / .css                 # באנרים רוטציוניים (כולל compact למשחק)
-            ├── NavigationModal.tsx / .css          # ניווט Waze/Maps + קופון + כפתורי שיתוף עסק
+            ├── OpeningHoursLine.tsx / .css         # שורת שעות פעילות חיה מתחת לכל עסק ובעיגול #1
+            ├── PlaceGoogleDetails.tsx / .css       # כרטיס מידע מגוגל: לוח 7 ימים מתקפל, חייג, אתר, מחיר ושירות
+            ├── NavigationModal.tsx / .css          # ניווט Waze/Maps + קופון + שעות ופרטי גוגל + שיתוף עסק
             ├── SpotSpotlightModal.tsx / .css       # מסך זרקור ממוקד לעסק (?spot=<id>)
             ├── SeoFooterSection.tsx / .css         # פס ערים ואקורדיון שאלות נפוצות סגור כברירת מחדל
             └── game/ (SushiRollCanvas.tsx, ShareDrawer.tsx/.css)
@@ -188,3 +195,8 @@ SushiRadar/
      * **מספר המסעדות/העסקים ברדאר** (לא כמות ארצית כמו `300+` או `${restaurants.length}`, ולא כמות עסקים לעיר בכותרות או בכפתורי הערים).
      * **זהות המקום הראשון הנוכחי בתגיות OG / Meta / תצוגת קישור בוואטסאפ** (`index.html`, `Home.tsx`, `CityDashboard.tsx`, `postbuild-seo.mjs`) — כדי שגם שיתוף האתר וגם שיתוף קישור ישיר של עסק (`/?spot=<id>`) יציגו תמיד טקסט שיווקי מזמין ונייטרלי שלא חושף מתחרה או נתון פנימי.
    * לשמור את חלונית הניווט (`NavigationModal.tsx`) נקייה וללא הערות טכניות מיותרות למשתמש (כגון `"מותאם אוטומטית לאפליקציות בנייד ולדפדפן במחשב"`).
+9. **העשרת שעות פעילות ופרטי עסק רשמיים מגוגל ב-₪0 (Google Places Enrichment + Zero Fabrication)**:
+   * משיכת `regularOpeningHours`, `nationalPhoneNumber`, `websiteUri`, `priceLevel`, `dineIn`, `takeout`, `delivery`, `outdoorSeating`, `accessibilityOptions`, ו-`editorialSummary` **בתוך אותן בקשות ליליות קיימות** (`DETAIL_MASK` / `SEARCH_MASK` שכבר רצות ב-`Enterprise + Atmosphere` עם `reviews` — תוספת של **₪0.00**, **ולעולם לא למשוך `photos`** שמתומחר בנפרד).
+   * שמירת הנתונים ב-`opening_hours_json` ו-`google_meta_json` ב-SQLite ותיעדוף עסקים חסרי שעות מהציון הגבוה לנמוך (`bayesian_average DESC`) בתוך מכסת `12`/לילה לכל רדאר.
+   * הצגה אסתטית בלי עומס: שורה חיה קומפקטית מתחת לעסק + תגית עדינה בעיגול `#1` (`OpeningHoursLine.tsx`), ואת הלוח השבועי המתקפל, טלפון לחיוג, אתר, רמת מחיר ואופי השירות בתוך חלונית העסק (`PlaceGoogleDetails.tsx`) ובסכמת `JSON-LD` (`Restaurant`) ב-`<head>` עבור סריקת Googlebot.
+   * **ללא סינון "פתוח עכשיו"** עד שכלל העסקים במאגר סונכרנו עם שעות פעילות מלאות.

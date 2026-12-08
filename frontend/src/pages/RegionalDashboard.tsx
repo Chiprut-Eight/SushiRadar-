@@ -10,6 +10,7 @@ import {
 } from '../services/firebase';
 import { buildRestaurantListJsonLd, usePageSeo } from '../utils/seo';
 import NavigationModal from '../components/NavigationModal';
+import OpeningHoursLine from '../components/OpeningHoursLine';
 import AdBanner, { type BannerItem } from '../components/AdBanner';
 
 const RegionalDashboard: React.FC = () => {
@@ -133,6 +134,7 @@ const RegionalDashboard: React.FC = () => {
             ) : (
               <div className="king-radar-address">{regionalMaster.city}</div>
             )}
+            <OpeningHoursLine openingHours={regionalMaster.opening_hours} variant="radar" />
             <div className="king-radar-score">{regionalMaster.bayesian_average.toFixed(1)}%</div>
             <div className="radar-nav-cta" style={{ zIndex: 2 }}>
               <Navigation size={14} />
@@ -171,6 +173,7 @@ const RegionalDashboard: React.FC = () => {
               <p className="signal-sub">
                 {place.city} {place.address && place.address !== place.city ? `• ${place.address}` : ''}
               </p>
+              <OpeningHoursLine openingHours={place.opening_hours} variant="card" />
               {place.national_rank && (
                 <div className="signal-meta-badges">
                   <span className="national-rank-tag">
