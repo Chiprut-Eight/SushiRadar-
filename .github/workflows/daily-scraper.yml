@@ -2,7 +2,7 @@ name: Daily Sushi Radar Scan
 
 on:
   schedule:
-    - cron: '30 2 * * *' # רץ בכל לילה ב-2:30 (מוזז ב-30 דק' מ-ShawarmaRadar)
+    - cron: '43 4 * * *' # רץ מדי בוקר ב-04:43 UTC (06:43 שעון ישראל, 26 דק' אחרי ShawarmaRadar)
   workflow_dispatch: # מאפשר הרצה ידנית בלחיצת כפתור
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
 
       - name: Build Frontend
         run: |
