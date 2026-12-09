@@ -396,7 +396,7 @@ def run_daily_scan_sync() -> None:
                             target_lat=rest.lat,
                             target_lng=rest.lng,
                         )
-                else:
+                elif rest.google_place_id:
                     g_data = google_client.get_place_enterprise_by_id(rest.google_place_id, city=rest.city)
 
                 if g_data:
@@ -503,6 +503,7 @@ def run_daily_scan_sync() -> None:
     db.commit()
     sync_auto_seeds_file(db, seeds_path)
 
+    google_refreshed_count = atmosphere_refreshed_count + enterprise_refreshed_count
     duration_mins = (time.time() - start_time) / 60.0
     print(f"Daily Scan Completed in {duration_mins:.1f} minutes (Google Places refreshed: {google_refreshed_count}).")
 
@@ -645,7 +646,6 @@ def run_daily_scan_sync() -> None:
         )
 
     usage = google_client.get_monthly_usage()
-    google_refreshed_count = atmosphere_refreshed_count + enterprise_refreshed_count
     hours_synced_count = sum(1 for r in new_ordered if r.opening_hours_json is not None)
     hours_real_count = sum(
         1 for r in new_ordered if r.opening_hours_json and r.opening_hours_json != "{}"

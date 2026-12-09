@@ -328,8 +328,8 @@ class GoogleBusinessScraper:
 
     def _effective_month_count(self, month_entry: dict[str, int], sku_key: str) -> int:
         if sku_key in ("get_place_atmosphere", "get_place"):
-            return int(month_entry.get("get_place_atmosphere", 0)) + int(month_entry.get("get_place", 0))
-        return int(month_entry.get(sku_key, 0))
+            return month_entry.get("get_place_atmosphere", 0) + month_entry.get("get_place", 0)
+        return month_entry.get(sku_key, 0)
 
     def _check_and_increment_quota(self, sku_key: str, cap: int) -> bool:
         month = self._current_month_key()
@@ -345,7 +345,7 @@ class GoogleBusinessScraper:
             )
             return False
         target_key = "get_place_atmosphere" if sku_key == "get_place" else sku_key
-        month_entry[target_key] = int(month_entry.get(target_key, 0)) + 1
+        month_entry[target_key] = month_entry.get(target_key, 0) + 1
         self._save_ledger(ledger)
         return True
 
@@ -356,7 +356,7 @@ class GoogleBusinessScraper:
         if not isinstance(month_entry, dict):
             return
         target_key = "get_place_atmosphere" if sku_key == "get_place" else sku_key
-        cur = int(month_entry.get(target_key, 0))
+        cur = month_entry.get(target_key, 0)
         if cur > 0:
             month_entry[target_key] = cur - 1
             self._save_ledger(ledger)
