@@ -14,9 +14,28 @@ load_dotenv(os.path.join(os.path.dirname(_BASE_DIR), ".env"))
 
 QUOTA_LEDGER_PATH = os.path.join(_BASE_DIR, "google_quota_ledger.json")
 
-# Per-radar hard monthly caps (450 + 450 combined <= 900, safely under Google's 1,000 free monthly tier -> ₪0.00)
-MONTHLY_HARD_CAP_GET_PLACE = 450
-MONTHLY_HARD_CAP_SEARCH_TEXT = 450
+# Per-radar hard monthly caps per SKU (425 + 425 = 850 <= 1,000 free per SKU -> ₪0.00 guaranteed)
+MONTHLY_HARD_CAP_GET_PLACE_ATMOSPHERE = 425
+MONTHLY_HARD_CAP_GET_PLACE_ENTERPRISE = 425
+MONTHLY_HARD_CAP_GET_PLACE = MONTHLY_HARD_CAP_GET_PLACE_ATMOSPHERE
+MONTHLY_HARD_CAP_SEARCH_TEXT = 425
+
+# Strict closed allowlist for Place Details Enterprise SKU (2D9A-3DE0-3766) — NO Atmosphere fields allowed
+ENTERPRISE_ALLOWED_FIELDS = frozenset({
+    "id",
+    "displayName",
+    "formattedAddress",
+    "location",
+    "businessStatus",
+    "primaryType",
+    "types",
+    "rating",
+    "userRatingCount",
+    "regularOpeningHours",
+    "nationalPhoneNumber",
+    "websiteUri",
+    "priceLevel",
+})
 
 # Strict "Real Sushi Law" (NO Poke bowls, NO supermarkets, NO generic non-sushi Asian eateries)
 POKE_TERMS = ("פוקי", "פוקה", "poke", "poké", "poke bowl")
@@ -263,6 +282,10 @@ class GoogleBusinessScraper:
         "primaryType,types,reviews,regularOpeningHours,nationalPhoneNumber,websiteUri,"
         "priceLevel,dineIn,takeout,delivery,outdoorSeating,accessibilityOptions,editorialSummary"
     )
+    ENTERPRISE_ONLY_MASK = (
+        "id,displayName,formattedAddress,location,rating,userRatingCount,businessStatus,"
+        "primaryType,types,regularOpeningHours,nationalPhoneNumber,websiteUri,priceLevel"
+    )
     SEARCH_MASK = (
         "places.id,places.displayName,places.formattedAddress,places.location,"
         "places.rating,places.userRatingCount,places.businessStatus,places.primaryType,places.types,places.reviews,"
@@ -272,6 +295,15 @@ class GoogleBusinessScraper:
 
     def __init__(self, api_key: Optional[str] = None):
         self.api_key = (api_key or os.getenv("GOOGLE_PLACES_API_KEY") or "").strip()
+
+    @classmethod
+    def _assert_enterprise_mask(cls, mask: str) -> None:
+        fields = [f.strip() for f in mask.split(",") if f.strip()]
+        disallowed = [f for f in fields if f not in ENTERPRISE_ALLOWED_FIELDS]
+        if disallowed:
+            raise ValueError(
+                f"Enterprise FieldMask contains non-Enterprise fields (blocked to prevent billing): {disallowed}"
+            )
 
     def _current_month_key(self) -> str:
         return datetime.now(timezone.utc).strftime("%Y-%m")
@@ -287,26 +319,61 @@ class GoogleBusinessScraper:
                 pass
         return {}
 
-    def _check_and_increment_quota(self, sku_key: str, cap: int) -> bool:
-        month = self._current_month_key()
-        ledger = self._load_ledger()
-        month_entry = ledger.setdefault(month, {"get_place": 0, "search_text": 0})
-        current = month_entry.get(sku_key, 0)
-        if current >= cap:
-            print(f"[QuotaGuard] Hard monthly free cap reached for '{sku_key}' ({current}/{cap} in {month}). Blocking call to guarantee ₪0 cost.")
-            return False
-        month_entry[sku_key] = current + 1
+    def _save_ledger(self, ledger: dict[str, dict[str, int]]) -> None:
         try:
             with open(QUOTA_LEDGER_PATH, "w", encoding="utf-8") as f:
                 json.dump(ledger, f, ensure_ascii=False, indent=2)
         except Exception as e:
             print(f"[QuotaGuard] Warning saving quota ledger: {e}")
+
+    def _effective_month_count(self, month_entry: dict[str, int], sku_key: str) -> int:
+        if sku_key in ("get_place_atmosphere", "get_place"):
+            return int(month_entry.get("get_place_atmosphere", 0)) + int(month_entry.get("get_place", 0))
+        return int(month_entry.get(sku_key, 0))
+
+    def _check_and_increment_quota(self, sku_key: str, cap: int) -> bool:
+        month = self._current_month_key()
+        ledger = self._load_ledger()
+        month_entry = ledger.setdefault(
+            month, {"get_place_atmosphere": 0, "get_place_enterprise": 0, "search_text": 0}
+        )
+        current = self._effective_month_count(month_entry, sku_key)
+        if current >= cap:
+            print(
+                f"[QuotaGuard] Hard monthly free cap reached for '{sku_key}' "
+                f"({current}/{cap} in {month}). Blocking call to guarantee ₪0 cost."
+            )
+            return False
+        target_key = "get_place_atmosphere" if sku_key == "get_place" else sku_key
+        month_entry[target_key] = int(month_entry.get(target_key, 0)) + 1
+        self._save_ledger(ledger)
         return True
+
+    def _refund_quota_slot(self, sku_key: str) -> None:
+        month = self._current_month_key()
+        ledger = self._load_ledger()
+        month_entry = ledger.get(month)
+        if not isinstance(month_entry, dict):
+            return
+        target_key = "get_place_atmosphere" if sku_key == "get_place" else sku_key
+        cur = int(month_entry.get(target_key, 0))
+        if cur > 0:
+            month_entry[target_key] = cur - 1
+            self._save_ledger(ledger)
 
     def get_monthly_usage(self) -> dict[str, int]:
         month = self._current_month_key()
         ledger = self._load_ledger()
-        return ledger.get(month, {"get_place": 0, "search_text": 0})
+        entry = ledger.get(month) or {}
+        atmo = self._effective_month_count(entry, "get_place_atmosphere")
+        ent = self._effective_month_count(entry, "get_place_enterprise")
+        st = self._effective_month_count(entry, "search_text")
+        return {
+            "atmosphere": atmo,
+            "enterprise": ent,
+            "search_text": st,
+            "get_place": atmo,
+        }
 
     def _parse_place_payload(self, place: dict[str, Any], city: str = "") -> dict[str, Any]:
         place_id = str(place.get("id") or "")
@@ -425,27 +492,59 @@ class GoogleBusinessScraper:
             "google_meta": google_meta or None,
         }
 
-    def get_place_by_id(self, place_id: str, city: str = "") -> Optional[dict[str, Any]]:
-        """Fetches 100% deterministic official Google data for a locked `place_id`."""
+    def _fetch_place_details(
+        self,
+        place_id: str,
+        city: str,
+        field_mask: str,
+        sku_key: str,
+        cap: int,
+    ) -> Optional[dict[str, Any]]:
         if not self.api_key or not place_id:
             return None
-        if not self._check_and_increment_quota("get_place", MONTHLY_HARD_CAP_GET_PLACE):
+        if not self._check_and_increment_quota(sku_key, cap):
             return None
 
         url = f"{self.PLACES_BASE}/places/{place_id}"
         headers = {
             "X-Goog-Api-Key": self.api_key,
-            "X-Goog-FieldMask": self.DETAIL_MASK,
+            "X-Goog-FieldMask": field_mask,
         }
         params = {"languageCode": "he", "regionCode": "IL"}
         try:
             res = httpx.get(url, headers=headers, params=params, timeout=12.0)
             if res.status_code == 200:
                 return self._parse_place_payload(res.json(), city=city)
-            print(f"[GooglePlaces] get_place_by_id({place_id}) returned HTTP {res.status_code}: {res.text[:200]}")
+            if res.status_code == 429:
+                self._refund_quota_slot(sku_key)
+            print(f"[GooglePlaces] {sku_key}({place_id}) returned HTTP {res.status_code}: {res.text[:200]}")
         except Exception as e:
-            print(f"[GooglePlaces] Error in get_place_by_id({place_id}): {e}")
+            print(f"[GooglePlaces] Error in {sku_key}({place_id}): {e}")
         return None
+
+    def get_place_by_id(self, place_id: str, city: str = "") -> Optional[dict[str, Any]]:
+        """Fetches full Place Details (Enterprise + Atmosphere SKU) including reviews and attributes."""
+        return self._fetch_place_details(
+            place_id=place_id,
+            city=city,
+            field_mask=self.DETAIL_MASK,
+            sku_key="get_place_atmosphere",
+            cap=MONTHLY_HARD_CAP_GET_PLACE_ATMOSPHERE,
+        )
+
+    def get_place_enterprise_by_id(self, place_id: str, city: str = "") -> Optional[dict[str, Any]]:
+        """
+        Fetches Place Details under the separate Enterprise SKU (ratings, opening hours, phone, website, priceLevel)
+        strictly enforced via ENTERPRISE_ALLOWED_FIELDS with zero Atmosphere fields.
+        """
+        self._assert_enterprise_mask(self.ENTERPRISE_ONLY_MASK)
+        return self._fetch_place_details(
+            place_id=place_id,
+            city=city,
+            field_mask=self.ENTERPRISE_ONLY_MASK,
+            sku_key="get_place_enterprise",
+            cap=MONTHLY_HARD_CAP_GET_PLACE_ENTERPRISE,
+        )
 
     def search_places_batch(self, text_query: str, max_results: int = 20) -> list[dict[str, Any]]:
         """

@@ -24,8 +24,11 @@ import models
 from regions import get_region_by_city
 from export_json import update_master_history, format_hebrew_duration
 
-# Shared ₪0 budget with ShawarmaRadar (12/day + 12/day = 24/day <= 25/day Cloud Quota & < 1,000/month free)
-DAILY_GOOGLE_REFRESH_LIMIT = 12
+# Dual-SKU ₪0 budget (12 Atmosphere + 12 Enterprise per radar = 48/day total <= 55/day Cloud Quota;
+# <= 425/month per SKU per radar = 850 combined < 1,000 free monthly cap per SKU -> ₪0.00 guaranteed)
+DAILY_GOOGLE_ATMOSPHERE_LIMIT = 12
+DAILY_GOOGLE_ENTERPRISE_LIMIT = 12
+DAILY_GOOGLE_REFRESH_LIMIT = DAILY_GOOGLE_ATMOSPHERE_LIMIT
 
 BLACKLISTED_TERMS = [
     "פוקי", "פוקה", "poke", "poké",
@@ -153,6 +156,117 @@ def _describe_score_change_reasons(old_m: Optional[dict[str, Any]], r: models.Re
     return ", ".join(reasons)
 
 
+def _oldest_google_sync_key(rest: Any) -> tuple[int, int, float, int]:
+    return (
+        0 if not rest.google_place_id else 1,
+        0 if rest.google_synced_at is None else 1,
+        rest.google_synced_at.timestamp() if rest.google_synced_at else 0.0,
+        rest.id,
+    )
+
+
+def _pick_unique(candidates: list[Any], count: int, used_ids: set[int]) -> set[int]:
+    picked: set[int] = set()
+    for item in candidates:
+        if len(picked) >= count:
+            break
+        if item.id not in used_ids:
+            used_ids.add(item.id)
+            picked.add(item.id)
+    return picked
+
+
+def select_tiered_google_refresh_batches(
+    all_restaurants: list[Any],
+    atmosphere_limit: int = DAILY_GOOGLE_ATMOSPHERE_LIMIT,
+    enterprise_limit: int = DAILY_GOOGLE_ENTERPRISE_LIMIT,
+) -> tuple[set[int], set[int], str]:
+    """
+    Dynamically allocates Atmosphere and Enterprise Google refresh slots across all ranked venues
+    (no fixed total-venue cap):
+    - Transition Mode (while any venue has opening_hours_json is None):
+      Atmosphere: 4 Top-12 + 8 missing-hours backfill (rollover to older tiers if needed).
+      Enterprise: up to 8 remaining missing-hours + Top-50/rest.
+    - Automatic Steady-State 5/3/4 Mode (once all venues have opening_hours_json synced):
+      Atmosphere: 5 Top-15 + 3 (#16-#50 + regional #1s) + 4 rest of table.
+      Enterprise: 4 Top-15 + 4 (#16-#50 + regional #1s) + 4 rest of table (disjoint IDs).
+    """
+    if not all_restaurants:
+        return set(), set(), "ללא נתונים"
+
+    ranked = sorted(
+        all_restaurants,
+        key=lambda r: (-(float(r.bayesian_average or 0.0)), r.id),
+    )
+
+    regional_leader_ids: set[int] = set()
+    seen_regions: set[str] = set()
+    for r in ranked:
+        reg = getattr(r, "region", None)
+        if reg and reg not in seen_regions:
+            seen_regions.add(reg)
+            regional_leader_ids.add(r.id)
+
+    tier1_top12 = ranked[:12]
+    tier1_top15 = ranked[:15]
+    tier2_pool = list(ranked[15:50]) + [r for r in ranked[50:] if r.id in regional_leader_ids]
+    tier3_pool = [r for r in ranked[50:] if r.id not in regional_leader_ids]
+    missing_hours = [r for r in ranked if getattr(r, "opening_hours_json", None) is None]
+
+    used_atmo: set[int] = set()
+    if missing_hours:
+        tier_mode_label = "מעבר (4 טופ-12 + 8 השלמת שעות)"
+        used_atmo |= _pick_unique(sorted(tier1_top12, key=_oldest_google_sync_key), min(4, atmosphere_limit), used_atmo)
+        used_atmo |= _pick_unique(missing_hours, atmosphere_limit - len(used_atmo), used_atmo)
+    else:
+        tier_mode_label = "שגרה אוטומטית (5 טופ-15 / 3 טופ-16–50 / 4 שאר הטבלה)"
+        used_atmo |= _pick_unique(sorted(tier1_top15, key=_oldest_google_sync_key), min(5, atmosphere_limit), used_atmo)
+        used_atmo |= _pick_unique(sorted(tier2_pool, key=_oldest_google_sync_key), min(3, atmosphere_limit - len(used_atmo)), used_atmo)
+        used_atmo |= _pick_unique(sorted(tier3_pool, key=_oldest_google_sync_key), min(4, atmosphere_limit - len(used_atmo)), used_atmo)
+
+    if len(used_atmo) < atmosphere_limit:
+        for pool in (tier2_pool, tier3_pool, ranked):
+            if len(used_atmo) >= atmosphere_limit:
+                break
+            used_atmo |= _pick_unique(sorted(pool, key=_oldest_google_sync_key), atmosphere_limit - len(used_atmo), used_atmo)
+
+    used_all = set(used_atmo)
+    enterprise_ids: set[int] = set()
+    ent_missing = [r for r in missing_hours if r.id not in used_all and getattr(r, "google_place_id", None)]
+
+    if ent_missing:
+        ent_picked = _pick_unique(ent_missing, min(8, enterprise_limit), used_all)
+        enterprise_ids |= ent_picked
+    else:
+        for pool, quota in ((tier1_top15, 4), (tier2_pool, 4), (tier3_pool, 4)):
+            eligible = [r for r in sorted(pool, key=_oldest_google_sync_key) if getattr(r, "google_place_id", None)]
+            enterprise_ids |= _pick_unique(eligible, min(quota, enterprise_limit - len(enterprise_ids)), used_all)
+
+    if len(enterprise_ids) < enterprise_limit:
+        top50_ent = [r for r in sorted(ranked[:50], key=_oldest_google_sync_key) if getattr(r, "google_place_id", None)]
+        rest_ent = [r for r in sorted(ranked[50:], key=_oldest_google_sync_key) if getattr(r, "google_place_id", None)]
+        for pool in (top50_ent, rest_ent):
+            if len(enterprise_ids) >= enterprise_limit:
+                break
+            enterprise_ids |= _pick_unique(pool, enterprise_limit - len(enterprise_ids), used_all)
+
+    return used_atmo, enterprise_ids, tier_mode_label
+
+
+def _merge_google_meta_json(existing_raw: Optional[str], incoming_meta: Optional[dict[str, Any]], overwrite_all: bool) -> str:
+    if overwrite_all or not existing_raw:
+        return json.dumps(incoming_meta or {}, ensure_ascii=False)
+    try:
+        merged = json.loads(existing_raw)
+        if not isinstance(merged, dict):
+            merged = {}
+    except (TypeError, json.JSONDecodeError):
+        merged = {}
+    if incoming_meta:
+        merged.update(incoming_meta)
+    return json.dumps(merged, ensure_ascii=False)
+
+
 def run_daily_scan_sync() -> None:
     """
     Deterministic Daily Scan for SushiRadar:
@@ -251,24 +365,16 @@ def run_daily_scan_sync() -> None:
                 rest.tenbis_id = int(target["tenbis_id"])
     db.commit()
 
-    # 2. Select up to DAILY_GOOGLE_REFRESH_LIMIT (12) sushi venues for Official Google Places refresh
+    # 2. Dynamically select tiered Google refresh batches across Atmosphere + Enterprise SKUs
     all_restaurants = db.query(models.Restaurant).all()
-    all_restaurants_sorted_for_google = sorted(
+    atmosphere_ids, enterprise_ids, tier_mode_label = select_tiered_google_refresh_batches(
         all_restaurants,
-        key=lambda r: (
-            0 if not r.google_place_id else 1,
-            0 if r.opening_hours_json is None else 1,
-            -(float(r.bayesian_average or 0.0)) if r.opening_hours_json is None else 0.0,
-            0 if r.google_synced_at is None else 1,
-            r.google_synced_at.timestamp() if r.google_synced_at else 0.0,
-            r.id,
-        ),
+        atmosphere_limit=DAILY_GOOGLE_ATMOSPHERE_LIMIT,
+        enterprise_limit=DAILY_GOOGLE_ENTERPRISE_LIMIT,
     )
-    google_refresh_ids = {
-        r.id for r in all_restaurants_sorted_for_google[:DAILY_GOOGLE_REFRESH_LIMIT]
-    }
 
-    google_refreshed_count = 0
+    atmosphere_refreshed_count = 0
+    enterprise_refreshed_count = 0
     closed_warnings: list[str] = []
     address_warnings: list[str] = []
     success_count = 0
@@ -276,17 +382,22 @@ def run_daily_scan_sync() -> None:
 
     for rest in all_restaurants:
         try:
-            if rest.id in google_refresh_ids and google_client.api_key:
+            is_atmo = rest.id in atmosphere_ids
+            is_ent = rest.id in enterprise_ids and bool(rest.google_place_id)
+            if (is_atmo or is_ent) and google_client.api_key:
                 g_data: Optional[dict[str, Any]] = None
-                if rest.google_place_id:
-                    g_data = google_client.get_place_by_id(rest.google_place_id, city=rest.city)
+                if is_atmo:
+                    if rest.google_place_id:
+                        g_data = google_client.get_place_by_id(rest.google_place_id, city=rest.city)
+                    else:
+                        g_data = google_client.search_place(
+                            f"{rest.name} {rest.address or ''} {rest.city}".strip(),
+                            city=rest.city,
+                            target_lat=rest.lat,
+                            target_lng=rest.lng,
+                        )
                 else:
-                    g_data = google_client.search_place(
-                        f"{rest.name} {rest.address or ''} {rest.city}".strip(),
-                        city=rest.city,
-                        target_lat=rest.lat,
-                        target_lng=rest.lng,
-                    )
+                    g_data = google_client.get_place_enterprise_by_id(rest.google_place_id, city=rest.city)
 
                 if g_data:
                     if g_data.get("business_status") == "CLOSED_PERMANENTLY":
@@ -305,15 +416,19 @@ def run_daily_scan_sync() -> None:
                             rest.lng = float(g_data["lng"])
                         if not rest.address and g_data.get("address"):
                             rest.address = str(g_data["address"])
-                        upsert_reviews_for_restaurant(db, ai, rest.id, g_data.get("reviews") or [])
+                        if is_atmo:
+                            upsert_reviews_for_restaurant(db, ai, rest.id, g_data.get("reviews") or [])
                         rest.opening_hours_json = json.dumps(
                             g_data.get("opening_hours") or {}, ensure_ascii=False
                         )
-                        rest.google_meta_json = json.dumps(
-                            g_data.get("google_meta") or {}, ensure_ascii=False
+                        rest.google_meta_json = _merge_google_meta_json(
+                            rest.google_meta_json, g_data.get("google_meta"), overwrite_all=is_atmo
                         )
                         rest.google_synced_at = datetime.now(timezone.utc)
-                        google_refreshed_count += 1
+                        if is_atmo:
+                            atmosphere_refreshed_count += 1
+                        else:
+                            enterprise_refreshed_count += 1
 
             w_data: Optional[dict[str, Any]] = None
             if rest.wolt_slug:
@@ -530,12 +645,22 @@ def run_daily_scan_sync() -> None:
         )
 
     usage = google_client.get_monthly_usage()
-    quota_line = f"• מכסת גוגל של סושי רדאר החודש: `{usage.get('get_place', 0)}/450` רענונים (`₪0`)\n"
+    google_refreshed_count = atmosphere_refreshed_count + enterprise_refreshed_count
+    hours_synced_count = sum(1 for r in new_ordered if r.opening_hours_json is not None)
+    hours_real_count = sum(
+        1 for r in new_ordered if r.opening_hours_json and r.opening_hours_json != "{}"
+    )
+    quota_line = (
+        f"• שכבות סריקה: {tier_mode_label}\n"
+        f"• שעות פעילות מגוגל: `{hours_real_count}/{len(new_ordered)}` עסקים (נסרקו `{hours_synced_count}/{len(new_ordered)}`)\n"
+        f"• רענוני גוגל הלילה: {atmosphere_refreshed_count} מלאים (Atmosphere) + {enterprise_refreshed_count} דירוג/שעות (Enterprise)\n"
+        f"• מכסות סושי רדאר החודש (`₪0`): Atmosphere `{usage.get('atmosphere', 0)}/425` | Enterprise `{usage.get('enterprise', 0)}/425`\n"
+    )
 
     telegram_report = (
         f"🍣 *SushiRadar — דו\"ח סריקה יומי רשמי*\n\n"
         f"📊 *סיכום סריקה:*\n"
-        f"• עודכנו בהצלחה: {success_count} סושיות (מתוכן {google_refreshed_count} רועננו ישירות מגוגל הלילה)\n"
+        f"• עודכנו בהצלחה: {success_count} סושיות (סה\"כ {google_refreshed_count} רועננו מגוגל הלילה)\n"
         f"{quota_line}"
         f"• שגיאות: {failure_count} | משך: {duration_mins:.1f} דק'\n"
         f"{warnings_text}\n"
