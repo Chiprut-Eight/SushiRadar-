@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-08T18:20:19.706339+00:00",
+  "last_updated": "2026-12-10T13:06:30.822023+00:00",
   "reigns": [
     {
       "platform_id": "סושי_שואו_רמלה",
@@ -35,7 +35,7 @@
       "score_at_start": 90.8,
       "current_score": 90.8,
       "peak_score": 90.8,
-      "duration_seconds": 16875
+      "duration_seconds": 170846
     }
   ]
 }

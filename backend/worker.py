@@ -282,6 +282,12 @@ def run_daily_scan_sync() -> None:
     models.ensure_schema_columns(engine)
     db: Session = SessionLocal()
     google_client = GoogleBusinessScraper()
+    today_ymd = int(datetime.now(timezone.utc).strftime("%Y%m%d"))
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and google_client.has_scanned_today(today_ymd):
+        print(f"[ScheduleGuard] Daily scan already completed for {today_ymd}. Skipping delayed duplicate cron.")
+        db.close()
+        return
+
     wolt = WoltTracker()
     tenbis = TenBisTracker()
     ai = RankingEngine()
@@ -501,6 +507,7 @@ def run_daily_scan_sync() -> None:
             print(f"Error processing {rest.name} ({rest.city}): {e}")
 
     db.commit()
+    google_client.mark_scanned_today(today_ymd)
     sync_auto_seeds_file(db, seeds_path)
 
     google_refreshed_count = atmosphere_refreshed_count + enterprise_refreshed_count

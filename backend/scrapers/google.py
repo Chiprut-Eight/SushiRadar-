@@ -375,6 +375,17 @@ class GoogleBusinessScraper:
             "get_place": atmo,
         }
 
+    def has_scanned_today(self, today_ymd: int) -> bool:
+        ledger = self._load_ledger()
+        meta = ledger.get("_meta") or {}
+        return meta.get("last_run_ymd", 0) == today_ymd
+
+    def mark_scanned_today(self, today_ymd: int) -> None:
+        ledger = self._load_ledger()
+        meta = ledger.setdefault("_meta", {})
+        meta["last_run_ymd"] = today_ymd
+        self._save_ledger(ledger)
+
     def _parse_place_payload(self, place: dict[str, Any], city: str = "") -> dict[str, Any]:
         place_id = str(place.get("id") or "")
         disp = str((place.get("displayName") or {}).get("text") or "")
