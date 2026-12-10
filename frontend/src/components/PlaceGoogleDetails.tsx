@@ -26,7 +26,6 @@ const PlaceGoogleDetails: React.FC<PlaceGoogleDetailsProps> = ({ restaurant }) =
   const todayHePrefix = getTodayHebrewWeekdayPrefix();
 
   const pills: string[] = [];
-  if (meta?.price_level) pills.push(meta.price_level);
   if (openSaturday) pills.push(isHe ? 'פתוח בשבת' : 'Open Saturday');
   if (meta?.dine_in) pills.push(isHe ? '🪑 ישיבה' : '🪑 Dine-in');
   if (meta?.takeout) pills.push(isHe ? '🥡 איסוף' : '🥡 Takeout');
