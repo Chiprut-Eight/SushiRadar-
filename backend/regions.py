@@ -16,6 +16,7 @@ REGIONS: dict[str, str] = {
     "קרית חיים": "north", "קריית חיים": "north", "kiryat haim": "north",
     "קרית טבעון": "north", "קריית טבעון": "north", "טבעון": "north", "kiryat tivon": "north",
     "רמת ישי": "north", "ramat yishai": "north",
+    "כפר ברוך": "north", "kfar baruch": "north",
     "יקנעם": "north", "יקנעם עילית": "north", "yokneam": "north", "yokneam illit": "north",
     "נצרת": "north", "nazareth": "north", "נוף הגליל": "north", "נצרת עילית": "north", "nof hagalil": "north",
     "מגדל העמק": "north", "migdal haemek": "north",

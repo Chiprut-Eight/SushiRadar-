@@ -3754,5 +3754,17 @@
     "google_place_id": "ChIJgxIXZfU1HRURdmj5EIoMyxc",
     "wolt_slug": "kisu",
     "tenbis_id": 21636
+  },
+  {
+    "id": 327,
+    "name": "אצה כפר ברוך",
+    "query": "אצה כפר ברוך כפר ברוך",
+    "city": "כפר ברוך",
+    "address": "שריד על הדרך",
+    "lat": 32.6611252,
+    "lng": 35.2356566,
+    "google_place_id": "ChIJpZ10QKpTHBURstq4t4jlNTQ",
+    "wolt_slug": null,
+    "tenbis_id": 5004
   }
 ]

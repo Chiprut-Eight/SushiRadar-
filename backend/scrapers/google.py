@@ -96,9 +96,10 @@ SUSHI_STRONG_KEYWORDS = (
     "זן סושי", "איזקאיה", "izakaya", "שין סושי", "קונג", "kong",
     "tyo", "טיו", "dinings", "דיינינגס", "taizu", "טאיזו",
     "kisu", "קיסו", "aoi", "אאוי", "omakase", "אומקאסה", "אומאקאסה",
+    "אצה", "atza",
 )
 
-SHORT_BRAND_WHOLE_WORDS = {"קאי", "kai", "מון", "moon", "הירו", "hiro", "טנא", "קונג", "kong", "ריבר", "מנטה", "אושי"}
+SHORT_BRAND_WHOLE_WORDS = {"קאי", "kai", "מון", "moon", "הירו", "hiro", "טנא", "קונג", "kong", "ריבר", "מנטה", "אושי", "אצה", "atza"}
 
 
 def _has_token(haystack: str, token: str) -> bool:

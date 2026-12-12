@@ -408,6 +408,8 @@ def run_daily_scan_sync() -> None:
                 if g_data:
                     if g_data.get("business_status") == "CLOSED_PERMANENTLY":
                         closed_warnings.append(f"{rest.name} ({rest.city}) דווח כסגור לצמיתות בגוגל")
+                    elif g_data.get("business_status") == "CLOSED_TEMPORARILY":
+                        closed_warnings.append(f"{rest.name} ({rest.city}) דווח כסגור זמנית בגוגל — נא לבדוק")
                     elif not is_authentic_sushi_place(g_data):
                         closed_warnings.append(f"{rest.name} ({rest.city}) אינו עומד בחוק הסושי האמיתי — נא לבדוק")
                     else:

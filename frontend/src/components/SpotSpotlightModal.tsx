@@ -23,6 +23,7 @@ import {
 } from '../utils/spotShareCardGenerator';
 import { getActiveNavigationCoupon } from './NavigationModal';
 import PlaceGoogleDetails from './PlaceGoogleDetails';
+import { useModalBackButton } from '../hooks/useModalBackButton';
 import './SpotSpotlightModal.css';
 
 interface SpotSpotlightModalProps {
@@ -49,6 +50,12 @@ const SpotSpotlightModal: React.FC<SpotSpotlightModalProps> = ({
   const [storyCard, setStoryCard] = useState<GeneratedSpotCard | null>(null);
   const [isGeneratingStory, setIsGeneratingStory] = useState(false);
   const [isSharingStory, setIsSharingStory] = useState(false);
+
+  const handleCloseStoryPreview = useModalBackButton(
+    showStoryPreview,
+    () => setShowStoryPreview(false),
+    'spot-story'
+  );
 
   useEffect(() => {
     setCopiedLink(false);
@@ -174,7 +181,7 @@ const SpotSpotlightModal: React.FC<SpotSpotlightModalProps> = ({
                 <button
                   type="button"
                   className="spot-share-btn"
-                  onClick={() => setShowStoryPreview(false)}
+                  onClick={handleCloseStoryPreview}
                 >
                   <span>{t('spot_story_back_btn')}</span>
                 </button>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { getRoleLabelHe, type PlayerGender, type RollEvaluation } from '../../game/sushiGameConfig';
 import { trackUserAction } from '../../services/analytics';
+import { useModalBackButton } from '../../hooks/useModalBackButton';
 import './ShareDrawer.css';
 
 interface ShareDrawerProps {
@@ -66,6 +67,8 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
     }, delayMs);
   };
 
+  const handleRequestClose = useModalBackButton(isOpen, onClose, 'share-drawer');
+
   useEffect(() => {
     if (!isOpen) {
       clearScheduledReturn();
@@ -73,7 +76,7 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
     }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        handleRequestClose();
       }
     };
     const handleVisibilityChange = () => {
@@ -93,7 +96,7 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.body.style.overflow = prevOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, handleRequestClose]);
 
   if (!isOpen) return null;
 
@@ -240,7 +243,7 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
   return (
     <div
       className="share-drawer-backdrop"
-      onClick={onClose}
+      onClick={handleRequestClose}
       dir={isHe ? 'rtl' : 'ltr'}
       role="dialog"
       aria-modal="true"
@@ -257,7 +260,7 @@ const ShareDrawer: React.FC<ShareDrawerProps> = ({
           <button
             type="button"
             className="share-drawer-close"
-            onClick={onClose}
+            onClick={handleRequestClose}
             aria-label={t('btn_close')}
           >
             <X size={20} />

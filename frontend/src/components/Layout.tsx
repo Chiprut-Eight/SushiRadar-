@@ -53,7 +53,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const openInfoModal = (modalKey: string) => {
     setActiveInfo(modalKey);
     if (!modalHistoryPushedRef.current) {
-      window.history.pushState({ sushiModal: modalKey }, '');
+      const prevState =
+        window.history.state && typeof window.history.state === 'object'
+          ? window.history.state
+          : {};
+      window.history.pushState({ ...prevState, sushiModal: modalKey }, '');
       modalHistoryPushedRef.current = true;
     }
   };
