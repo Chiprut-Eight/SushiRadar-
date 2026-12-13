@@ -3766,5 +3766,17 @@
     "google_place_id": "ChIJpZ10QKpTHBURstq4t4jlNTQ",
     "wolt_slug": null,
     "tenbis_id": 5004
+  },
+  {
+    "id": 328,
+    "name": "סושי מיגוטו",
+    "query": "סושי מיגוטו אופקים",
+    "city": "אופקים",
+    "address": "גיבורי ישראל 59",
+    "lat": 31.3101047,
+    "lng": 34.6189922,
+    "google_place_id": "ChIJU9TllN57AhURzNtWnXHzU2I",
+    "wolt_slug": null,
+    "tenbis_id": null
   }
 ]
