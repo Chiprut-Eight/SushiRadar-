@@ -16,7 +16,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 493,
     "wolt_rating": 9.6,
+    "wolt_slug": "sushiyan",
     "tenbis_rating": 4.2,
+    "tenbis_id": 46304,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -142,7 +144,9 @@
     "google_rating": 5.0,
     "google_ratings_total": 285,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushi-house-petah-tikva",
     "tenbis_rating": 5.0,
+    "tenbis_id": 48387,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -257,7 +261,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 826,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.5,
+    "tenbis_id": 40874,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -371,7 +377,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 176,
     "wolt_rating": 9.4,
+    "wolt_slug": "sea-sushi-ym-swsy",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -496,7 +504,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 5685,
     "wolt_rating": 9.0,
+    "wolt_slug": "tampopo",
     "tenbis_rating": 4.6,
+    "tenbis_id": 45350,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -623,7 +633,9 @@
     "google_rating": 4.9,
     "google_ratings_total": 158,
     "wolt_rating": 9.0,
+    "wolt_slug": "orita-sushi",
     "tenbis_rating": 4.4,
+    "tenbis_id": 47727,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -735,7 +747,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 1119,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.0,
+    "tenbis_id": 41378,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -849,7 +863,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 789,
     "wolt_rating": 8.8,
+    "wolt_slug": "king-kong-nahariya",
     "tenbis_rating": 4.6,
+    "tenbis_id": 42678,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -975,7 +991,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 1665,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 41087,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1090,7 +1108,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 433,
     "wolt_rating": 8.8,
+    "wolt_slug": "sushi-bar-bazel-netanya",
     "tenbis_rating": 4.2,
+    "tenbis_id": 45371,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1213,7 +1233,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 1512,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.6,
+    "tenbis_id": 38905,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1315,7 +1337,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 420,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.7,
+    "tenbis_id": 42055,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1430,7 +1454,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 227,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1527,7 +1553,9 @@
     "google_rating": 5.0,
     "google_ratings_total": 719,
     "wolt_rating": 8.2,
+    "wolt_slug": "sushi-house-hod",
     "tenbis_rating": 4.2,
+    "tenbis_id": 46448,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1637,7 +1665,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 314,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.5,
+    "tenbis_id": 38776,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1747,7 +1777,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 585,
     "wolt_rating": 9.0,
+    "wolt_slug": "king-kong-karmiel",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1869,7 +1901,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 541,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -1991,7 +2025,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 2384,
     "wolt_rating": 8.8,
+    "wolt_slug": "king-kong-krayot",
     "tenbis_rating": 4.4,
+    "tenbis_id": 34430,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -2113,7 +2149,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 390,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -2133,7 +2171,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 288,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.0,
+    "tenbis_id": 48023,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -2243,7 +2283,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 311,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -2263,7 +2305,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 1661,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -2283,7 +2327,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 1496,
     "wolt_rating": 8.2,
+    "wolt_slug": "red-sun-sushi-mb",
     "tenbis_rating": 4.6,
+    "tenbis_id": 42054,
     "is_vegan_only": false
   },
   {
@@ -2303,7 +2349,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 242,
     "wolt_rating": 9.2,
+    "wolt_slug": "nwqh-br",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -2413,7 +2461,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 283,
     "wolt_rating": 8.8,
+    "wolt_slug": "king-kong-motzkin-1",
     "tenbis_rating": 4.0,
+    "tenbis_id": 47969,
     "is_vegan_only": false
   },
   {
@@ -2433,7 +2483,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 520,
     "wolt_rating": 9.0,
+    "wolt_slug": "ominu-sushi",
     "tenbis_rating": 4.5,
+    "tenbis_id": 40673,
     "is_vegan_only": false
   },
   {
@@ -2453,7 +2505,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 134,
     "wolt_rating": 8.8,
+    "wolt_slug": "king-kong-afula",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -2473,7 +2527,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 1451,
     "wolt_rating": 8.6,
+    "wolt_slug": "king-kong-raanana",
     "tenbis_rating": 4.2,
+    "tenbis_id": 46689,
     "is_vegan_only": false
   },
   {
@@ -2493,7 +2549,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 196,
     "wolt_rating": 8.4,
+    "wolt_slug": "jessica-rehovot",
     "tenbis_rating": 5.0,
+    "tenbis_id": 48546,
     "is_vegan_only": false
   },
   {
@@ -2513,7 +2571,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 1292,
     "wolt_rating": 8.8,
+    "wolt_slug": "king-kong-haifa",
     "tenbis_rating": 4.4,
+    "tenbis_id": 37975,
     "is_vegan_only": false
   },
   {
@@ -2533,7 +2593,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 138,
     "wolt_rating": 9.2,
+    "wolt_slug": "panda-sushi-netanya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -2655,7 +2717,9 @@
     "google_rating": 5.0,
     "google_ratings_total": 81,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -2675,7 +2739,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 2812,
     "wolt_rating": 8.0,
+    "wolt_slug": "ototo-rehovot",
     "tenbis_rating": 4.4,
+    "tenbis_id": 39390,
     "is_vegan_only": false
   },
   {
@@ -2695,7 +2761,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 536,
     "wolt_rating": 8.4,
+    "wolt_slug": "kansai-pt",
     "tenbis_rating": 4.4,
+    "tenbis_id": 22131,
     "is_vegan_only": false
   },
   {
@@ -2715,7 +2783,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 92,
     "wolt_rating": 9.2,
+    "wolt_slug": "tokyo-sushi-jerusalem",
     "tenbis_rating": 4.4,
+    "tenbis_id": 47492,
     "is_vegan_only": false
   },
   {
@@ -2735,7 +2805,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 795,
     "wolt_rating": 9.2,
+    "wolt_slug": "origamisushi",
     "tenbis_rating": 4.4,
+    "tenbis_id": 19167,
     "is_vegan_only": false
   },
   {
@@ -2755,7 +2827,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 145,
     "wolt_rating": 8.4,
+    "wolt_slug": "kura-sushi-bar-rishon-lezion",
     "tenbis_rating": 4.7,
+    "tenbis_id": 45620,
     "is_vegan_only": false
   },
   {
@@ -2775,7 +2849,9 @@
     "google_rating": 4.9,
     "google_ratings_total": 33,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 5.0,
+    "tenbis_id": 48542,
     "is_vegan_only": false
   },
   {
@@ -2795,7 +2871,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 299,
     "wolt_rating": 8.2,
+    "wolt_slug": "su-sushi",
     "tenbis_rating": 4.4,
+    "tenbis_id": 40062,
     "is_vegan_only": false
   },
   {
@@ -2815,7 +2893,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 159,
     "wolt_rating": 9.0,
+    "wolt_slug": "sushi-tokyo-agripas",
     "tenbis_rating": 4.4,
+    "tenbis_id": 47492,
     "is_vegan_only": false
   },
   {
@@ -2835,7 +2915,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 5341,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -2957,7 +3039,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 7593,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -2977,7 +3061,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1255,
     "wolt_rating": 8.8,
+    "wolt_slug": "sushi-box1",
     "tenbis_rating": 4.4,
+    "tenbis_id": 39329,
     "is_vegan_only": false
   },
   {
@@ -2997,7 +3083,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 1023,
     "wolt_rating": 9.2,
+    "wolt_slug": "river-beer-sheva",
     "tenbis_rating": 4.4,
+    "tenbis_id": 39599,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -3107,7 +3195,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 287,
     "wolt_rating": 8.8,
+    "wolt_slug": "soashi",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3127,7 +3217,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 4029,
     "wolt_rating": 9.0,
+    "wolt_slug": "giraffe-eilat",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3147,7 +3239,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 2122,
     "wolt_rating": 8.6,
+    "wolt_slug": "uma-young",
     "tenbis_rating": 4.4,
+    "tenbis_id": 43979,
     "is_vegan_only": false
   },
   {
@@ -3167,7 +3261,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 887,
     "wolt_rating": 8.6,
+    "wolt_slug": "japan-japan-ashkelon",
     "tenbis_rating": 3.6,
+    "tenbis_id": 45736,
     "is_vegan_only": false
   },
   {
@@ -3187,7 +3283,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 3030,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3207,7 +3305,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 256,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushi-box-modiin",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3227,7 +3327,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 737,
     "wolt_rating": 8.6,
+    "wolt_slug": "japan-japan-tiberias",
     "tenbis_rating": 3.8,
+    "tenbis_id": 32957,
     "is_vegan_only": false
   },
   {
@@ -3247,7 +3349,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 6813,
     "wolt_rating": 8.4,
+    "wolt_slug": "minna-tomei-haifa",
     "tenbis_rating": 4.3,
+    "tenbis_id": 4930,
     "is_vegan_only": false
   },
   {
@@ -3267,7 +3371,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 74,
     "wolt_rating": 9.0,
+    "wolt_slug": "kim-koi",
     "tenbis_rating": 4.5,
+    "tenbis_id": 29459,
     "is_vegan_only": false
   },
   {
@@ -3287,7 +3393,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 871,
     "wolt_rating": 8.6,
+    "wolt_slug": "the-asian-court",
     "tenbis_rating": 4.3,
+    "tenbis_id": 40153,
     "is_vegan_only": false
   },
   {
@@ -3307,7 +3415,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 162,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3327,7 +3437,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 862,
     "wolt_rating": 8.8,
+    "wolt_slug": "samurayo-sushi-afula",
     "tenbis_rating": 4.2,
+    "tenbis_id": 24713,
     "is_vegan_only": false
   },
   {
@@ -3347,7 +3459,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 918,
     "wolt_rating": 7.8,
+    "wolt_slug": "toro-sushi-or-yehuda",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3367,7 +3481,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 1227,
     "wolt_rating": 8.2,
+    "wolt_slug": "oshi-oshi-ramla",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3387,7 +3503,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 184,
     "wolt_rating": 8.4,
+    "wolt_slug": "sekaitelaviv",
     "tenbis_rating": 4.4,
+    "tenbis_id": 42196,
     "is_vegan_only": false
   },
   {
@@ -3407,7 +3525,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 110,
     "wolt_rating": 8.4,
+    "wolt_slug": "onami-hilton",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3427,7 +3547,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 550,
     "wolt_rating": 8.6,
+    "wolt_slug": "sachi-sushi-tlv",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3447,7 +3569,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 675,
     "wolt_rating": 8.6,
+    "wolt_slug": "atza-tlv",
     "tenbis_rating": 4.2,
+    "tenbis_id": 42028,
     "is_vegan_only": false
   },
   {
@@ -3467,7 +3591,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 101,
     "wolt_rating": 9.0,
+    "wolt_slug": "china-class-tel-aviv",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3487,7 +3613,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 86,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3507,7 +3635,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 318,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3527,7 +3657,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 319,
     "wolt_rating": 8.8,
+    "wolt_slug": "king-kong-hadera",
     "tenbis_rating": 4.2,
+    "tenbis_id": 43905,
     "is_vegan_only": false
   },
   {
@@ -3547,7 +3679,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 506,
     "wolt_rating": 8.2,
+    "wolt_slug": "sushi-bayit-vegan-jerusalem",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3567,7 +3701,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 97,
     "wolt_rating": 8.4,
+    "wolt_slug": "yako-sushi-kfar-saba",
     "tenbis_rating": 4.4,
+    "tenbis_id": 29816,
     "is_vegan_only": false
   },
   {
@@ -3587,7 +3723,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 1152,
     "wolt_rating": 8.6,
+    "wolt_slug": "kura1",
     "tenbis_rating": 4.4,
+    "tenbis_id": 29768,
     "is_vegan_only": false
   },
   {
@@ -3607,7 +3745,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 4140,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 43676,
     "is_vegan_only": false
   },
   {
@@ -3627,7 +3767,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 172,
     "wolt_rating": 8.6,
+    "wolt_slug": "sukka-sushi",
     "tenbis_rating": 5.0,
+    "tenbis_id": 47641,
     "is_vegan_only": false
   },
   {
@@ -3647,7 +3789,9 @@
     "google_rating": 4.8,
     "google_ratings_total": 82,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3667,7 +3811,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 497,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.3,
+    "tenbis_id": 38174,
     "is_vegan_only": false
   },
   {
@@ -3687,7 +3833,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 587,
     "wolt_rating": 8.8,
+    "wolt_slug": "wine-sushi",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3707,7 +3855,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 299,
     "wolt_rating": 8.4,
+    "wolt_slug": "japanika-kosher-rishon-lezion",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3727,7 +3877,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1497,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushiya-jrz",
     "tenbis_rating": 4.7,
+    "tenbis_id": 42055,
     "is_vegan_only": false
   },
   {
@@ -3747,7 +3899,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 903,
     "wolt_rating": 7.6,
+    "wolt_slug": "b-toro-ashdod",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3767,7 +3921,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 458,
     "wolt_rating": 8.8,
+    "wolt_slug": "sushi-kona",
     "tenbis_rating": 4.2,
+    "tenbis_id": 13628,
     "is_vegan_only": false
   },
   {
@@ -3787,7 +3943,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 4209,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3807,7 +3965,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 78,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3827,7 +3987,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 9161,
     "wolt_rating": 8.4,
+    "wolt_slug": "kisu",
     "tenbis_rating": 4.3,
+    "tenbis_id": 21636,
     "is_vegan_only": false
   },
   {
@@ -3847,7 +4009,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1447,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.2,
+    "tenbis_id": 5237,
     "is_vegan_only": false
   },
   {
@@ -3867,7 +4031,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 143,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3887,7 +4053,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 517,
     "wolt_rating": 9.0,
+    "wolt_slug": "noasushi",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -3907,7 +4075,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 3839,
     "wolt_rating": 8.6,
+    "wolt_slug": "minna-tomei-kiryon",
     "tenbis_rating": 4.2,
+    "tenbis_id": 22505,
     "is_vegan_only": false
   },
   {
@@ -3927,7 +4097,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1290,
     "wolt_rating": 8.0,
+    "wolt_slug": "atza-sushi-bar-afula",
     "tenbis_rating": 4.1,
+    "tenbis_id": 45821,
     "is_vegan_only": false
   },
   {
@@ -3947,7 +4119,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 40,
     "wolt_rating": 8.8,
+    "wolt_slug": "sukka-sushi-ramat-gan",
     "tenbis_rating": 4.4,
+    "tenbis_id": 46695,
     "is_vegan_only": false
   },
   {
@@ -3967,7 +4141,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 88,
     "wolt_rating": 8.6,
+    "wolt_slug": "mushi-mushi",
     "tenbis_rating": 4.4,
+    "tenbis_id": 40118,
     "is_vegan_only": false
   },
   {
@@ -3987,7 +4163,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 105,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4007,7 +4185,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 3227,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.0,
+    "tenbis_id": 19697,
     "is_vegan_only": false
   },
   {
@@ -4027,7 +4207,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 44,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 40299,
     "is_vegan_only": false
   },
   {
@@ -4047,7 +4229,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 875,
     "wolt_rating": 8.8,
+    "wolt_slug": "atza-sushi-bar",
     "tenbis_rating": 4.4,
+    "tenbis_id": 12913,
     "is_vegan_only": false
   },
   {
@@ -4067,7 +4251,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 100,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushi-wow",
     "tenbis_rating": 4.4,
+    "tenbis_id": 40600,
     "is_vegan_only": false
   },
   {
@@ -4087,7 +4273,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 125,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-kosher-nahariya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4107,7 +4295,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 2780,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 35838,
     "is_vegan_only": false
   },
   {
@@ -4127,7 +4317,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1952,
     "wolt_rating": 9.2,
+    "wolt_slug": "a-place-for-meat",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4147,7 +4339,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 217,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.2,
+    "tenbis_id": 47477,
     "is_vegan_only": false
   },
   {
@@ -4167,7 +4361,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1923,
     "wolt_rating": 9.0,
+    "wolt_slug": "china-class",
     "tenbis_rating": 4.2,
+    "tenbis_id": 2750,
     "is_vegan_only": false
   },
   {
@@ -4187,7 +4383,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 436,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4207,7 +4405,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 2653,
     "wolt_rating": 8.4,
+    "wolt_slug": "minna-tomei-ein-shemer",
     "tenbis_rating": 4.2,
+    "tenbis_id": 29187,
     "is_vegan_only": false
   },
   {
@@ -4227,7 +4427,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 1915,
     "wolt_rating": 8.6,
+    "wolt_slug": "japanika-kosher-kiryat-motzkin",
     "tenbis_rating": 4.2,
+    "tenbis_id": 39320,
     "is_vegan_only": false
   },
   {
@@ -4247,7 +4449,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 2008,
     "wolt_rating": 8.2,
+    "wolt_slug": "japan-japan-petach-tikva",
     "tenbis_rating": 4.4,
+    "tenbis_id": 35879,
     "is_vegan_only": false
   },
   {
@@ -4267,7 +4471,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 1096,
     "wolt_rating": 8.4,
+    "wolt_slug": "lai-fu",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4287,7 +4493,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 250,
     "wolt_rating": 8.0,
+    "wolt_slug": "sushi-rehavia-emek-refaim",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4307,7 +4515,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 77,
     "wolt_rating": 9.0,
+    "wolt_slug": "sushi-yam",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4327,7 +4537,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 276,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushi-nd-bagel",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4347,7 +4559,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 51,
     "wolt_rating": 8.8,
+    "wolt_slug": "isushi-haifa",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4367,7 +4581,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 28,
     "wolt_rating": 8.6,
+    "wolt_slug": "mao-sushi-1",
     "tenbis_rating": 4.6,
+    "tenbis_id": 47822,
     "is_vegan_only": false
   },
   {
@@ -4387,7 +4603,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 264,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4407,7 +4625,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 478,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushiya-jrz",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4427,7 +4647,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 2794,
     "wolt_rating": 8.6,
+    "wolt_slug": "giraffe-petah-tikva",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4447,7 +4669,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 377,
     "wolt_rating": 8.2,
+    "wolt_slug": "kansai-holon",
     "tenbis_rating": 4.4,
+    "tenbis_id": 47169,
     "is_vegan_only": false
   },
   {
@@ -4467,7 +4691,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 41,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 42254,
     "is_vegan_only": false
   },
   {
@@ -4487,7 +4713,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 170,
     "wolt_rating": 8.2,
+    "wolt_slug": "suma",
     "tenbis_rating": 4.2,
+    "tenbis_id": 47817,
     "is_vegan_only": false
   },
   {
@@ -4507,7 +4735,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 656,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.6,
+    "tenbis_id": 43057,
     "is_vegan_only": false
   },
   {
@@ -4527,7 +4757,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 4629,
     "wolt_rating": 8.2,
+    "wolt_slug": "fushushi",
     "tenbis_rating": 4.4,
+    "tenbis_id": 4896,
     "is_vegan_only": false
   },
   {
@@ -4547,7 +4779,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1927,
     "wolt_rating": null,
+    "wolt_slug": "kanki-1",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4567,7 +4801,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 668,
     "wolt_rating": 8.2,
+    "wolt_slug": "zh-qryyt-hyym",
     "tenbis_rating": 4.2,
+    "tenbis_id": 47994,
     "is_vegan_only": false
   },
   {
@@ -4587,7 +4823,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 4104,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-naharyia",
     "tenbis_rating": 4.0,
+    "tenbis_id": 39307,
     "is_vegan_only": false
   },
   {
@@ -4607,7 +4845,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 3555,
     "wolt_rating": 8.4,
+    "wolt_slug": "okinawa",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4627,7 +4867,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 2087,
     "wolt_rating": 8.2,
+    "wolt_slug": "torii-sushi-givatayim",
     "tenbis_rating": 4.2,
+    "tenbis_id": 26905,
     "is_vegan_only": false
   },
   {
@@ -4647,7 +4889,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 215,
     "wolt_rating": 8.6,
+    "wolt_slug": "kura-sushi-bar-givatayim",
     "tenbis_rating": 4.1,
+    "tenbis_id": 41485,
     "is_vegan_only": false
   },
   {
@@ -4667,7 +4911,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1870,
     "wolt_rating": 8.8,
+    "wolt_slug": "nammos",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4687,7 +4933,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 487,
     "wolt_rating": 8.2,
+    "wolt_slug": "oshi-oshi-netanya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4707,7 +4955,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1051,
     "wolt_rating": 8.2,
+    "wolt_slug": "nori-netanya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4727,7 +4977,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 763,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushi-bar-ramathasharon",
     "tenbis_rating": 4.0,
+    "tenbis_id": 7923,
     "is_vegan_only": false
   },
   {
@@ -4747,7 +4999,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 356,
     "wolt_rating": 8.4,
+    "wolt_slug": "hono-givat-shmuel",
     "tenbis_rating": 4.2,
+    "tenbis_id": 27977,
     "is_vegan_only": false
   },
   {
@@ -4767,7 +5021,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 5687,
     "wolt_rating": 8.0,
+    "wolt_slug": "moon-sushi-bar",
     "tenbis_rating": 4.0,
+    "tenbis_id": 38714,
     "is_vegan_only": false
   },
   {
@@ -4787,7 +5043,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 3848,
     "wolt_rating": 8.6,
+    "wolt_slug": "sushi-bar-bazel",
     "tenbis_rating": 4.0,
+    "tenbis_id": 12539,
     "is_vegan_only": false
   },
   {
@@ -4807,7 +5065,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 159,
     "wolt_rating": 9.0,
+    "wolt_slug": "sushi-avenue",
     "tenbis_rating": 4.2,
+    "tenbis_id": 37617,
     "is_vegan_only": false
   },
   {
@@ -4827,7 +5087,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 4086,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 33551,
     "is_vegan_only": false
   },
   {
@@ -4847,7 +5109,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1780,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4867,7 +5131,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 158,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.3,
+    "tenbis_id": 39493,
     "is_vegan_only": false
   },
   {
@@ -4887,7 +5153,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 349,
     "wolt_rating": 8.6,
+    "wolt_slug": "oshi-oshi-rosh-hayin",
     "tenbis_rating": 4.4,
+    "tenbis_id": 43994,
     "is_vegan_only": false
   },
   {
@@ -4907,7 +5175,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 938,
     "wolt_rating": 7.6,
+    "wolt_slug": "sui-sushi",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4927,7 +5197,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 684,
     "wolt_rating": 9.0,
+    "wolt_slug": "kiyoshi-givaat-brener",
     "tenbis_rating": 4.1,
+    "tenbis_id": 41954,
     "is_vegan_only": false
   },
   {
@@ -4947,7 +5219,9 @@
     "google_rating": 5.0,
     "google_ratings_total": 21,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -4967,7 +5241,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 57,
     "wolt_rating": 8.2,
+    "wolt_slug": "shiso-caesarea",
     "tenbis_rating": 4.2,
+    "tenbis_id": 45125,
     "is_vegan_only": false
   },
   {
@@ -4987,7 +5263,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 2421,
     "wolt_rating": 8.6,
+    "wolt_slug": "ginger-eilat",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5007,7 +5285,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 3451,
     "wolt_rating": 8.6,
+    "wolt_slug": "tyo",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5027,7 +5307,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1801,
     "wolt_rating": 8.0,
+    "wolt_slug": "jasia",
     "tenbis_rating": 3.9,
+    "tenbis_id": 27945,
     "is_vegan_only": false
   },
   {
@@ -5047,7 +5329,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1632,
     "wolt_rating": 8.0,
+    "wolt_slug": "japan-japan-hahagana",
     "tenbis_rating": 4.0,
+    "tenbis_id": 21354,
     "is_vegan_only": false
   },
   {
@@ -5067,7 +5351,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 338,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5087,7 +5373,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 3730,
     "wolt_rating": 8.2,
+    "wolt_slug": "nini-hachi",
     "tenbis_rating": 4.0,
+    "tenbis_id": 13696,
     "is_vegan_only": false
   },
   {
@@ -5107,7 +5395,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1415,
     "wolt_rating": 8.2,
+    "wolt_slug": "atza-nahariya",
     "tenbis_rating": 4.1,
+    "tenbis_id": 28248,
     "is_vegan_only": false
   },
   {
@@ -5127,7 +5417,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 6829,
     "wolt_rating": 8.4,
+    "wolt_slug": "japanika-haifa",
     "tenbis_rating": 4.3,
+    "tenbis_id": 39609,
     "is_vegan_only": false
   },
   {
@@ -5147,7 +5439,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 115,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5167,7 +5461,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1430,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5187,7 +5483,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 41,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.5,
+    "tenbis_id": 48356,
     "is_vegan_only": false
   },
   {
@@ -5207,7 +5505,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 5767,
     "wolt_rating": 7.8,
+    "wolt_slug": "minna-tomei-tel-aviv",
     "tenbis_rating": 3.8,
+    "tenbis_id": 12240,
     "is_vegan_only": false
   },
   {
@@ -5227,7 +5527,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 692,
     "wolt_rating": 8.4,
+    "wolt_slug": "minna-tomei-yehud",
     "tenbis_rating": 4.3,
+    "tenbis_id": 42888,
     "is_vegan_only": false
   },
   {
@@ -5247,7 +5549,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 488,
     "wolt_rating": 8.0,
+    "wolt_slug": "mao-sushi-beer-yaakov-yay",
     "tenbis_rating": 4.3,
+    "tenbis_id": 32906,
     "is_vegan_only": false
   },
   {
@@ -5267,7 +5571,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 1240,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-modiin",
     "tenbis_rating": 4.2,
+    "tenbis_id": 39217,
     "is_vegan_only": false
   },
   {
@@ -5287,7 +5593,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 44,
     "wolt_rating": 8.0,
+    "wolt_slug": "g-u",
     "tenbis_rating": 4.0,
+    "tenbis_id": 48168,
     "is_vegan_only": false
   },
   {
@@ -5307,7 +5615,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 2866,
     "wolt_rating": 8.6,
+    "wolt_slug": "japanika-ashdod",
     "tenbis_rating": 4.1,
+    "tenbis_id": 39275,
     "is_vegan_only": false
   },
   {
@@ -5327,7 +5637,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 893,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5347,7 +5659,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 630,
     "wolt_rating": 8.2,
+    "wolt_slug": "sushi-denya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5367,7 +5681,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 36,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.3,
+    "tenbis_id": 46584,
     "is_vegan_only": false
   },
   {
@@ -5387,7 +5703,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 475,
     "wolt_rating": 9.0,
+    "wolt_slug": "sushi-bamoshava",
     "tenbis_rating": 4.4,
+    "tenbis_id": 17419,
     "is_vegan_only": false
   },
   {
@@ -5407,7 +5725,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 362,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.3,
+    "tenbis_id": 35501,
     "is_vegan_only": false
   },
   {
@@ -5427,7 +5747,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 5157,
     "wolt_rating": 8.6,
+    "wolt_slug": "kampai-beer-sheva",
     "tenbis_rating": 4.1,
+    "tenbis_id": 42264,
     "is_vegan_only": false
   },
   {
@@ -5447,7 +5769,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 409,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5467,7 +5791,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 4775,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-big-kiryat-ata",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5487,7 +5813,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 165,
     "wolt_rating": 8.4,
+    "wolt_slug": "atza-pisgat-zeev",
     "tenbis_rating": 4.3,
+    "tenbis_id": 45639,
     "is_vegan_only": false
   },
   {
@@ -5507,7 +5835,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 755,
     "wolt_rating": 8.4,
+    "wolt_slug": "kan-kai",
     "tenbis_rating": 4.1,
+    "tenbis_id": 2366,
     "is_vegan_only": false
   },
   {
@@ -5527,7 +5857,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 1673,
     "wolt_rating": 8.2,
+    "wolt_slug": "nuchi",
     "tenbis_rating": 3.4,
+    "tenbis_id": 24391,
     "is_vegan_only": false
   },
   {
@@ -5547,7 +5879,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 3201,
     "wolt_rating": 8.4,
+    "wolt_slug": "neo-sushi-bar",
     "tenbis_rating": 4.0,
+    "tenbis_id": 25434,
     "is_vegan_only": false
   },
   {
@@ -5567,7 +5901,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 461,
     "wolt_rating": 8.6,
+    "wolt_slug": "akiko",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5587,7 +5923,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 40,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.2,
+    "tenbis_id": 5004,
     "is_vegan_only": false,
     "google_meta": {
       "phone": "04-983-1888",
@@ -5612,7 +5950,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 192,
     "wolt_rating": 8.0,
+    "wolt_slug": "shiso-hadera",
     "tenbis_rating": 4.2,
+    "tenbis_id": 41947,
     "is_vegan_only": false
   },
   {
@@ -5632,7 +5972,9 @@
     "google_rating": 4.7,
     "google_ratings_total": 31,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5652,7 +5994,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 2704,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-kosher-herzliya",
     "tenbis_rating": 4.3,
+    "tenbis_id": 39300,
     "is_vegan_only": false
   },
   {
@@ -5672,7 +6016,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 371,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.2,
+    "tenbis_id": 45567,
     "is_vegan_only": false
   },
   {
@@ -5692,7 +6038,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 588,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.0,
+    "tenbis_id": 25935,
     "is_vegan_only": false
   },
   {
@@ -5712,7 +6060,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 105,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5732,7 +6082,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 2539,
     "wolt_rating": 8.4,
+    "wolt_slug": "japanika-karmiel",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5752,7 +6104,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 569,
     "wolt_rating": 8.4,
+    "wolt_slug": "atza-sushi-bar-hadera",
     "tenbis_rating": 4.2,
+    "tenbis_id": 19257,
     "is_vegan_only": false
   },
   {
@@ -5772,7 +6126,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 215,
     "wolt_rating": 7.8,
+    "wolt_slug": "atza-kiryat-ata",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5792,7 +6148,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 45,
     "wolt_rating": 8.6,
+    "wolt_slug": "tataki-0",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5812,7 +6170,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 595,
     "wolt_rating": 8.6,
+    "wolt_slug": "atza-sushi-bar-karmiel",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5832,7 +6192,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 716,
     "wolt_rating": 8.6,
+    "wolt_slug": "oshi-oshi-rishon-lezion-roth",
     "tenbis_rating": 4.2,
+    "tenbis_id": 39006,
     "is_vegan_only": false
   },
   {
@@ -5852,7 +6214,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 728,
     "wolt_rating": 8.8,
+    "wolt_slug": "sun-sushiash",
     "tenbis_rating": 4.4,
+    "tenbis_id": 45682,
     "is_vegan_only": false
   },
   {
@@ -5872,7 +6236,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 601,
     "wolt_rating": 8.4,
+    "wolt_slug": "oshi-oshi-kfar-saba",
     "tenbis_rating": 4.3,
+    "tenbis_id": 19410,
     "is_vegan_only": false
   },
   {
@@ -5892,7 +6258,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 100,
     "wolt_rating": 8.4,
+    "wolt_slug": "japanika-kosher-kiryat-gat",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5912,7 +6280,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 40,
     "wolt_rating": 8.2,
+    "wolt_slug": "shiso-netanya-b28215",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5932,7 +6302,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 257,
     "wolt_rating": 8.2,
+    "wolt_slug": "japan-japan-jaffa-street",
     "tenbis_rating": 3.9,
+    "tenbis_id": 4789,
     "is_vegan_only": false
   },
   {
@@ -5952,7 +6324,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1654,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -5972,7 +6346,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 69,
     "wolt_rating": 8.8,
+    "wolt_slug": "wakame-raanana",
     "tenbis_rating": 3.9,
+    "tenbis_id": 42975,
     "is_vegan_only": false
   },
   {
@@ -5992,7 +6368,9 @@
     "google_rating": 4.6,
     "google_ratings_total": 22,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6012,7 +6390,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 638,
     "wolt_rating": 8.6,
+    "wolt_slug": "sai-sushi-ba",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6032,7 +6412,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 1550,
     "wolt_rating": 8.2,
+    "wolt_slug": "moon-herzliya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6052,7 +6434,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 339,
     "wolt_rating": 8.2,
+    "wolt_slug": "queen-lu",
     "tenbis_rating": 4.0,
+    "tenbis_id": 28611,
     "is_vegan_only": false
   },
   {
@@ -6072,7 +6456,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 836,
     "wolt_rating": 7.6,
+    "wolt_slug": "japan-japan-yokneam",
     "tenbis_rating": 4.2,
+    "tenbis_id": 21140,
     "is_vegan_only": false
   },
   {
@@ -6092,7 +6478,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 110,
     "wolt_rating": 8.8,
+    "wolt_slug": "yomi-sushi-line-petah-tikva",
     "tenbis_rating": 4.3,
+    "tenbis_id": 33504,
     "is_vegan_only": false
   },
   {
@@ -6112,7 +6500,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 202,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6132,7 +6522,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 693,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6152,7 +6544,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 1289,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6172,7 +6566,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 378,
     "wolt_rating": 8.6,
+    "wolt_slug": "sushi-bar-nahariya",
     "tenbis_rating": 3.8,
+    "tenbis_id": 39657,
     "is_vegan_only": false
   },
   {
@@ -6192,7 +6588,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 82,
     "wolt_rating": 8.0,
+    "wolt_slug": "japan-japan-rehovot",
     "tenbis_rating": 3.4,
+    "tenbis_id": 48360,
     "is_vegan_only": false
   },
   {
@@ -6212,7 +6610,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 883,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 3.8,
+    "tenbis_id": 22052,
     "is_vegan_only": false
   },
   {
@@ -6232,7 +6632,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 446,
     "wolt_rating": 8.0,
+    "wolt_slug": "nini-kai",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6252,7 +6654,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 3090,
     "wolt_rating": 8.0,
+    "wolt_slug": "oban-koban",
     "tenbis_rating": 4.1,
+    "tenbis_id": 16380,
     "is_vegan_only": false
   },
   {
@@ -6272,7 +6676,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 921,
     "wolt_rating": 8.4,
+    "wolt_slug": "river-rehovot",
     "tenbis_rating": 4.0,
+    "tenbis_id": 19374,
     "is_vegan_only": false
   },
   {
@@ -6292,7 +6698,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1805,
     "wolt_rating": 8.0,
+    "wolt_slug": "japanika-ramat-ishay",
     "tenbis_rating": 4.3,
+    "tenbis_id": 44038,
     "is_vegan_only": false
   },
   {
@@ -6312,7 +6720,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 312,
     "wolt_rating": 8.0,
+    "wolt_slug": "river-sushi-bar-ashkelon",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6332,7 +6742,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 23,
     "wolt_rating": 9.2,
+    "wolt_slug": "kabuki-haifa",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6352,7 +6764,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1545,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6372,7 +6786,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 33,
     "wolt_rating": 7.8,
+    "wolt_slug": "tokyo-sushi-1",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6392,7 +6808,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 250,
     "wolt_rating": 8.2,
+    "wolt_slug": "yomi-sushi-line-kfar-saba",
     "tenbis_rating": 4.4,
+    "tenbis_id": 29302,
     "is_vegan_only": false
   },
   {
@@ -6412,7 +6830,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 354,
     "wolt_rating": 8.4,
+    "wolt_slug": "wakame",
     "tenbis_rating": 4.2,
+    "tenbis_id": 46558,
     "is_vegan_only": false
   },
   {
@@ -6432,7 +6852,9 @@
     "google_rating": 4.5,
     "google_ratings_total": 23,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6452,7 +6874,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 40,
     "wolt_rating": 8.4,
+    "wolt_slug": "oshi-oshi-eilat",
     "tenbis_rating": 4.1,
+    "tenbis_id": 47294,
     "is_vegan_only": false
   },
   {
@@ -6472,7 +6896,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 12847,
     "wolt_rating": 8.2,
+    "wolt_slug": "soho-rishon-letsiyon",
     "tenbis_rating": 3.9,
+    "tenbis_id": 1973,
     "is_vegan_only": false
   },
   {
@@ -6492,7 +6918,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 2730,
     "wolt_rating": 8.4,
+    "wolt_slug": "frame-sushi-bar",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6512,7 +6940,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 3670,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-netanya",
     "tenbis_rating": 4.1,
+    "tenbis_id": 39355,
     "is_vegan_only": false
   },
   {
@@ -6532,7 +6962,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 65,
     "wolt_rating": 8.6,
+    "wolt_slug": "yomi-sushi-line-netanya",
     "tenbis_rating": 4.2,
+    "tenbis_id": 39851,
     "is_vegan_only": false
   },
   {
@@ -6552,7 +6984,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 18,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-ness-ziona",
     "tenbis_rating": 4.4,
+    "tenbis_id": 47834,
     "is_vegan_only": false
   },
   {
@@ -6572,7 +7006,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 511,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6592,7 +7028,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1168,
     "wolt_rating": 8.2,
+    "wolt_slug": "nagisa-ramat-gan",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6612,7 +7050,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 1377,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-kosher-cinema-city-jerusalem",
     "tenbis_rating": 3.9,
+    "tenbis_id": 39221,
     "is_vegan_only": false
   },
   {
@@ -6632,7 +7072,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 753,
     "wolt_rating": 7.2,
+    "wolt_slug": "oshi-oshi-petach-tikva",
     "tenbis_rating": 4.0,
+    "tenbis_id": 6524,
     "is_vegan_only": false
   },
   {
@@ -6652,7 +7094,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 1620,
     "wolt_rating": 8.4,
+    "wolt_slug": "japanika-kosher-rosh-haayin",
     "tenbis_rating": 4.1,
+    "tenbis_id": 39252,
     "is_vegan_only": false
   },
   {
@@ -6672,7 +7116,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1103,
     "wolt_rating": 8.0,
+    "wolt_slug": "atza-sushi-bar-yermiyahu",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6692,7 +7138,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 74,
     "wolt_rating": 7.8,
+    "wolt_slug": "okayama-sushi",
     "tenbis_rating": 4.5,
+    "tenbis_id": 47191,
     "is_vegan_only": false
   },
   {
@@ -6712,7 +7160,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 3313,
     "wolt_rating": 7.8,
+    "wolt_slug": "tranzit-rehovot",
     "tenbis_rating": 4.2,
+    "tenbis_id": 3797,
     "is_vegan_only": false
   },
   {
@@ -6732,7 +7182,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 138,
     "wolt_rating": 8.4,
+    "wolt_slug": "yomi-sushi-line",
     "tenbis_rating": 4.2,
+    "tenbis_id": 28083,
     "is_vegan_only": false
   },
   {
@@ -6752,7 +7204,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 258,
     "wolt_rating": 8.0,
+    "wolt_slug": "sushi-time-tlv",
     "tenbis_rating": 4.0,
+    "tenbis_id": 47836,
     "is_vegan_only": false
   },
   {
@@ -6772,7 +7226,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 397,
     "wolt_rating": 8.6,
+    "wolt_slug": "oshi-oshi-ashdod",
     "tenbis_rating": 4.2,
+    "tenbis_id": 22392,
     "is_vegan_only": false
   },
   {
@@ -6792,7 +7248,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 1683,
     "wolt_rating": 8.0,
+    "wolt_slug": "japanika-holon",
     "tenbis_rating": 4.2,
+    "tenbis_id": 39352,
     "is_vegan_only": false
   },
   {
@@ -6812,7 +7270,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 155,
     "wolt_rating": 8.6,
+    "wolt_slug": "yomi-sushi-line-ramat-gan",
     "tenbis_rating": 4.4,
+    "tenbis_id": 30417,
     "is_vegan_only": false
   },
   {
@@ -6832,7 +7292,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 177,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-kfar-saba",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6852,7 +7314,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 308,
     "wolt_rating": 8.2,
+    "wolt_slug": "oshi-oshi-pardes-hanna",
     "tenbis_rating": 4.2,
+    "tenbis_id": 26982,
     "is_vegan_only": false
   },
   {
@@ -6872,7 +7336,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 1476,
     "wolt_rating": 8.6,
+    "wolt_slug": "kampai-big-fashion",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6892,7 +7358,9 @@
     "google_rating": 4.2,
     "google_ratings_total": 378,
     "wolt_rating": 8.2,
+    "wolt_slug": "giraffe-hod-hasharon",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -6912,7 +7380,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 3173,
     "wolt_rating": 8.2,
+    "wolt_slug": "giraffe-ramat-hachayal",
     "tenbis_rating": 3.9,
+    "tenbis_id": 395,
     "is_vegan_only": false
   },
   {
@@ -6932,7 +7402,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 19,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false,
     "opening_hours": {
       "periods": [
@@ -7046,7 +7518,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 2244,
     "wolt_rating": 8.4,
+    "wolt_slug": "sushi-rehavia-jerusalem",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7066,7 +7540,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 629,
     "wolt_rating": 8.0,
+    "wolt_slug": "oshioshiherzliya",
     "tenbis_rating": 3.8,
+    "tenbis_id": 5228,
     "is_vegan_only": false
   },
   {
@@ -7086,7 +7562,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 47,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7106,7 +7584,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 880,
     "wolt_rating": 8.4,
+    "wolt_slug": "kyoto-neo",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7126,7 +7606,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 94,
     "wolt_rating": 8.2,
+    "wolt_slug": "sensei-sushi-bar1",
     "tenbis_rating": 3.4,
+    "tenbis_id": 43749,
     "is_vegan_only": false
   },
   {
@@ -7146,7 +7628,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 1067,
     "wolt_rating": 8.4,
+    "wolt_slug": "same-same",
     "tenbis_rating": 4.1,
+    "tenbis_id": 7233,
     "is_vegan_only": false
   },
   {
@@ -7166,7 +7650,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 3348,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7186,7 +7672,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 178,
     "wolt_rating": 8.2,
+    "wolt_slug": "oshi-oshi-kiryat-ono",
     "tenbis_rating": 4.0,
+    "tenbis_id": 8286,
     "is_vegan_only": false
   },
   {
@@ -7206,7 +7694,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 311,
     "wolt_rating": 7.4,
+    "wolt_slug": "oshi-oshi-kiryat-gat",
     "tenbis_rating": 4.3,
+    "tenbis_id": 45205,
     "is_vegan_only": false
   },
   {
@@ -7226,7 +7716,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 1012,
     "wolt_rating": 8.2,
+    "wolt_slug": "manga",
     "tenbis_rating": 3.8,
+    "tenbis_id": 38028,
     "is_vegan_only": false
   },
   {
@@ -7246,7 +7738,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 371,
     "wolt_rating": 8.0,
+    "wolt_slug": "atza-petah-tikva",
     "tenbis_rating": 4.4,
+    "tenbis_id": 43276,
     "is_vegan_only": false
   },
   {
@@ -7266,7 +7760,9 @@
     "google_rating": 4.3,
     "google_ratings_total": 24,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7286,7 +7782,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 4619,
     "wolt_rating": 8.0,
+    "wolt_slug": "japanika-caesarea",
     "tenbis_rating": 4.1,
+    "tenbis_id": 39389,
     "is_vegan_only": false
   },
   {
@@ -7306,7 +7804,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 389,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7326,7 +7826,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 406,
     "wolt_rating": 7.8,
+    "wolt_slug": "solo-sushi-bar",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7346,7 +7848,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 3108,
     "wolt_rating": 8.0,
+    "wolt_slug": "japanika-petah-tikva",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7366,7 +7870,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 922,
     "wolt_rating": 8.2,
+    "wolt_slug": "torii-ramat-aviv",
     "tenbis_rating": 4.0,
+    "tenbis_id": 8293,
     "is_vegan_only": false
   },
   {
@@ -7386,7 +7892,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 2629,
     "wolt_rating": 8.2,
+    "wolt_slug": "river-petah-tikva",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7406,7 +7914,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 484,
     "wolt_rating": 8.2,
+    "wolt_slug": "oshi-oshi-ramat-gan",
     "tenbis_rating": 4.2,
+    "tenbis_id": 46060,
     "is_vegan_only": false
   },
   {
@@ -7426,7 +7936,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 41,
     "wolt_rating": 8.0,
+    "wolt_slug": "hasushia-kiryon",
     "tenbis_rating": 3.9,
+    "tenbis_id": 45511,
     "is_vegan_only": false
   },
   {
@@ -7446,7 +7958,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 227,
     "wolt_rating": 8.6,
+    "wolt_slug": "oshi-oshi-hod-hasharon",
     "tenbis_rating": 4.2,
+    "tenbis_id": 12259,
     "is_vegan_only": false
   },
   {
@@ -7466,7 +7980,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 831,
     "wolt_rating": 8.0,
+    "wolt_slug": "japanika-kosher-afula",
     "tenbis_rating": 3.8,
+    "tenbis_id": 39340,
     "is_vegan_only": false
   },
   {
@@ -7486,7 +8002,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 1771,
     "wolt_rating": 8.2,
+    "wolt_slug": "ze-sushi-bazel",
     "tenbis_rating": 3.9,
+    "tenbis_id": 3620,
     "is_vegan_only": false
   },
   {
@@ -7506,7 +8024,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 573,
     "wolt_rating": 7.6,
+    "wolt_slug": "domo-01",
     "tenbis_rating": 4.8,
+    "tenbis_id": 47529,
     "is_vegan_only": false
   },
   {
@@ -7526,7 +8046,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 3383,
     "wolt_rating": 7.8,
+    "wolt_slug": "frame-chef-sushibar-ramat-hachayal",
     "tenbis_rating": 4.0,
+    "tenbis_id": 1315,
     "is_vegan_only": false
   },
   {
@@ -7546,7 +8068,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 2022,
     "wolt_rating": 8.6,
+    "wolt_slug": "japanika-givatayim",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7566,7 +8090,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 564,
     "wolt_rating": 8.2,
+    "wolt_slug": "river-kfar-saba",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7586,7 +8112,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 1459,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-kosher-raanana",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7606,7 +8134,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 416,
     "wolt_rating": 8.2,
+    "wolt_slug": "oshi-oshi-ness-ziona",
     "tenbis_rating": 3.8,
+    "tenbis_id": 4769,
     "is_vegan_only": false
   },
   {
@@ -7626,7 +8156,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 94,
     "wolt_rating": 8.0,
+    "wolt_slug": "atza-sushi-bar-acre",
     "tenbis_rating": 3.8,
+    "tenbis_id": 43877,
     "is_vegan_only": false
   },
   {
@@ -7646,7 +8178,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 2834,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-bat-yam",
     "tenbis_rating": 4.2,
+    "tenbis_id": 43982,
     "is_vegan_only": false
   },
   {
@@ -7666,7 +8200,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 2089,
     "wolt_rating": 7.8,
+    "wolt_slug": "tatami-hacarmel",
     "tenbis_rating": 4.2,
+    "tenbis_id": 27310,
     "is_vegan_only": false
   },
   {
@@ -7686,7 +8222,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 205,
     "wolt_rating": 8.2,
+    "wolt_slug": "nina-sushi-netanya",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7706,7 +8244,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 38,
     "wolt_rating": 8.2,
+    "wolt_slug": "ohi-sushi",
     "tenbis_rating": 4.0,
+    "tenbis_id": 40478,
     "is_vegan_only": false
   },
   {
@@ -7726,7 +8266,9 @@
     "google_rating": 4.1,
     "google_ratings_total": 3826,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-eilat",
     "tenbis_rating": 4.0,
+    "tenbis_id": 39248,
     "is_vegan_only": false
   },
   {
@@ -7746,7 +8288,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 999,
     "wolt_rating": 8.6,
+    "wolt_slug": "frangelico-lev-hamifrats",
     "tenbis_rating": 4.0,
+    "tenbis_id": 24181,
     "is_vegan_only": false
   },
   {
@@ -7766,7 +8310,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 1058,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7786,7 +8332,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 409,
     "wolt_rating": 8.0,
+    "wolt_slug": "tranzit",
     "tenbis_rating": 4.4,
+    "tenbis_id": 33437,
     "is_vegan_only": false
   },
   {
@@ -7806,7 +8354,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 3620,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.0,
+    "tenbis_id": 39297,
     "is_vegan_only": false
   },
   {
@@ -7826,7 +8376,9 @@
     "google_rating": 4.4,
     "google_ratings_total": 97,
     "wolt_rating": 6.4,
+    "wolt_slug": "nobo-her",
     "tenbis_rating": 3.6,
+    "tenbis_id": 47491,
     "is_vegan_only": false
   },
   {
@@ -7846,7 +8398,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 1714,
     "wolt_rating": 8.0,
+    "wolt_slug": "frangelico-the-german-colony",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7866,7 +8420,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 424,
     "wolt_rating": 8.0,
+    "wolt_slug": "sun-sushi-ashdod",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7886,7 +8442,9 @@
     "google_rating": 3.0,
     "google_ratings_total": 177,
     "wolt_rating": 8.8,
+    "wolt_slug": "oshi-oshi-beer-sheva",
     "tenbis_rating": 4.2,
+    "tenbis_id": 47563,
     "is_vegan_only": false
   },
   {
@@ -7906,7 +8464,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 349,
     "wolt_rating": 7.8,
+    "wolt_slug": "oshi-oshi-givatayim-mall",
     "tenbis_rating": 4.0,
+    "tenbis_id": 45383,
     "is_vegan_only": false
   },
   {
@@ -7926,7 +8486,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 1952,
     "wolt_rating": 8.4,
+    "wolt_slug": "river-sushi-bar-holon",
     "tenbis_rating": 3.9,
+    "tenbis_id": 19369,
     "is_vegan_only": false
   },
   {
@@ -7946,7 +8508,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 995,
     "wolt_rating": 8.4,
+    "wolt_slug": "hasushiya",
     "tenbis_rating": 4.0,
+    "tenbis_id": 34976,
     "is_vegan_only": false
   },
   {
@@ -7966,7 +8530,9 @@
     "google_rating": 4.0,
     "google_ratings_total": 590,
     "wolt_rating": 7.4,
+    "wolt_slug": "sumo",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -7986,7 +8552,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 144,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8006,7 +8574,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 1026,
     "wolt_rating": 8.0,
+    "wolt_slug": "karas1",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8026,7 +8596,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 1237,
     "wolt_rating": 8.2,
+    "wolt_slug": "river-weizmann",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8046,7 +8618,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 635,
     "wolt_rating": 8.4,
+    "wolt_slug": "hasushia-petach-tikva",
     "tenbis_rating": 3.8,
+    "tenbis_id": 46491,
     "is_vegan_only": false
   },
   {
@@ -8066,7 +8640,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 3043,
     "wolt_rating": 7.8,
+    "wolt_slug": "japanika-rishon-lezion",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8086,7 +8662,9 @@
     "google_rating": 3.9,
     "google_ratings_total": 2946,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8106,7 +8684,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 56,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8126,7 +8706,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 1407,
     "wolt_rating": 8.0,
+    "wolt_slug": "japanika-bursa",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8146,7 +8728,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 368,
     "wolt_rating": 7.8,
+    "wolt_slug": "japanika-kosher-ramlod",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8166,7 +8750,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 178,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8186,7 +8772,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 462,
     "wolt_rating": 7.8,
+    "wolt_slug": "oshi-oshi-rehovot",
     "tenbis_rating": 4.0,
+    "tenbis_id": 22332,
     "is_vegan_only": false
   },
   {
@@ -8206,7 +8794,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 1136,
     "wolt_rating": 8.2,
+    "wolt_slug": "japanika-kiryat-ono",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8226,7 +8816,9 @@
     "google_rating": 3.7,
     "google_ratings_total": 360,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8246,7 +8838,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 44,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8266,7 +8860,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 522,
     "wolt_rating": 8.2,
+    "wolt_slug": "bamboo-rishon-lezion",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8286,7 +8882,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 427,
     "wolt_rating": 8.4,
+    "wolt_slug": "oshi-oshi-modiin",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8306,7 +8904,9 @@
     "google_rating": 3.2,
     "google_ratings_total": 18,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8326,7 +8926,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 55,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8346,7 +8948,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 426,
     "wolt_rating": 7.8,
+    "wolt_slug": "chooka-ramla",
     "tenbis_rating": 4.0,
+    "tenbis_id": 43825,
     "is_vegan_only": false
   },
   {
@@ -8366,7 +8970,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 277,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8386,7 +8992,9 @@
     "google_rating": 3.6,
     "google_ratings_total": 945,
     "wolt_rating": 8.0,
+    "wolt_slug": "nagisa-rosh-haayin",
     "tenbis_rating": 3.7,
+    "tenbis_id": 7533,
     "is_vegan_only": false
   },
   {
@@ -8406,7 +9014,9 @@
     "google_rating": 3.5,
     "google_ratings_total": 665,
     "wolt_rating": 7.8,
+    "wolt_slug": "oshi-oshi-jerusalem",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8426,7 +9036,9 @@
     "google_rating": 3.3,
     "google_ratings_total": 52,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8446,7 +9058,9 @@
     "google_rating": 3.2,
     "google_ratings_total": 136,
     "wolt_rating": 7.4,
+    "wolt_slug": "nagisa-lod",
     "tenbis_rating": 3.9,
+    "tenbis_id": 40928,
     "is_vegan_only": false
   },
   {
@@ -8466,7 +9080,9 @@
     "google_rating": 2.9,
     "google_ratings_total": 311,
     "wolt_rating": 8.4,
+    "wolt_slug": "hasushia-bat-yam",
     "tenbis_rating": 4.1,
+    "tenbis_id": 24377,
     "is_vegan_only": false
   },
   {
@@ -8486,7 +9102,9 @@
     "google_rating": 3.2,
     "google_ratings_total": 170,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": 4.4,
+    "tenbis_id": 24200,
     "is_vegan_only": false
   },
   {
@@ -8506,7 +9124,9 @@
     "google_rating": 3.1,
     "google_ratings_total": 180,
     "wolt_rating": 8.4,
+    "wolt_slug": "oshi-oshi-kiryat-ata",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8526,7 +9146,9 @@
     "google_rating": 2.7,
     "google_ratings_total": 27,
     "wolt_rating": 7.8,
+    "wolt_slug": "japanika-kosher-ramlod",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8546,7 +9168,9 @@
     "google_rating": 3.8,
     "google_ratings_total": 1088,
     "wolt_rating": 6.0,
+    "wolt_slug": "tokyo-rehovot",
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8566,7 +9190,9 @@
     "google_rating": 2.3,
     "google_ratings_total": 198,
     "wolt_rating": 8.2,
+    "wolt_slug": "chooka-givatayim",
     "tenbis_rating": 3.8,
+    "tenbis_id": 20952,
     "is_vegan_only": false
   },
   {
@@ -8586,7 +9212,9 @@
     "google_rating": 2.8,
     "google_ratings_total": 95,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   },
   {
@@ -8606,7 +9234,9 @@
     "google_rating": 2.8,
     "google_ratings_total": 222,
     "wolt_rating": null,
+    "wolt_slug": null,
     "tenbis_rating": null,
+    "tenbis_id": null,
     "is_vegan_only": false
   }
 ]

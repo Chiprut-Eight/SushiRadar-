@@ -95,10 +95,13 @@
 }
 
 .ad-banner-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #333;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: #444;
   transition: all 0.3s ease;
 }
 

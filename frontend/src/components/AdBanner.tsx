@@ -10,6 +10,8 @@ export interface BannerItem {
   altText: string;
   /** Link URL (e.g. Google Business page) */
   linkUrl: string;
+  /** Optional custom CTA caption below image banner (pass '' to hide) */
+  ctaText?: string;
 }
 
 interface AdBannerProps {
@@ -42,7 +44,19 @@ const AdBanner: React.FC<AdBannerProps> = ({ banners, rotationInterval = 5000, c
 
   if (banners.length === 0) return null;
 
-  const currentBanner = banners[currentIndex];
+  const safeIndex = currentIndex % banners.length;
+  const currentBanner = banners[safeIndex];
+  const resolvedCta =
+    currentBanner.ctaText !== undefined ? currentBanner.ctaText : t('banner_cta');
+
+  const handleSelectDot = (idx: number) => {
+    if (idx === safeIndex) return;
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setCurrentIndex(idx);
+      setIsTransitioning(false);
+    }, 180);
+  };
 
   return (
     <div
@@ -75,13 +89,18 @@ const AdBanner: React.FC<AdBannerProps> = ({ banners, rotationInterval = 5000, c
           </div>
         )}
       </a>
-      {currentBanner.imageUrl && <p className="ad-banner-cta">{t('banner_cta')}</p>}
+      {currentBanner.imageUrl && resolvedCta && <p className="ad-banner-cta">{resolvedCta}</p>}
       {banners.length > 1 && (
-        <div className="ad-banner-dots">
-          {banners.map((_, idx) => (
-            <span
+        <div className="ad-banner-dots" role="tablist" aria-label="Banners">
+          {banners.map((b, idx) => (
+            <button
               key={idx}
-              className={`ad-banner-dot ${idx === currentIndex ? 'active' : ''}`}
+              type="button"
+              role="tab"
+              aria-selected={idx === safeIndex}
+              aria-label={b.altText}
+              className={`ad-banner-dot ${idx === safeIndex ? 'active' : ''}`}
+              onClick={() => handleSelectDot(idx)}
             />
           ))}
         </div>

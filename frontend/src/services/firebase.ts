@@ -68,7 +68,9 @@ export interface Restaurant {
   google_rating?: number;
   google_ratings_total?: number;
   wolt_rating?: number | null;
+  wolt_slug?: string | null;
   tenbis_rating?: number | null;
+  tenbis_id?: number | null;
   google_place_id?: string | null;
   is_vegan_only?: boolean;
   opening_hours?: OpeningHoursData;

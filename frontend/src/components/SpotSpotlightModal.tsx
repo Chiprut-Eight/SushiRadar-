@@ -23,6 +23,7 @@ import {
 } from '../utils/spotShareCardGenerator';
 import { getActiveNavigationCoupon } from './NavigationModal';
 import PlaceGoogleDetails from './PlaceGoogleDetails';
+import RateBusinessButton from './RateBusinessButton';
 import { useModalBackButton } from '../hooks/useModalBackButton';
 import './SpotSpotlightModal.css';
 
@@ -256,6 +257,8 @@ const SpotSpotlightModal: React.FC<SpotSpotlightModalProps> = ({
                 <ExternalLink size={17} className="spot-nav-arrow" />
               </a>
             </div>
+
+            <RateBusinessButton restaurant={restaurant} />
 
             <div className="spot-share-row">
               <button

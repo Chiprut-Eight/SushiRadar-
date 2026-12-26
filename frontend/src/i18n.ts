@@ -183,6 +183,14 @@ const resources = {
       "spot_view_full_radar": "למכ\"ם המלא של ישראל",
       "spot_play_challenge": "שחקו באתגר",
       "spot_radar_score_label": "ציון המכ\"ם",
+      "rate_us_btn": "דרגו אותנו",
+      "rate_choose_platform": "בחרו איפה לדרג את העסק:",
+      "rate_google_title": "Google",
+      "rate_google_sub": "כתיבת ביקורת ודירוג ישיר",
+      "rate_wolt_title": "Wolt",
+      "rate_wolt_sub": "עמוד העסק בוולט",
+      "rate_tenbis_title": "תן ביס",
+      "rate_tenbis_sub": "עמוד העסק בתן ביס",
       "no_data": "לא נמצאו נתונים."
     }
   },
@@ -367,6 +375,14 @@ const resources = {
       "spot_view_full_radar": "View Full Radar",
       "spot_play_challenge": "Play Challenge",
       "spot_radar_score_label": "Radar Score",
+      "rate_us_btn": "Rate Us",
+      "rate_choose_platform": "Choose where to rate this spot:",
+      "rate_google_title": "Google",
+      "rate_google_sub": "Write a direct Google review",
+      "rate_wolt_title": "Wolt",
+      "rate_wolt_sub": "Open venue page on Wolt",
+      "rate_tenbis_title": "10bis",
+      "rate_tenbis_sub": "Open venue page on 10bis",
       "no_data": "No data found."
     }
   }

@@ -22,6 +22,7 @@ import {
 } from '../utils/spotShareCardGenerator';
 import './NavigationModal.css';
 import PlaceGoogleDetails from './PlaceGoogleDetails';
+import RateBusinessButton from './RateBusinessButton';
 import { useModalBackButton } from '../hooks/useModalBackButton';
 
 interface NavigationModalProps {
@@ -271,6 +272,8 @@ const NavigationModal: React.FC<NavigationModalProps> = ({ restaurant, onClose }
                 <ExternalLink size={18} className="nav-app-arrow" />
               </a>
             </div>
+
+            <RateBusinessButton restaurant={restaurant} />
 
             <div className="nav-share-row">
               <button

@@ -19,7 +19,7 @@ import AdBanner from './AdBanner';
 import NavigationModal from './NavigationModal';
 import SpotSpotlightModal from './SpotSpotlightModal';
 import SeoFooterSection from './SeoFooterSection';
-import { TOP_ADVERTISER_BANNERS } from '../data/banners';
+import { BOTTOM_ADVERTISER_BANNERS, TOP_ADVERTISER_BANNERS } from '../data/banners';
 import './Layout.css';
 
 import { getAllRankedRestaurants, searchRestaurantLocal, type Restaurant } from '../services/firebase';
@@ -152,12 +152,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   const topAdvertiserBanners = TOP_ADVERTISER_BANNERS;
 
-  const bottomAdvertiserBanners = [
-    {
-      altText: t('banner_demo_text'),
-      linkUrl: whatsappAdUrl,
-    },
-  ];
+  const bottomAdvertiserBanners = BOTTOM_ADVERTISER_BANNERS;
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {

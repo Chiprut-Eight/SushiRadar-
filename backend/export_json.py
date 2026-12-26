@@ -132,7 +132,9 @@ def export_all() -> None:
             "google_rating": d["google_rating"],
             "google_ratings_total": d["google_ratings_total"],
             "wolt_rating": d.get("wolt_rating"),
+            "wolt_slug": d.get("wolt_slug"),
             "tenbis_rating": d.get("tenbis_rating"),
+            "tenbis_id": d.get("tenbis_id"),
             "is_vegan_only": bool(d.get("is_vegan_only")),
         }
         oh_raw = d.get("opening_hours_json")

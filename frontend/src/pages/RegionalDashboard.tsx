@@ -12,6 +12,7 @@ import { buildRestaurantListJsonLd, usePageSeo } from '../utils/seo';
 import NavigationModal from '../components/NavigationModal';
 import OpeningHoursLine from '../components/OpeningHoursLine';
 import AdBanner, { type BannerItem } from '../components/AdBanner';
+import { REGIONAL_DEFAULT_BANNERS } from '../data/banners';
 
 const RegionalDashboard: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -33,12 +34,7 @@ const RegionalDashboard: React.FC = () => {
     shfela: [],
   };
 
-  const defaultRegionalBanner: BannerItem[] = [
-    {
-      altText: t('banner_demo_text'),
-      linkUrl: `https://wa.me/972523445081?text=${encodeURIComponent(t('whatsapp_ad_prefill'))}`,
-    },
-  ];
+  const defaultRegionalBanner: BannerItem[] = REGIONAL_DEFAULT_BANNERS;
 
   const activeRegionalBanners =
     id && regionalAdvertiserBanners[id] && regionalAdvertiserBanners[id].length > 0
