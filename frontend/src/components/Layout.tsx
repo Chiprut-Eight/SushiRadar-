@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import AdBanner from './AdBanner';
 import NavigationModal from './NavigationModal';
+import { RateRowChip } from './RateBusinessButton';
 import SpotSpotlightModal from './SpotSpotlightModal';
 import SeoFooterSection from './SeoFooterSection';
 import { BOTTOM_ADVERTISER_BANNERS, TOP_ADVERTISER_BANNERS } from '../data/banners';
@@ -422,10 +423,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                               {item.address && item.address !== item.city ? `• ${item.address}` : ''}
                             </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                             <span style={{ color: '#4ade80', fontWeight: 'bold', fontFamily: 'monospace' }}>
                               {item.bayesian_average.toFixed(1)}%
                             </span>
+                            <RateRowChip restaurant={item} />
                             <span
                               style={{
                                 background: '#f43f5e',

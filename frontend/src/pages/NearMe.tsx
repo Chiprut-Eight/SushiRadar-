@@ -10,6 +10,7 @@ import {
 import { usePageSeo } from '../utils/seo';
 import NavigationModal from '../components/NavigationModal';
 import OpeningHoursLine from '../components/OpeningHoursLine';
+import { RateRowChip } from '../components/RateBusinessButton';
 import './NearMe.css';
 
 const NearMe: React.FC = () => {
@@ -216,6 +217,7 @@ const NearMe: React.FC = () => {
               <Navigation size={14} />
               <span>{t('click_to_navigate')}</span>
             </div>
+            <RateRowChip restaurant={localMaster} variant="radar" />
           </div>
         ) : (
           <div className="radar-display">
@@ -263,10 +265,13 @@ const NearMe: React.FC = () => {
 
             <div className="signal-end-col">
               <div className="signal-score">{place.bayesian_average.toFixed(1)}%</div>
-              <span className="nav-chip">
-                <Navigation size={12} />
-                <span>{t('navigate_btn')}</span>
-              </span>
+              <div className="signal-row-actions">
+                <RateRowChip restaurant={place} />
+                <span className="nav-chip">
+                  <Navigation size={12} />
+                  <span>{t('navigate_btn')}</span>
+                </span>
+              </div>
             </div>
           </div>
         ))}
